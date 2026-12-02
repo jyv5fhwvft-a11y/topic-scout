@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Topic-Scout v11.0 — Studio Suite</title>
+<title>Topic-Scout v11.1 — Studio Suite</title>
 <style>
   :root { --bg: #eef2f6; --bg-grad: linear-gradient(180deg, #e8edf3 0%, #f4f6f9 100%); --panel: rgba(255,255,255,0.96); --card-hover: #ffffff; --input-bg: #f1f5f9; --border: rgba(15,23,42,0.13); --cyan: #0284c7; --emerald: #059669; --amber: #d97706; --rose: #e11d48; --purple: #7c3aed; --text: #0f172a; --muted: #475569; --mono: 'Cascadia Code','Consolas',monospace; }
   body.dark { --bg: #0f172a; --bg-grad: radial-gradient(circle at 85% 0%,#1e293b 0%,#0f172a 60%); --panel: rgba(30,41,59,0.92); --card-hover: #1e293b; --input-bg: #0f172a; --border: rgba(148,163,184,0.22); --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e; --purple: #a855f7; --text: #f8fafc; --muted: #94a3b8; }
@@ -19,8 +19,7 @@
   .cmd-trigger kbd { font-family: var(--mono); font-size: 0.72rem; background: rgba(56,189,248,0.15); color: var(--cyan); padding: 2px 6px; border-radius: 5px; }
   .status-pill { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 11px; background: #dce4ee; border: 1px solid rgba(15,23,42,0.22); font-size: 0.8rem; font-weight: 600; color: #065f46; } body.dark .status-pill { background: #090e1a; color: #34d399; border-color: rgba(148,163,184,0.25); }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 9px var(--emerald); }
-  .dot.busy { background: var(--amber); animation: pulse 1s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  .dot.busy { background: #f59e0b; box-shadow: 0 0 12px #f59e0b, 0 0 24px #f59e0b, 0 0 38px rgba(245,158,11,0.9); animation: glowPulse 0.9s infinite ease-in-out; } @keyframes glowPulse { 0%,100%{transform:scale(1.28);opacity:1;box-shadow:0 0 14px #f59e0b,0 0 28px #f59e0b,0 0 42px rgba(245,158,11,0.95);} 50%{transform:scale(0.95);opacity:0.7;box-shadow:0 0 6px #f59e0b;} } 50%{opacity:0.3;} }
   .telemetry-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 13px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 18px; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
   .role-pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .role-pill { padding: 5px 11px; border-radius: 8px; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
@@ -78,17 +77,14 @@
 <body>
 <div id="cmdModal" class="modal-bg" onclick="if(event.target===this)toggleCmd(false)">
   <div class="cmd-box">
-    <input type="text" id="cmdSearchInput" placeholder="Search 100,000+ records via SQLite FTS5 or jump to any App..." oninput="runSpotlight(this.value)">
+    <input type="text" id="cmdSearchInput" placeholder="Search 100,000+ records via SQLite FTS5 or jump to any App..." oninput="runSpotlight(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();executeSpotlightEnter();}">
     <div id="cmdResults"></div>
   </div>
 </div>
 
 <div class="wrap">
   <header>
-    <div class="brand">
-      <h1>TOPIC-SCOUT <span class="tag">v11.0 STUDIO</span></h1>
-      <p>9.8/10 Google-Grade Architecture &bull; SQLite WAL + FTS5 &bull; Zero-RAM Streaming &bull; 150+ Formats</p>
-    </div>
+    <div class="brand" style="display:flex;align-items:center;gap:13px;"><svg width="42" height="42" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="tsG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#tsG)"/><circle cx="24" cy="24" r="14" stroke="#fff" stroke-width="2.2" stroke-opacity="0.9"/><circle cx="24" cy="24" r="8" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M24 10V15M24 33V38M10 24H15M33 24H38" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="24" r="3.6" fill="#34d399"/></svg><div><h1>TOPIC-SCOUT <span class="tag">v11.1 STUDIO</span></h1><p>9.8/10 Google-Grade Architecture &bull; SQLite WAL + FTS5 &bull; Zero-RAM Streaming &bull; 150+ Formats</p></div></div>
     <div class="top-actions">
       <div class="cmd-trigger" onclick="toggleCmd(true)">&#128269; Quick Search / Apps <kbd>Ctrl + K</kbd></div>
       <button class="btn-ghost" onclick="toggleTheme()">&#9728; Light / Dark</button>
@@ -292,6 +288,14 @@ function filterRole(role, btn) {
 function toggleCmd(show) { const m = document.getElementById('cmdModal'); m.classList.toggle('open', show); if (show) { const inp = document.getElementById('cmdSearchInput'); inp.value = ''; inp.focus(); runSpotlight(''); } }
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleCmd(true); } if (e.key === 'Escape') { toggleCmd(false); openApp('home'); } });
 
+function executeSpotlightEnter() {
+  const q = document.getElementById('cmdSearchInput').value.trim();
+  if (!q) return;
+  const appMatch = Object.entries(APP_NAMES).find(([k, v]) => v.toLowerCase().includes(q.toLowerCase()));
+  toggleCmd(false);
+  if (appMatch && q.length >= 4 && !q.includes(' ')) { openApp(appMatch[0]); }
+  else { openApp('search'); document.getElementById('queryInput').value = q; triggerCrawl(true); }
+}
 async function runSpotlight(q) {
   const box = document.getElementById('cmdResults');
   const appLinks = Object.entries(APP_NAMES).filter(([k, v]) => !q || v.toLowerCase().includes(q.toLowerCase())).map(([k, v]) => `<div class="cmd-item" onclick="toggleCmd(false);openApp('${k}')"><span><b>Open App:</b> ${v}</span><span style="color:var(--cyan);">Jump &rarr;</span></div>`).join('');
@@ -300,7 +304,7 @@ async function runSpotlight(q) {
     const res = await (await fetch('/api/search_fts?q=' + encodeURIComponent(q))).json();
     ftsHtml = (res.results || []).slice(0, 6).map(a => `<div class="cmd-item" onclick="toggleCmd(false);openApp('radar');document.getElementById('radarFilter').value='${q.replace(/'/g,"")}';renderRadar()"><span><b>[FTS5]</b> ${a.title.slice(0,68)}</span><span style="color:var(--emerald);">${a.source||''}</span></div>`).join('');
   }
-  box.innerHTML = appLinks + ftsHtml;
+  const runWeb = q.trim() ? `<div class="cmd-item" style="border:1px solid var(--cyan);" onclick="executeSpotlightEnter()"><span>&#127760; <b>Deep Web Crawl:</b> "${q.trim()}"</span><span style="color:var(--cyan);font-weight:700;">Press Enter &crarr;</span></div>` : ""; box.innerHTML = runWeb + appLinks + ftsHtml;
 }
 
 function openApp(appId) {
@@ -417,5 +421,6 @@ fetchFeed(); setInterval(fetchFeed, 4000);
 </script>
 </body>
 </html>
+
 
 
