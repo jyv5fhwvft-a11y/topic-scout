@@ -221,3 +221,51 @@
 * **Topic: Hybrid mesh firewall platforms gain interest as management challenges intensify** ([Network World](https://www.networkworld.com/article/972521/hybrid-mesh-firewall-platforms-gain-interest-as-management-challenges-intensify.html)) — *Evidence: `EV-C21D9861FD19`*
   * **What happened:** The article body didn't come through—the pasted content is only site navigation (topic menus, search, breadcrumbs). There's no actual text about the hybrid mesh firewall platforms beyond the headline, so I can't extract a real attack mechanism or a specific configuration fix without fabricating them.  Send me the article's body text and I'll return the three sentences exactly as specified.
 
+
+## CTI v6.0 Batch — 2026-12-02 18:26 PKT (15 Sealed Alerts)
+
+* 🔥 **[HOT TOPIC]** **Topic: Android Auto keeps disconnecting? Here's what might be wrong** ([Motor1.com on MSN](https://www.msn.com/en-ca/autos/general/android-auto-keeps-disconnecting-here-s-what-might-be-wrong/ar-AA2inBWZ?ocid=BingNewsVerp)) — *Evidence: `EV-06C92B6C9803`*
+  * **What happened:** New intelligence captured under 'Android Auto keeps disconnecting? Here's what might be wrong'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* 🔥 **[HOT TOPIC]** **Topic: The Best Auto and Renters Insurance Bundles** ([NerdWallet](https://www.nerdwallet.com/insurance/auto/best-auto-renters-insurance-bundles)) — *Evidence: `EV-0958FBF8EF06`*
+  * **What happened:** Breaking report published on 'The Best Auto and Renters Insurance Bundles'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Best Auto Manufacturer Stocks** ([Benzinga](https://www.benzinga.com/money/best-auto-manufacturers-stocks)) — *Evidence: `EV-0A0E1CAF27FD`*
+  * **What happened:** Breaking report published on 'Best Auto Manufacturer Stocks'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Best Cash-Out Auto Refinance Loans in 2026** ([Wall Street Journal](https://www.wsj.com/buyside/personal-finance/auto-loans/cash-out-auto-refinance)) — *Evidence: `EV-6F6368FD3103`*
+  * **What happened:** Breaking report published on 'Best Cash-Out Auto Refinance Loans in 2026'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Android Auto - Apps on Google PlayAutoblog: Car News, Reviews and Buying GuidesAutoHotkey** ([Web](https://play.google.com/store/apps/details?id=com.google.android.projection.gearhead&hl=en)) — *Evidence: `EV-A0750CCCF814`*
+  * **What happened:** Breaking report published on 'Android Auto - Apps on Google PlayAutoblog: Car News, Reviews and Buying GuidesAutoHotkey'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Autoblog: Car News, Reviews and Buying Guides** ([Web](https://www.autoblog.com/)) — *Evidence: `EV-57CB6AE01263`*
+  * **What happened:** Breaking report published on 'Autoblog: Car News, Reviews and Buying Guides'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: Auto-Owners Car Insurance Review 2026** ([NerdWallet](https://www.nerdwallet.com/insurance/auto/auto-owners-car-insurance-review)) — *Evidence: `EV-B35386A17A87`*
+  * **What happened:** Breaking report published on 'Auto-Owners Car Insurance Review 2026'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: How to Use Gemini Auto Browse in Chrome: Setup, Tasks, and Limits** ([TechRepublic](https://www.techrepublic.com/article/news-how-to-use-gemini-auto-browse-chrome/)) — *Evidence: `EV-C4DABCEC21FC`*
+  * **What happened:** New intelligence captured under 'How to Use Gemini Auto Browse in Chrome: Setup, Tasks, and Limits'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* **Topic: Automation** ([Web](https://en.wikipedia.org/wiki/Automation)) — *Evidence: `EV-1DB2D72ADE47`*
+  * **What happened:** Breaking report published on 'Automation'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: Grand Theft Auto VI** ([Web](https://grokipedia.com/page/Grand_Theft_Auto_VI)) — *Evidence: `EV-0D9E613A07B7`*
+  * **What happened:** Breaking report published on 'Grand Theft Auto VI'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: AutoDraw** ([Web](https://www.autodraw.com/)) — *Evidence: `EV-ADAF59B880DD`*
+  * **What happened:** Breaking report published on 'AutoDraw'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: Auto Parts at AutoZone - Batteries, Brakes, Accessories, and More** ([Web](https://www.autozone.com/)) — *Evidence: `EV-5A29C832D9A6`*
+  * **What happened:** New intelligence captured under 'Auto Parts at AutoZone - Batteries, Brakes, Accessories, and More'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* **Topic: auto (C++) | Microsoft Learn** ([Web](https://learn.microsoft.com/en-us/cpp/cpp/auto-cpp?view=msvc-170)) — *Evidence: `EV-CB18B84DB272`*
+  * **What happened:** Breaking report published on 'auto (C++) | Microsoft Learn'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: AutoHotkey** ([Web](https://www.autohotkey.com/)) — *Evidence: `EV-14C12D3BC453`*
+  * **What happened:** New intelligence captured under 'AutoHotkey'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* **Topic: Cars for Sale - Used Cars, New Cars, SUVs, and Trucks ...** ([Web](https://www.autotrader.com/)) — *Evidence: `EV-CAD459742899`*
+  * **What happened:** Breaking report published on 'Cars for Sale - Used Cars, New Cars, SUVs, and Trucks ...'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
