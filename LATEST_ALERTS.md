@@ -329,3 +329,33 @@
 * **Topic: Claude** ([Web](https://claude-k12.com/)) — *Evidence: `EV-C5BD1677C115`*
   * **What happened:** Breaking report published on 'Claude'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
 
+
+## CTI v6.0 Batch — 2026-12-03 00:13 PKT (9 Sealed Alerts)
+
+* 🔥 **[HOT TOPIC]** **Topic: AWS brings Claude on-premises, racing Microsoft and Google for customers that can't use the cloud** ([GeekWire](https://www.msn.com/en-us/news/other/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/ar-AA2iJ78j)) — *Evidence: `EV-E017EB1920E8`*
+  * **What happened:** New intelligence captured under 'AWS brings Claude on-premises, racing Microsoft and Google for customers that can't use the cloud'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* 🔥 **[HOT TOPIC]** **Topic: You can now use Claude by talking to your Apple Watch** ([TechCrunch](https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/)) — *Evidence: `EV-0F0A03A9CC04`*
+  * **What happened:** Breaking report published on 'You can now use Claude by talking to your Apple Watch'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Anthropic Launches Claude App for Apple Watch** ([MacRumors](https://www.macrumors.com/2026/12/01/claude-app-apple-watch/)) — *Evidence: `EV-528DF2CB0C6D`*
+  * **What happened:** Breaking report published on 'Anthropic Launches Claude App for Apple Watch'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Was Anthropic misrepresenting its Claude usage limits? Maybe, a court says.** ([The Verge](https://www.theverge.com/policy/1048835/was-anthropic-misrepresenting-its-claude-usage-limits-maybe-a-court-says)) — *Evidence: `EV-E2EB238AC03B`*
+  * **What happened:** Breaking report published on 'Was Anthropic misrepresenting its Claude usage limits? Maybe, a court says.'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Microsoft's AI CEO says Anthropic's efforts to protect Claude's feelings are 'very dangerous'** ([Insider](https://www.businessinsider.com/microsoft-ai-ceo-says-anthropics-claude-welfare-plan-is-dangerous-2026-12)) — *Evidence: `EV-CF77A49978C3`*
+  * **What happened:** Breaking report published on 'Microsoft's AI CEO says Anthropic's efforts to protect Claude's feelings are 'very dangerous''. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Claude users claim the AI chatbot is sabotaging their work** ([Mashable](https://mashable.com/tech/claude-users-claim-ai-chatbot-sabotaging-their-work-anthropic-denies)) — *Evidence: `EV-4050922CCBA3`*
+  * **What happened:** Breaking report published on 'Claude users claim the AI chatbot is sabotaging their work'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Netrio Launches AI Quick Starts to Help Mid-Market Enterprises Maximize Their Claude Investment in Weeks** ([Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/netrio-launches-ai-quick-starts-143000482.html)) — *Evidence: `EV-CA28EF9EFC88`*
+  * **What happened:** Breaking report published on 'Netrio Launches AI Quick Starts to Help Mid-Market Enterprises Maximize Their Claude Investment in Weeks'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Anthropic Says Unreleased Claude Found A Quantum Attack On Encryption Math** ([Forbes](https://www.forbes.com/sites/jonmarkman/2026/12/01/anthropic-says-unreleased-claude-found-a-quantum-attack-on-encryption-math/)) — *Evidence: `EV-6C6F16FFF170`*
+  * **What happened:** New intelligence captured under 'Anthropic Says Unreleased Claude Found A Quantum Attack On Encryption Math'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* **Topic: You can turn Claude artifacts into Windows and Mac apps now - here's how** ([ZDNET](https://www.msn.com/en-us/news/other/you-can-turn-claude-artifacts-into-windows-and-mac-apps-now-heres-how/ar-AA2igaNC)) — *Evidence: `EV-CFDD12D3AF04`*
+  * **What happened:** New intelligence captured under 'You can turn Claude artifacts into Windows and Mac apps now - here's how'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+

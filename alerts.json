@@ -1,6 +1,348 @@
 [
   {
     "keyword": "claude",
+    "title": "AWS brings Claude on-premises, racing Microsoft and Google for customers that can't use the cloud",
+    "url": "https://www.msn.com/en-us/news/other/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/ar-AA2iJ78j",
+    "source": "GeekWire",
+    "summary": "New intelligence captured under 'AWS brings Claude on-premises, racing Microsoft and Google for customers that can't use the cloud'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-E017EB1920E8",
+      "utc_acquired": "2026-12-02T19:12:09Z",
+      "source_url": "https://www.msn.com/en-us/news/other/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/ar-AA2iJ78j",
+      "title": "AWS brings Claude on-premises, racing Microsoft and Google for customers that can't use the cloud",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 87
+  },
+  {
+    "keyword": "claude",
+    "title": "You can now use Claude by talking to your Apple Watch",
+    "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
+    "source": "TechCrunch",
+    "summary": "Breaking report published on 'You can now use Claude by talking to your Apple Watch'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "495cdfd5deaad915a1ad58ab35edcbaa84b90c4ce9b7ded356c5ad1b61884800"
+      ],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-0F0A03A9CC04",
+      "utc_acquired": "2026-12-02T19:12:16Z",
+      "source_url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
+      "title": "You can now use Claude by talking to your Apple Watch",
+      "html_file": "EV-0F0A03A9CC04.html",
+      "html_sha256": "7e59de64631af84f5f9ae1188e8aeef44080a221f9c29adef91e40b8c9901be7",
+      "png_file": "EV-0F0A03A9CC04.png",
+      "png_sha256": "af8904301d0b0ce683fd0539d575545f15ba13288e1c27720c9a272cb96393b0"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 86
+  },
+  {
+    "keyword": "claude",
+    "title": "Anthropic Launches Claude App for Apple Watch",
+    "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/",
+    "source": "MacRumors",
+    "summary": "Breaking report published on 'Anthropic Launches Claude App for Apple Watch'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-528DF2CB0C6D",
+      "utc_acquired": "2026-12-02T19:12:28Z",
+      "source_url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/",
+      "title": "Anthropic Launches Claude App for Apple Watch",
+      "html_file": "EV-528DF2CB0C6D.html",
+      "html_sha256": "ad3086765db7046b1d6e01803ce253d40c3f40e2f9faee1e46b7b2f0c2b65200",
+      "png_file": "EV-528DF2CB0C6D.png",
+      "png_sha256": "524626034ee1752d598ad8a86caed33d89a676b07a664294b1fb15b10078362d"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 85
+  },
+  {
+    "keyword": "claude",
+    "title": "Was Anthropic misrepresenting its Claude usage limits? Maybe, a court says.",
+    "url": "https://www.theverge.com/policy/1048835/was-anthropic-misrepresenting-its-claude-usage-limits-maybe-a-court-says",
+    "source": "The Verge",
+    "summary": "Breaking report published on 'Was Anthropic misrepresenting its Claude usage limits? Maybe, a court says.'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-E2EB238AC03B",
+      "utc_acquired": "2026-12-02T19:12:42Z",
+      "source_url": "https://www.theverge.com/policy/1048835/was-anthropic-misrepresenting-its-claude-usage-limits-maybe-a-court-says",
+      "title": "Was Anthropic misrepresenting its Claude usage limits? Maybe, a court says.",
+      "html_file": "EV-E2EB238AC03B.html",
+      "html_sha256": "abef0f3b543ac0258e15cae8376ac36d5d78429e6774002862f27588de5f3847",
+      "png_file": "EV-E2EB238AC03B.png",
+      "png_sha256": "a65fd07b3d63ef3af4f5869f33d188cc21ee3986d1af4daec70f016510ca19b1"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 84
+  },
+  {
+    "keyword": "claude",
+    "title": "Microsoft's AI CEO says Anthropic's efforts to protect Claude's feelings are 'very dangerous'",
+    "url": "https://www.businessinsider.com/microsoft-ai-ceo-says-anthropics-claude-welfare-plan-is-dangerous-2026-12",
+    "source": "Insider",
+    "summary": "Breaking report published on 'Microsoft's AI CEO says Anthropic's efforts to protect Claude's feelings are 'very dangerous''. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-CF77A49978C3",
+      "utc_acquired": "2026-12-02T19:12:51Z",
+      "source_url": "https://www.businessinsider.com/microsoft-ai-ceo-says-anthropics-claude-welfare-plan-is-dangerous-2026-12",
+      "title": "Microsoft's AI CEO says Anthropic's efforts to protect Claude's feelings are 'very dangerous'",
+      "html_file": "EV-CF77A49978C3.html",
+      "html_sha256": "ea6ef8195c87d57e3cff7441e6ecd46954dfc74e4915cb780161501f29297acf",
+      "png_file": "EV-CF77A49978C3.png",
+      "png_sha256": "8776d7660b2811d140952b81046d7f72adfb060ccdd0caad76d07ec8857324a2"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 83
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude users claim the AI chatbot is sabotaging their work",
+    "url": "https://mashable.com/tech/claude-users-claim-ai-chatbot-sabotaging-their-work-anthropic-denies",
+    "source": "Mashable",
+    "summary": "Breaking report published on 'Claude users claim the AI chatbot is sabotaging their work'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-4050922CCBA3",
+      "utc_acquired": "2026-12-02T19:12:57Z",
+      "source_url": "https://mashable.com/tech/claude-users-claim-ai-chatbot-sabotaging-their-work-anthropic-denies",
+      "title": "Claude users claim the AI chatbot is sabotaging their work",
+      "html_file": "EV-4050922CCBA3.html",
+      "html_sha256": "a4c380c7924aaf99cfe5184a3f965c2170f3fb71e56422d0cf6a02d6f7f97418",
+      "png_file": "EV-4050922CCBA3.png",
+      "png_sha256": "424a93401acc3a7babaa79ffb1f663255eba7faee554570c006537025a1dff42"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 82
+  },
+  {
+    "keyword": "claude",
+    "title": "Netrio Launches AI Quick Starts to Help Mid-Market Enterprises Maximize Their Claude Investment in Weeks",
+    "url": "https://finance.yahoo.com/technology/ai/articles/netrio-launches-ai-quick-starts-143000482.html",
+    "source": "Yahoo Finance",
+    "summary": "Breaking report published on 'Netrio Launches AI Quick Starts to Help Mid-Market Enterprises Maximize Their Claude Investment in Weeks'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "347aaaafea52bb4acdd656237d94a6818bd79750218634d4294e992da3c3e373",
+        "3eedfcf35793421c2fd090ead1d90f9ab5dd7068038f8b3faa19871406dd676a",
+        "48f384414d6a4dd44e31fe77bcbfd37f90b093703c9aa880fcad5c05080a5472",
+        "507ad1d92f5fc254d69f76f4d8898e2d2657739eed27b448b4821b94010708df",
+        "53ee65ca8cd9d69961bc4e79ca786ed349913e20f1dcba6e7e33e52be913dfbd",
+        "6b5467e1a49e0a06eb463cc0c04611e1339df9a856912469b62131dd8ef92421"
+      ],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-CA28EF9EFC88",
+      "utc_acquired": "2026-12-02T19:13:20Z",
+      "source_url": "https://finance.yahoo.com/technology/ai/articles/netrio-launches-ai-quick-starts-143000482.html",
+      "title": "Netrio Launches AI Quick Starts to Help Mid-Market Enterprises Maximize Their Claude Investment in Weeks",
+      "html_file": "EV-CA28EF9EFC88.html",
+      "html_sha256": "9f94ff479bc2c0f81e812b7efac406d3419c4b638fe531a00fce759f41b02b39",
+      "png_file": "EV-CA28EF9EFC88.png",
+      "png_sha256": "cbdd0bcde948d3090419140179d9137595c2d79f975a81dfde2cd35322361e17"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 81
+  },
+  {
+    "keyword": "claude",
+    "title": "Anthropic Says Unreleased Claude Found A Quantum Attack On Encryption Math",
+    "url": "https://www.forbes.com/sites/jonmarkman/2026/12/01/anthropic-says-unreleased-claude-found-a-quantum-attack-on-encryption-math/",
+    "source": "Forbes",
+    "summary": "New intelligence captured under 'Anthropic Says Unreleased Claude Found A Quantum Attack On Encryption Math'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-6C6F16FFF170",
+      "utc_acquired": "2026-12-02T19:13:23Z",
+      "source_url": "https://www.forbes.com/sites/jonmarkman/2026/12/01/anthropic-says-unreleased-claude-found-a-quantum-attack-on-encryption-math/",
+      "title": "Anthropic Says Unreleased Claude Found A Quantum Attack On Encryption Math",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 80
+  },
+  {
+    "keyword": "claude",
+    "title": "You can turn Claude artifacts into Windows and Mac apps now - here's how",
+    "url": "https://www.msn.com/en-us/news/other/you-can-turn-claude-artifacts-into-windows-and-mac-apps-now-heres-how/ar-AA2igaNC",
+    "source": "ZDNET",
+    "summary": "New intelligence captured under 'You can turn Claude artifacts into Windows and Mac apps now - here's how'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-CFDD12D3AF04",
+      "utc_acquired": "2026-12-02T19:13:24Z",
+      "source_url": "https://www.msn.com/en-us/news/other/you-can-turn-claude-artifacts-into-windows-and-mac-apps-now-heres-how/ar-AA2igaNC",
+      "title": "You can turn Claude artifacts into Windows and Mac apps now - here's how",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-03 00:13 PKT",
+    "db_id": 79
+  },
+  {
+    "keyword": "claude",
     "title": "Claude Turns Artifacts Into Desktop Apps: What Changes on Mac and Windows",
     "url": "https://www.techrepublic.com/article/news-claude-artifacts-desktop-apps/",
     "source": "TechRepublic",
