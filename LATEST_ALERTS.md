@@ -59,3 +59,18 @@
 * **Topic: Cisco Patches Exploited ASA/FTD VPN Zero-Day CVE-2026-76418** ([Web](https://dailysecurityreview.com/resources/cisco-patches-exploited-asa-ftd-vpn-zero-day-cve-2026-76418/)) — *Keyword: `zero-day router VPN exploit patch`*
   * **What happened:** Cisco disclosed and patched an actively exploited zero-day, CVE-2026-76418, in its ASA and FTD VPN products, affecting customers who rely on those devices for remote access or site-to-site connectivity. The attack mechanism reportedly involved a technical flaw in the VPN service that allowed unauthorized access or code execution, leading to active exploitation concerns. The defensive fix requires applying Cisco’s patched ASA/FTD software release and restricting or disabling vulnerable VPN interfaces through network access controls until the update is deployed.
 
+
+## Research Batch — 2026-12-02 14:25 PKT (4 New Alerts)
+
+* **Topic: I unlocked Android Auto developer settings to fix display and battery problems** ([Android Police on MSN](https://www.msn.com/en-us/news/other/i-unlocked-android-auto-developer-settings-to-fix-display-and-battery-problems/ar-AA2hKSHk?ocid=BingNewsVerp)) — *Keyword: `--auto`*
+  * **What happened:** New security report detected under 'I unlocked Android Auto developer settings to fix display and battery problems'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.
+
+* **Topic: Android Auto vs. CarPlay: Which is better?** ([Android Police](https://www.androidpolice.com/android-auto-vs-car-play/)) — *Keyword: `--auto`*
+  * **What happened:** The article compares Android Auto and Apple CarPlay, affecting drivers choosing between Google and Apple ecosystems for in-car infotainment. Both systems mirror smartphone apps onto a vehicle’s dashboard display via USB or wireless connection, with Android Auto offering deeper Google integration and CarPlay providing tighter iOS synchronization. Users should verify their vehicle’s head unit supports their chosen platform and configure the matching smartphone app and car settings for wired or wireless connectivity.
+
+* **Topic: Android Auto guide: everything you need to know** ([Stuff](https://www.stuff.tv/features/android-auto-guide-everything-you-need-to-know/)) — *Keyword: `--auto`*
+  * **What happened:** This consumer guide explains Android Auto, Google's smartphone projection system that mirrors select apps onto compatible car infotainment displays for safer driving. The system connects via USB or wirelessly to project a simplified interface with Google Maps, media apps, and voice controls while restricting distracting functions. Users need an Android 8.0+ phone, compatible vehicle or aftermarket head unit, and the Android Auto app to enable the driving-optimized experience.
+
+* **Topic: How to use wireless Android Auto** ([9to5google.com](https://9to5google.com/2024/04/03/wireless-android-auto-how-to-use/)) — *Keyword: `--auto`*
+  * **What happened:** The provided article is a tutorial on using wireless Android Auto, not a cybersecurity or AI vulnerability report. It does not describe a technical flaw, attack mechanism, or defensive fix, making the requested summary format inapplicable. Please share a relevant cybersecurity or AI article for a proper 3-sentence summary.
+
