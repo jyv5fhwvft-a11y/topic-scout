@@ -1,0 +1,182 @@
+[
+  {
+    "evidence_id": "EV-318243FD3323",
+    "utc_acquired": "2026-12-02T10:10:19Z",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+    "title": "What defenders need to know about ARTEX, the agentic AI ...",
+    "html_file": "EV-318243FD3323.html",
+    "html_sha256": "43c9b830df1f7860e6a2e2ee4cd85dfe529931c720d258045daac08eb67bcd4b",
+    "png_file": "EV-318243FD3323.png",
+    "png_sha256": "fa3a7557da840e83264062ec9cd59c540a7db265573980f66b81a38546efa333"
+  },
+  {
+    "evidence_id": "EV-43BF988E7F8D",
+    "utc_acquired": "2026-12-02T10:10:17Z",
+    "source_url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+    "title": "Threat Overview of ARTEX Autonomous Penetration Testing Framework",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-77A5653BB46C",
+    "utc_acquired": "2026-12-02T10:10:00Z",
+    "source_url": "https://www.artex.sh/",
+    "title": "ARTEX GitHub repo: AI pentest framework and forks | ARTEX.sh",
+    "html_file": "EV-77A5653BB46C.html",
+    "html_sha256": "744934bb515b62fd424eed26d382c1f0b6f4855a58e9032bc207178353281820",
+    "png_file": "EV-77A5653BB46C.png",
+    "png_sha256": "400ca809a5a06f603ce14741eda8fa40dd498143b79f3ce472fae3e7fb090807"
+  },
+  {
+    "evidence_id": "EV-F111D392DD54",
+    "utc_acquired": "2026-12-02T10:09:32Z",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+    "title": "AI-driven, large-scale nation-state campaign using ARTEX ...",
+    "html_file": "EV-F111D392DD54.html",
+    "html_sha256": "3312b2fa0c30112085b39840aa7c56342e15cffb7c292e182f813a7bb95cc536",
+    "png_file": "EV-F111D392DD54.png",
+    "png_sha256": "00194bc44d3d070f1589602c8667b812a9dc51797635a4e6a7b08deb54b833a0"
+  },
+  {
+    "evidence_id": "EV-D64AA8BC0B8B",
+    "utc_acquired": "2026-12-02T10:09:10Z",
+    "source_url": "https://github.com/lenaxia/artex",
+    "title": "GitHub - lenaxia/artex: ARTEX - AI autonomous pentest system ...",
+    "html_file": "EV-D64AA8BC0B8B.html",
+    "html_sha256": "e93dcca157e2bd5ac5442a3456cd897db691c419d22b9f931d03048578e777b6",
+    "png_file": "EV-D64AA8BC0B8B.png",
+    "png_sha256": "309fa58b197cbe42a324ae7301821e2bd4e1155b0b5720aff91a367b0bd720cc"
+  },
+  {
+    "evidence_id": "EV-ADE5797773D5",
+    "utc_acquired": "2026-12-02T10:08:56Z",
+    "source_url": "https://artex.lol/",
+    "title": "ARTEX \u2014 Autonomous Pentesting Console for AI Security Agents",
+    "html_file": "EV-ADE5797773D5.html",
+    "html_sha256": "d60f5056de415aa27aa0b758c2012acc3270053688047070e3126b9da7e314ad",
+    "png_file": "EV-ADE5797773D5.png",
+    "png_sha256": "3900b2b3e6cc18b0678801a7c2d681a42c046c9b71fe6261883d12edab7c0b3d"
+  },
+  {
+    "evidence_id": "EV-D613713582A8",
+    "utc_acquired": "2026-12-02T10:08:49Z",
+    "source_url": "https://github.com/BaaRai/ARTEX",
+    "title": "GitHub - BaaRai/ARTEX: ARTEX: AI autonomous penetration ...",
+    "html_file": "EV-D613713582A8.html",
+    "html_sha256": "8ca62cc4e2900217edab45667677264a1a0a18b559a2f789eb35a9bf1cb3ffea",
+    "png_file": "EV-D613713582A8.png",
+    "png_sha256": "ef5f455c4bf828517c688838578c6419b644e31cf5a03c7be759d1925d262182"
+  },
+  {
+    "evidence_id": "EV-E8754A3972A3",
+    "utc_acquired": "2026-12-02T10:08:23Z",
+    "source_url": "https://grokipedia.com/page/Artex",
+    "title": "Artex",
+    "html_file": "EV-E8754A3972A3.html",
+    "html_sha256": "6e96d4f7f3c698df93fa0dac661edfcc6d586197f35138a3b19394950f3c6cf4",
+    "png_file": "EV-E8754A3972A3.png",
+    "png_sha256": "2fa1fbc0c042a8a88bfe2fa493d87e29f2ade8530afd14b7151973d50f6ed63e"
+  },
+  {
+    "evidence_id": "EV-5FAE7D9556EC",
+    "utc_acquired": "2026-12-02T10:08:12Z",
+    "source_url": "https://www.yahoo.com/news/us/articles/hackers-breach-cia-system-possible-180500381.html",
+    "title": "Hackers breach CIA system in possible ARTEX cyberattack and leak unclassified...",
+    "html_file": "EV-5FAE7D9556EC.html",
+    "html_sha256": "d246e6ff825703556c4d10bc4ae6a6165827b9ca622020de8a58779c4624e268",
+    "png_file": "EV-5FAE7D9556EC.png",
+    "png_sha256": "469aa2bd45b84378abf0d4d2e9f0e1e163f863ad12a2864c19f575499167a8f4"
+  },
+  {
+    "evidence_id": "EV-874E0855DE79",
+    "utc_acquired": "2026-12-02T10:07:58Z",
+    "source_url": "https://note.com/junmt/n/nfb3c843adde5?hl=en",
+    "title": "1. What Is \"ARTEX,\" the Subject of the FBI's Emergency Warning?",
+    "html_file": "EV-874E0855DE79.html",
+    "html_sha256": "038b85af684769976a0b11c304fb4b6305dbf0735f8c16a71bd2f51be22a4e5e",
+    "png_file": "EV-874E0855DE79.png",
+    "png_sha256": "5eaaaa9f23f1e5f66ecd887b264b1e1fac2ee5e20a83beb8f4b832e84faf0842"
+  },
+  {
+    "evidence_id": "EV-CCF72F726645",
+    "utc_acquired": "2026-12-02T10:07:47Z",
+    "source_url": "https://www.nextgov.com/cybersecurity/2026/12/artex-and-other-ai-hacking-tools-are-giving-government-defenders-less-time-react/417500/",
+    "title": "Artex and other AI hacking tools are giving government defenders less time to react",
+    "html_file": "EV-CCF72F726645.html",
+    "html_sha256": "dfc37bf520141c85dd4d8323f22c58c3438137d646ddcc2152f57a458092eef3",
+    "png_file": "EV-CCF72F726645.png",
+    "png_sha256": "fde824852faffc0a9cfffac643070548bcd0f074645c3774a01b891b9be6ae20"
+  },
+  {
+    "evidence_id": "EV-EAFEB5150C2F",
+    "utc_acquired": "2026-12-02T10:07:43Z",
+    "source_url": "https://www.msn.com/en-ca/news/other/what-is-artex-experts-warn-ai-powered-hacking-is-cheap-fast-and-easy/ar-AA2iECvS?ocid=BingNewsVerp",
+    "title": "What is Artex? Experts warn AI-powered hacking is cheap, fast and easy",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-1878078E28DD",
+    "utc_acquired": "2026-12-02T10:07:29Z",
+    "source_url": "https://thenextweb.com/news/microsoft-artex-salt-typhoon-north-korea-state-hackers",
+    "title": "Microsoft: Salt Typhoon\u2019s ARTEX wins access \u2018in a matter of minutes\u2019",
+    "html_file": "EV-1878078E28DD.html",
+    "html_sha256": "930827edb422e510f4804114ef41f2b47c1887faccc521cedc5257987c5ea56f",
+    "png_file": "EV-1878078E28DD.png",
+    "png_sha256": "f6d43c282584672336bb5e0acb043685136bb9dc3143e863f7df808bbb61cddb"
+  },
+  {
+    "evidence_id": "EV-F23B9ADD6C50",
+    "utc_acquired": "2026-12-02T10:06:51Z",
+    "source_url": "https://www.yahoo.com/news/us/articles/artex-ai-hacking-tool-linked-200603679.html",
+    "title": "What Is Artex? The AI Hacking Tool Linked to the US Spy Agency Breach",
+    "html_file": "EV-F23B9ADD6C50.html",
+    "html_sha256": "cffe06271bc6786f9e2d87250d1d251ed3ab3a2be7e85dd741aa2923412d58fd",
+    "png_file": "EV-F23B9ADD6C50.png",
+    "png_sha256": "999b84de30707bd2feae32736195d7b56c0b91f0dec19c656fcf64ecaf15f651"
+  },
+  {
+    "evidence_id": "EV-F513367D418B",
+    "utc_acquired": "2026-12-02T10:05:33Z",
+    "source_url": "https://www.darkreading.com/cybersecurity-operations/artexpot-turns-tables-ai-pen-testing-tool",
+    "title": "ArtexPot Looks to Turn Tables on AI Pen Testing Tool",
+    "html_file": "EV-F513367D418B.html",
+    "html_sha256": "2d2272b28c2d18fe04584bfcd12f99f02b127c0eba00c5c5e62c0a92d7a5af8d",
+    "png_file": "EV-F513367D418B.png",
+    "png_sha256": "5ff587a5a0f1390dfecd8fa530d359a5e2e300e0b0ec07fc3086155e414958a2"
+  },
+  {
+    "evidence_id": "EV-5E7C7FCB9FDC",
+    "utc_acquired": "2026-12-02T10:05:28Z",
+    "source_url": "https://www.msn.com/en-us/technology/artificial-intelligence/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/ar-AA2gTWnU?ocid=BingNewsVerp",
+    "title": "Hundreds of Artex AI hacking tools found publicly exposed to the web",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-BCDDF02C3CBF",
+    "utc_acquired": "2026-12-02T10:05:27Z",
+    "source_url": "https://www.msn.com/en-us/technology/artificial-intelligence/fbi-warns-open-source-artex-is-helping-hackers-automate-cyberattacks/ar-AA2hAbSt?ocid=BingNewsVerp",
+    "title": "FBI warns open-source ARTEX is helping hackers automate cyberattacks",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-84AF3DB5A794",
+    "utc_acquired": "2026-12-02T10:05:26Z",
+    "source_url": "https://economictimes.indiatimes.com/world/us/artex-ai-cyberattack-what-is-it-why-is-fbi-issuing-warning-about-hacking/articleshow/135940083.cms",
+    "title": "ARTEX AI Cyberattack: What is it? Why is FBI issuing warning about hacking?",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  }
+]

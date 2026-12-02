@@ -1,5 +1,581 @@
 [
   {
+    "keyword": "artex",
+    "title": "ARTEX AI Cyberattack: What is it? Why is FBI issuing warning about hacking?",
+    "url": "https://economictimes.indiatimes.com/world/us/artex-ai-cyberattack-what-is-it-why-is-fbi-issuing-warning-about-hacking/articleshow/135940083.cms",
+    "source": "The Economic Times",
+    "summary": "New security report detected under 'ARTEX AI Cyberattack: What is it? Why is FBI issuing warning about hacking?'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-84AF3DB5A794",
+      "utc_acquired": "2026-12-02T10:05:26Z",
+      "source_url": "https://economictimes.indiatimes.com/world/us/artex-ai-cyberattack-what-is-it-why-is-fbi-issuing-warning-about-hacking/articleshow/135940083.cms",
+      "title": "ARTEX AI Cyberattack: What is it? Why is FBI issuing warning about hacking?",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "FBI warns open-source ARTEX is helping hackers automate cyberattacks",
+    "url": "https://www.msn.com/en-us/technology/artificial-intelligence/fbi-warns-open-source-artex-is-helping-hackers-automate-cyberattacks/ar-AA2hAbSt?ocid=BingNewsVerp",
+    "source": "Cryptopolitan on MSN",
+    "summary": "New security report detected under 'FBI warns open-source ARTEX is helping hackers automate cyberattacks'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-BCDDF02C3CBF",
+      "utc_acquired": "2026-12-02T10:05:27Z",
+      "source_url": "https://www.msn.com/en-us/technology/artificial-intelligence/fbi-warns-open-source-artex-is-helping-hackers-automate-cyberattacks/ar-AA2hAbSt?ocid=BingNewsVerp",
+      "title": "FBI warns open-source ARTEX is helping hackers automate cyberattacks",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "Hundreds of Artex AI hacking tools found publicly exposed to the web",
+    "url": "https://www.msn.com/en-us/technology/artificial-intelligence/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/ar-AA2gTWnU?ocid=BingNewsVerp",
+    "source": "TechCrunch on MSN",
+    "summary": "New security report detected under 'Hundreds of Artex AI hacking tools found publicly exposed to the web'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-5E7C7FCB9FDC",
+      "utc_acquired": "2026-12-02T10:05:28Z",
+      "source_url": "https://www.msn.com/en-us/technology/artificial-intelligence/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/ar-AA2gTWnU?ocid=BingNewsVerp",
+      "title": "Hundreds of Artex AI hacking tools found publicly exposed to the web",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "What Is Artex? The AI Hacking Tool Linked to the US Spy Agency Breach",
+    "url": "https://www.yahoo.com/news/us/articles/artex-ai-hacking-tool-linked-200603679.html",
+    "source": "decrypt \u00b7 via Yahoo News",
+    "summary": "Artex, an AI\u2011driven security\u2011research framework repurposed by at least six hacking groups, was used to compromise a shared system used by three U.S. intelligence agencies, including the CIA and the Office of the Director of National Intelligence. It leverages AI to automatically scan for and exploit unpatched or misconfigured services, then deploys custom malware to harvest credentials and move laterally. The agencies remedied the breach by applying the relevant software patch, disabling the vulnerable service endpoint, and enforcing network segmentation with zero\u2011trust access controls.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "b80876f2410ed0b4c3b0e5c8a20b7e38fab9230bcd1dac97e8897d6c1ca3c8ab",
+        "d37ea90698a4983f96e7cde4c11a424e3795878b1c78f67f626d4c4de9848232",
+        "e45ece4142e1ddae2a0714230a603c5566033af030928c0cd60f959efe93f219"
+      ],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1078 Valid Accounts / Default Creds"
+    ],
+    "evidence": {
+      "evidence_id": "EV-F23B9ADD6C50",
+      "utc_acquired": "2026-12-02T10:06:51Z",
+      "source_url": "https://www.yahoo.com/news/us/articles/artex-ai-hacking-tool-linked-200603679.html",
+      "title": "What Is Artex? The AI Hacking Tool Linked to the US Spy Agency Breach",
+      "html_file": "EV-F23B9ADD6C50.html",
+      "html_sha256": "cffe06271bc6786f9e2d87250d1d251ed3ab3a2be7e85dd741aa2923412d58fd",
+      "png_file": "EV-F23B9ADD6C50.png",
+      "png_sha256": "999b84de30707bd2feae32736195d7b56c0b91f0dec19c656fcf64ecaf15f651"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "What is Artex? Experts warn AI-powered hacking is cheap, fast and easy",
+    "url": "https://www.msn.com/en-ca/news/other/what-is-artex-experts-warn-ai-powered-hacking-is-cheap-fast-and-easy/ar-AA2iECvS?ocid=BingNewsVerp",
+    "source": "CBC.ca on MSN",
+    "summary": "New security report detected under 'What is Artex? Experts warn AI-powered hacking is cheap, fast and easy'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-EAFEB5150C2F",
+      "utc_acquired": "2026-12-02T10:07:43Z",
+      "source_url": "https://www.msn.com/en-ca/news/other/what-is-artex-experts-warn-ai-powered-hacking-is-cheap-fast-and-easy/ar-AA2iECvS?ocid=BingNewsVerp",
+      "title": "What is Artex? Experts warn AI-powered hacking is cheap, fast and easy",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "Artex and other AI hacking tools are giving government defenders less time to react",
+    "url": "https://www.nextgov.com/cybersecurity/2026/12/artex-and-other-ai-hacking-tools-are-giving-government-defenders-less-time-react/417500/",
+    "source": "Nextgov",
+    "summary": "AI-powered hacking tools like Artex are compressing cyber attack cycles, leaving government defenders with critically reduced time to detect and respond. These tools leverage generative AI and automated vulnerability exploitation to identify and breach software flaws at machine speed, bypassing traditional security controls. The immediate fix requires deploying AI-driven threat detection, real-time telemetry, and zero-trust network segmentation to restore defensive pacing.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-CCF72F726645",
+      "utc_acquired": "2026-12-02T10:07:47Z",
+      "source_url": "https://www.nextgov.com/cybersecurity/2026/12/artex-and-other-ai-hacking-tools-are-giving-government-defenders-less-time-react/417500/",
+      "title": "Artex and other AI hacking tools are giving government defenders less time to react",
+      "html_file": "EV-CCF72F726645.html",
+      "html_sha256": "dfc37bf520141c85dd4d8323f22c58c3438137d646ddcc2152f57a458092eef3",
+      "png_file": "EV-CCF72F726645.png",
+      "png_sha256": "fde824852faffc0a9cfffac643070548bcd0f074645c3774a01b891b9be6ae20"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "1. What Is \"ARTEX,\" the Subject of the FBI's Emergency Warning?",
+    "url": "https://note.com/junmt/n/nfb3c843adde5?hl=en",
+    "source": "note",
+    "summary": "The FBI\u2019s emergency advisory FLASH-20261113-001 warned that the weaponized open-source AI penetration tool ARTEX has compromised organizations across finance, government, defense, healthcare, and other critical sectors, including a South Korean financial data breach and unauthorized login attempts against over 2,250 ConnectWise Cloud Backup tenants. ARTEX lets attackers enter natural-language objectives that trigger multiple autonomous LLM agents to perform reconnaissance, discover vulnerabilities, chain exploits, and execute code with minimal human intervention, compressing initial access to privileged compromise into under three hours. Defenders should replace periodic manual assessments and traditional scanners with continuous AI-driven automated assessment using the Strix diagnostic engine through the scanmiru service to match machine-speed intrusion timelines.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1078 Valid Accounts / Default Creds",
+      "T1041 Exfiltration Over C2"
+    ],
+    "evidence": {
+      "evidence_id": "EV-874E0855DE79",
+      "utc_acquired": "2026-12-02T10:07:58Z",
+      "source_url": "https://note.com/junmt/n/nfb3c843adde5?hl=en",
+      "title": "1. What Is \"ARTEX,\" the Subject of the FBI's Emergency Warning?",
+      "html_file": "EV-874E0855DE79.html",
+      "html_sha256": "038b85af684769976a0b11c304fb4b6305dbf0735f8c16a71bd2f51be22a4e5e",
+      "png_file": "EV-874E0855DE79.png",
+      "png_sha256": "5eaaaa9f23f1e5f66ecd887b264b1e1fac2ee5e20a83beb8f4b832e84faf0842"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "Hackers breach CIA system in possible ARTEX cyberattack and leak unclassified...",
+    "url": "https://www.yahoo.com/news/us/articles/hackers-breach-cia-system-possible-180500381.html",
+    "source": "TechRadar \u00b7 via Yahoo News",
+    "summary": "Hackers breached unclassified intelligence-analysis systems used by multiple US intelligence agencies, including the CIA, in a suspected ARTEX cyberattack that exfiltrated collected open-source intelligence data. The attack mechanism exploited access to collaborative analysis platforms handling unclassified but sensitive intelligence material, though investigators have not publicly disclosed the specific technical vector such as credential theft, supply-chain compromise, or vulnerability exploitation. Agencies must immediately enforce strict network segmentation between unclassified analysis environments and classified networks, implement zero-trust access controls with continuous authentication monitoring, and deploy automated data-loss prevention rules to block unauthorized exfiltration of aggregated open-source intelligence.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "18917819f895cb02e7b57e055e762dc66720b4a1512b4c7421e5bbd4695db497",
+        "7ff58d19e82f63f5f65ecbab3390f2afd87993974e9a4c00d2ae487bdc6c18af",
+        "d24b34ada5ec9c2249145a0d7bc5d7e1867f57f72e5121db09965edd9c7eef10"
+      ],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1078 Valid Accounts / Default Creds",
+      "T1041 Exfiltration Over C2"
+    ],
+    "evidence": {
+      "evidence_id": "EV-5FAE7D9556EC",
+      "utc_acquired": "2026-12-02T10:08:12Z",
+      "source_url": "https://www.yahoo.com/news/us/articles/hackers-breach-cia-system-possible-180500381.html",
+      "title": "Hackers breach CIA system in possible ARTEX cyberattack and leak unclassified...",
+      "html_file": "EV-5FAE7D9556EC.html",
+      "html_sha256": "d246e6ff825703556c4d10bc4ae6a6165827b9ca622020de8a58779c4624e268",
+      "png_file": "EV-5FAE7D9556EC.png",
+      "png_sha256": "469aa2bd45b84378abf0d4d2e9f0e1e163f863ad12a2864c19f575499167a8f4"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "GitHub - BaaRai/ARTEX: ARTEX: AI autonomous penetration ...",
+    "url": "https://github.com/BaaRai/ARTEX",
+    "source": "Web",
+    "summary": "The provided content contains only GitHub's navigation menu and UI elements, not the actual ARTEX repository README or documentation. No technical details about the AI autonomous penetration testing tool, its attack mechanisms, or defensive configurations are present in the supplied text. Please provide the repository's README.md or main documentation content for an accurate three-sentence summary.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "016dec0c25199546388deb6f6b7f01b43fa55293d9d88fbde80f7c9bbd45148a",
+        "7c74bced27e0893e2141ad4ac875b1edd5344edc707897e67bd852cbf3f6ab48",
+        "7dcfb02ccdeca30e348ca7f8764664a437d7b951be6613f491848a970097a4db",
+        "99768f587a1c793754378be733c752505e27ca4c97016da4d76ed566be6acf20",
+        "f879e84458d18753ad465c3c94d2c8af8c1a227956ad9986e5277630ede62533"
+      ],
+      "wallets": []
+    },
+    "mitre": [
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-D613713582A8",
+      "utc_acquired": "2026-12-02T10:08:49Z",
+      "source_url": "https://github.com/BaaRai/ARTEX",
+      "title": "GitHub - BaaRai/ARTEX: ARTEX: AI autonomous penetration ...",
+      "html_file": "EV-D613713582A8.html",
+      "html_sha256": "8ca62cc4e2900217edab45667677264a1a0a18b559a2f789eb35a9bf1cb3ffea",
+      "png_file": "EV-D613713582A8.png",
+      "png_sha256": "ef5f455c4bf828517c688838578c6419b644e31cf5a03c7be759d1925d262182"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "ARTEX \u2014 Autonomous Pentesting Console for AI Security Agents",
+    "url": "https://artex.lol/",
+    "source": "Web",
+    "summary": "ARTEX, an open\u2011source autonomous pentesting console, lets AI security agents plan, execute, and review penetration\u2011testing engagements across an organization\u2019s external and internal assets such as acme.com, shop.acme.com, and related APIs. It works by deploying large\u2011language\u2011model\u2011driven agents that use modular skills and tools to autonomously discover, exploit, and pivot through network services, mimicking attacker techniques without human intervention. To defend, the console should be isolated on a dedicated, firewall\u2011segmented network with least\u2011privilege service accounts, disabled outbound internet access for the agents, and continuous logging and alerting of all AI\u2011driven activities.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-ADE5797773D5",
+      "utc_acquired": "2026-12-02T10:08:56Z",
+      "source_url": "https://artex.lol/",
+      "title": "ARTEX \u2014 Autonomous Pentesting Console for AI Security Agents",
+      "html_file": "EV-ADE5797773D5.html",
+      "html_sha256": "d60f5056de415aa27aa0b758c2012acc3270053688047070e3126b9da7e314ad",
+      "png_file": "EV-ADE5797773D5.png",
+      "png_sha256": "3900b2b3e6cc18b0678801a7c2d681a42c046c9b71fe6261883d12edab7c0b3d"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "GitHub - lenaxia/artex: ARTEX - AI autonomous pentest system ...",
+    "url": "https://github.com/lenaxia/artex",
+    "source": "Web",
+    "summary": "ARTEX, an AI-powered autonomous penetration testing system developed by lenaxia, has been published on GitHub and affects organizations and network assets by automating offensive security assessments. The repository page does not describe a specific technical flaw or attack mechanism, only that the system leverages AI to conduct autonomous pentesting operations. No exact defensive network or system configuration fix is provided in the available content.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-D64AA8BC0B8B",
+      "utc_acquired": "2026-12-02T10:09:10Z",
+      "source_url": "https://github.com/lenaxia/artex",
+      "title": "GitHub - lenaxia/artex: ARTEX - AI autonomous pentest system ...",
+      "html_file": "EV-D64AA8BC0B8B.html",
+      "html_sha256": "e93dcca157e2bd5ac5442a3456cd897db691c419d22b9f931d03048578e777b6",
+      "png_file": "EV-D64AA8BC0B8B.png",
+      "png_sha256": "309fa58b197cbe42a324ae7301821e2bd4e1155b0b5720aff91a367b0bd720cc"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "ARTEX GitHub repo: AI pentest framework and forks | ARTEX.sh",
+    "url": "https://www.artex.sh/",
+    "source": "Web",
+    "summary": "The original ARTEX open\u2011source AI pentest framework was taken down on 2026\u201110\u201108 after threat actors leveraged it in a breach of South Korean banks, affecting financial institutions and the 707 public forks of the code. ARTEX operates by an AI planner that dispatches tool\u2011running intents to worker processes, which execute commands such as nmap, curl or Playwright through a recording proxy on port\u202f8788, with each step validated by guard rules, an LLM judge and human review before findings are written to internal graphs. To defend, block outbound traffic to port\u202f8788 and any ARTEX\u2011related endpoints, enforce strict egress filtering and tool whitelisting for AI agents, and isolate or disable the AGPL\u2011licensed binary and its Docker images on production networks.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-77A5653BB46C",
+      "utc_acquired": "2026-12-02T10:10:00Z",
+      "source_url": "https://www.artex.sh/",
+      "title": "ARTEX GitHub repo: AI pentest framework and forks | ARTEX.sh",
+      "html_file": "EV-77A5653BB46C.html",
+      "html_sha256": "744934bb515b62fd424eed26d382c1f0b6f4855a58e9032bc207178353281820",
+      "png_file": "EV-77A5653BB46C.png",
+      "png_sha256": "400ca809a5a06f603ce14741eda8fa40dd498143b79f3ce472fae3e7fb090807"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "Threat Overview of ARTEX Autonomous Penetration Testing Framework",
+    "url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+    "source": "Web",
+    "summary": "New security report detected under 'Threat Overview of ARTEX Autonomous Penetration Testing Framework'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-43BF988E7F8D",
+      "utc_acquired": "2026-12-02T10:10:17Z",
+      "source_url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+      "title": "Threat Overview of ARTEX Autonomous Penetration Testing Framework",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "What defenders need to know about ARTEX, the agentic AI ...",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+    "source": "Web",
+    "summary": "Threat actors are abusing ARTEX, an agentic AI framework, affecting defenders and AI-driven security environments. Attackers exploit the framework's autonomous agent capabilities to orchestrate unauthorized actions and bypass security controls through compromised agent workflows. Defenders should enforce least-privilege access for AI agents, segment agent workloads from critical systems, and continuously monitor agent behavior using identity and threat detection tools.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-318243FD3323",
+      "utc_acquired": "2026-12-02T10:10:19Z",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "title": "What defenders need to know about ARTEX, the agentic AI ...",
+      "html_file": "EV-318243FD3323.html",
+      "html_sha256": "43c9b830df1f7860e6a2e2ee4cd85dfe529931c720d258045daac08eb67bcd4b",
+      "png_file": "EV-318243FD3323.png",
+      "png_sha256": "fa3a7557da840e83264062ec9cd59c540a7db265573980f66b81a38546efa333"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "ArtexPot Looks to Turn Tables on AI Pen Testing Tool",
+    "url": "https://www.darkreading.com/cybersecurity-operations/artexpot-turns-tables-ai-pen-testing-tool",
+    "source": "Dark Reading",
+    "summary": "ArtexPot said it is building new measures to turn the tables on an AI\u2011driven penetration\u2011testing tool that has already been used to steal corporate credentials and launch zero\u2011day exploits. The tool works by sending large\u2011language\u2011model prompts to an autonomous agent that discovers vulnerabilities, writes exploit scripts, and delivers them automatically, thereby bypassing traditional signature\u2011based scans and social\u2011engineering tricks. ArtexPot\u2019s defense plan involves isolating the AI inference engine on a separate VLAN, blocking unnecessary outbound connections, and regularly updating the model while enforcing strict input validation and network segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": [
+        "3e902b4f0859291fd322f90ebc26a2b7"
+      ]
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1059 Command & Scripting",
+      "T1078 Valid Accounts / Default Creds"
+    ],
+    "evidence": {
+      "evidence_id": "EV-F513367D418B",
+      "utc_acquired": "2026-12-02T10:05:33Z",
+      "source_url": "https://www.darkreading.com/cybersecurity-operations/artexpot-turns-tables-ai-pen-testing-tool",
+      "title": "ArtexPot Looks to Turn Tables on AI Pen Testing Tool",
+      "html_file": "EV-F513367D418B.html",
+      "html_sha256": "2d2272b28c2d18fe04584bfcd12f99f02b127c0eba00c5c5e62c0a92d7a5af8d",
+      "png_file": "EV-F513367D418B.png",
+      "png_sha256": "5ff587a5a0f1390dfecd8fa530d359a5e2e300e0b0ec07fc3086155e414958a2"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "Microsoft: Salt Typhoon\u2019s ARTEX wins access \u2018in a matter of minutes\u2019",
+    "url": "https://thenextweb.com/news/microsoft-artex-salt-typhoon-north-korea-state-hackers",
+    "source": "TNW",
+    "summary": "Microsoft reports that the ARTEX tool, now deployed by China-linked Salt Typhoon and North Korean hackers, can achieve privileged access within minutes. ARTEX operates by exploiting network burst patterns to rapidly bypass authentication and escalate privileges, as detailed in Microsoft's analysis of the tool's mechanics and seller origins. Defenders should monitor for anomalous network burst signatures and harden credential access controls to block ARTEX's rapid privilege escalation pathway.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1078 Valid Accounts / Default Creds"
+    ],
+    "evidence": {
+      "evidence_id": "EV-1878078E28DD",
+      "utc_acquired": "2026-12-02T10:07:29Z",
+      "source_url": "https://thenextweb.com/news/microsoft-artex-salt-typhoon-north-korea-state-hackers",
+      "title": "Microsoft: Salt Typhoon\u2019s ARTEX wins access \u2018in a matter of minutes\u2019",
+      "html_file": "EV-1878078E28DD.html",
+      "html_sha256": "930827edb422e510f4804114ef41f2b47c1887faccc521cedc5257987c5ea56f",
+      "png_file": "EV-1878078E28DD.png",
+      "png_sha256": "f6d43c282584672336bb5e0acb043685136bb9dc3143e863f7df808bbb61cddb"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "Artex",
+    "url": "https://grokipedia.com/page/Artex",
+    "source": "Web",
+    "summary": "Artex, a textured coating material developed in 1935 for decorative wall and ceiling finishes, was widely used in UK post-war housing and contains chrysotile asbestos fibers that pose health risks to occupants of pre-1990s buildings. When Artex is sanded, scraped, or drilled, the encapsulated asbestos fibers are released into airborne particles, creating inhalation hazards linked to asbestosis, lung cancer, and mesothelioma. UK regulations banned asbestos in building materials by 1999, requiring professional assessment, encapsulation, or certified remediation before any disturbance, with strict wetting, sealing, and disposal protocols to prevent fiber release.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "mitre": [
+      "T1595 Active Scanning / Recon"
+    ],
+    "evidence": {
+      "evidence_id": "EV-E8754A3972A3",
+      "utc_acquired": "2026-12-02T10:08:23Z",
+      "source_url": "https://grokipedia.com/page/Artex",
+      "title": "Artex",
+      "html_file": "EV-E8754A3972A3.html",
+      "html_sha256": "6e96d4f7f3c698df93fa0dac661edfcc6d586197f35138a3b19394950f3c6cf4",
+      "png_file": "EV-E8754A3972A3.png",
+      "png_sha256": "2fa1fbc0c042a8a88bfe2fa493d87e29f2ade8530afd14b7151973d50f6ed63e"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
+    "keyword": "artex",
+    "title": "AI-driven, large-scale nation-state campaign using ARTEX ...",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+    "source": "Web",
+    "summary": "A large-scale, AI-driven nation-state campaign orchestrated by Storm-0940 exploited a Connectwise supply chain compromise using ARTEX agentic AI, affecting global enterprises relying on Connectwise software platforms. The attack mechanism leverages ARTEX's autonomous agentic AI to dynamically infiltrate, propagate, and exfiltrate data within Connectwise environments, bypassing traditional security controls through adaptive, signature-less intrusion techniques. Microsoft recommends immediate patching of Connectwise systems, deployment of Microsoft Defender for Endpoint with ARTEX-specific indicators of compromise, and enforcement of zero-trust network segmentation to block lateral movement.",
+    "iocs": {
+      "cves": [],
+      "ips": [
+        "144[.]172[.]64[.]128",
+        "144[.]172[.]64[.]60",
+        "144[.]172[.]64[.]99"
+      ],
+      "hashes": [],
+      "wallets": [
+        "10777cd3364d440c86ed5270a94a5f24"
+      ]
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1041 Exfiltration Over C2",
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-F111D392DD54",
+      "utc_acquired": "2026-12-02T10:09:32Z",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+      "title": "AI-driven, large-scale nation-state campaign using ARTEX ...",
+      "html_file": "EV-F111D392DD54.html",
+      "html_sha256": "3312b2fa0c30112085b39840aa7c56342e15cffb7c292e182f813a7bb95cc536",
+      "png_file": "EV-F111D392DD54.png",
+      "png_sha256": "00194bc44d3d070f1589602c8667b812a9dc51797635a4e6a7b08deb54b833a0"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:10 PKT"
+  },
+  {
     "keyword": "firewall",
     "title": "What Does a Firewall Do To Protect My Home Network",
     "url": "https://www.techrepublic.com/article/what-does-a-firewall-do/",
