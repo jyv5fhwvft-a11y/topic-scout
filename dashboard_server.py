@@ -1,6 +1,7 @@
 ﻿import base64, csv, hashlib, html, http.server, io, json, os, socketserver, subprocess, threading, urllib.parse, webbrowser
 from forensic_engine import build_stix_bundle, build_case_dossier_html
 from doc_converter import convert_and_seal_file
+from pro_tools import redact_pii, compare_texts, ask_vault, generate_citations_and_sigma
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PY_EXE = r"C:\Users\amir7\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
@@ -161,6 +162,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif self.path == "/api/keywords":
             kws = [k.strip() for k in body.get("keywords", []) if k.strip()]
             save_keywords(kws); self.send_json({"saved": True, "keywords": kws})
+        elif self.path == "/api/redact":
+            self.send_json(redact_pii(body.get("text", "")))
+        elif self.path == "/api/diff":
+            self.send_json(compare_texts(body.get("text_a", ""), body.get("text_b", ""), body.get("label_a", "Version A"), body.get("label_b", "Version B")))
+        elif self.path == "/api/ask":
+            self.send_json(ask_vault(body.get("question", "")))
+        elif self.path == "/api/cite_sigma":
+            idx = int(body.get("index", 0))
+            alerts = get_all_alerts()
+            target = alerts[idx] if 0 <= idx < len(alerts) else {}
+            self.send_json(generate_citations_and_sigma(target))
         elif self.path == "/api/annotate":
             idx = int(body.get("index", -1))
             alerts = get_all_alerts()
@@ -178,3 +190,4 @@ if __name__ == "__main__":
     webbrowser.open(f"http://127.0.0.1:{PORT}")
     with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
         httpd.serve_forever()
+
