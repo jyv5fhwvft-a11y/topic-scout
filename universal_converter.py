@@ -143,14 +143,35 @@ def serialize_records(records, target_ext):
         buf = io.BytesIO(); wb.save(buf); return buf.getvalue()
     return None
 
+MAX_UNCOMPRESSED_BYTES = 2 * 1024 * 1024 * 1024
+
+def validate_member_path(base_dir, member_name):
+    dest = os.path.abspath(os.path.join(base_dir, member_name))
+    if not dest.startswith(os.path.abspath(base_dir) + os.sep) and dest != os.path.abspath(base_dir):
+        raise ValueError(f"Zip-Slip path traversal blocked: {member_name}")
+    return dest
+
 def convert_archive(src_path, src_ext, target_ext):
     with tempfile.TemporaryDirectory() as tmp:
         ext_dir = os.path.join(tmp, "extracted")
         os.makedirs(ext_dir, exist_ok=True)
+        total_bytes = 0
         if src_ext == ".zip":
-            with zipfile.ZipFile(src_path, "r") as zf: zf.extractall(ext_dir)
+            with zipfile.ZipFile(src_path, "r") as zf:
+                for info in zf.infolist():
+                    total_bytes += info.file_size
+                    if total_bytes > MAX_UNCOMPRESSED_BYTES:
+                        raise ValueError("Archive decompression bomb blocked (>2 GB)")
+                    validate_member_path(ext_dir, info.filename)
+                zf.extractall(ext_dir)
         else:
-            with tarfile.open(src_path, "r:*") as tf: tf.extractall(ext_dir)
+            with tarfile.open(src_path, "r:*") as tf:
+                for member in tf.getmembers():
+                    total_bytes += member.size
+                    if total_bytes > MAX_UNCOMPRESSED_BYTES:
+                        raise ValueError("Archive decompression bomb blocked (>2 GB)")
+                    validate_member_path(ext_dir, member.name)
+                tf.extractall(ext_dir)
         out_buf = io.BytesIO()
         if target_ext == ".zip":
             with zipfile.ZipFile(out_buf, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -159,6 +180,9 @@ def convert_archive(src_path, src_ext, target_ext):
                         fp = os.path.join(root, f)
                         zf.write(fp, os.path.relpath(fp, ext_dir))
             return out_buf.getvalue()
+        mode = "w:gz" if target_ext in (".tar.gz", ".tgz") else ("w:bz2" if target_ext == ".tar.bz2" else ("w:xz" if target_ext == ".tar.xz" else "w"))
+        with tarfile.open(fileobj=out_buf, mode=mode) as tf: tf.add(ext_dir, arcname=".")
+        return out_buf.getvalue()
         mode = "w:gz" if target_ext in (".tar.gz", ".tgz") else ("w:bz2" if target_ext == ".tar.bz2" else ("w:xz" if target_ext == ".tar.xz" else "w"))
         with tarfile.open(fileobj=out_buf, mode=mode) as tf: tf.add(ext_dir, arcname=".")
         return out_buf.getvalue()
@@ -284,6 +308,7 @@ def convert_any_file(filename, raw_bytes, target_ext):
     out_name = f"{base_name}_converted{target_ext}"
     open(os.path.join(OUT_DIR, out_name), "wb").write(out_bytes)
     return {"output_filename": out_name, "download_url": f"/converted/{out_name}", "size_bytes": len(out_bytes), "sha256": hashlib.sha256(out_bytes).hexdigest()}
+
 
 
 

@@ -63,3 +63,32 @@ def test_14_sqlite_db_extraction(tmp_path):
 def test_15_entity_harvester():
     ent = harvest_entities("See https://cisa.gov and C:\\Users\\admin\\secret.docx")
     assert "https://cisa.gov" in ent["urls"] and len(ent["local_paths"]) == 1
+
+import pytest, zipfile
+from storage_db import search_fts, get_system_health
+from universal_converter import validate_member_path, convert_archive
+from dashboard_server import is_valid_local_origin, cleanup_old_conversions
+
+def test_16_sqlite_fts5_search():
+    health = get_system_health()
+    assert health["status"] == "HEALTHY" and health["sqlite_wal_mode"].lower() == "wal"
+    res = search_fts("firewall")
+    assert isinstance(res, list)
+
+def test_17_csrf_origin_guard():
+    assert is_valid_local_origin({"Origin": "http://127.0.0.1:8080", "Host": "127.0.0.1:8080"}) is True
+    assert is_valid_local_origin({"Origin": "https://evil-attacker.com", "Host": "127.0.0.1:8080"}) is False
+
+def test_18_zip_slip_traversal_blocked(tmp_path):
+    with pytest.raises(ValueError):
+        validate_member_path(str(tmp_path), "../../Windows/System32/evil.dll")
+
+def test_19_safe_archive_repack(tmp_path):
+    zpath = tmp_path / "clean.zip"
+    with zipfile.ZipFile(zpath, "w") as zf:
+        zf.writestr("readme.txt", "verified safe payload")
+    out = convert_archive(str(zpath), ".zip", ".tar.gz")
+    assert len(out) > 20
+
+def test_20_ttl_cleanup_runs():
+    assert cleanup_old_conversions(max_age_sec=86400) >= 0

@@ -3,13 +3,14 @@ from forensic_engine import build_stix_bundle, build_case_dossier_html
 from doc_converter import convert_and_seal_file
 from pro_tools import redact_pii, compare_texts, ask_vault, generate_citations_and_sigma
 from universal_converter import convert_any_file, OUT_DIR
-from storage_db import load_all_alerts, update_case_note, log_error, DB_PATH
+import time
+from storage_db import load_all_alerts, update_case_note, search_fts, get_system_health, log_error, DB_PATH
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PY_EXE = r"C:\Users\amir7\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
 KW_PATH = os.path.join(BASE_DIR, "keywords.json")
 VAULT_DIR = os.path.join(BASE_DIR, "EVIDENCE_VAULT")
-STATE = {"running": False, "status": "Idle — Production Hardened v10.0 (SQLite WAL + Streaming)", "last_query": "Full Watchlist"}
+STATE = {"running": False, "status": "Idle — Google-Grade v10.1 (FTS5 + CSRF Guard + WAL)", "last_query": "Full Watchlist"}
 
 def file_sha256(name):
     p = os.path.join(BASE_DIR, name)
@@ -64,6 +65,27 @@ SHA-512:{hashes.get('sha512','N/A')}</pre>
     <h3>5. Harvested Entities & IOCs</h3><pre style="background:#f1f5f9;padding:12px;border-radius:8px;font-size:12px;">{html.escape(json.dumps({'iocs': a.get('iocs',{}), 'entities': df.get('entities',{})}, indent=2))}</pre>
     </body></html>"""
 
+ALLOWED_ORIGINS = {"http://127.0.0.1:8080", "http://localhost:8080"}
+
+def is_valid_local_origin(headers):
+    origin = headers.get("Origin", "").strip()
+    if origin and origin not in ALLOWED_ORIGINS:
+        return False
+    host = headers.get("Host", "").strip()
+    if host and host not in {"127.0.0.1:8080", "localhost:8080"}:
+        return False
+    return True
+
+def cleanup_old_conversions(max_age_sec=86400):
+    if not os.path.exists(OUT_DIR): return 0
+    now, removed = time.time(), 0
+    for fn in os.listdir(OUT_DIR):
+        fp = os.path.join(OUT_DIR, fn)
+        if os.path.isfile(fp) and (now - os.path.getmtime(fp)) > max_age_sec:
+            try: os.remove(fp); removed += 1
+            except Exception as e: log_error("TTL cleanup", e)
+    return removed
+
 def stream_body_to_temp(rfile, length):
     tf = tempfile.NamedTemporaryFile(delete=False)
     rem = length
@@ -108,7 +130,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path == "/api/alerts":
+        if parsed.path == "/api/health":
+            self.send_json(get_system_health())
+        elif parsed.path == "/api/search_fts":
+            q = urllib.parse.parse_qs(parsed.query).get("q", [""])[0]
+            self.send_json({"query": q, "results": search_fts(q)})
+        elif parsed.path == "/api/alerts":
             alerts = load_all_alerts()
             self.send_json({"state": STATE, "alerts": alerts, "keywords": get_keywords(), "integrity": get_integrity(), "graph": build_entity_graph(alerts)})
         elif parsed.path == "/api/forensic_report":
@@ -160,6 +187,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(html_doc.encode("utf-8"))
 
     def do_POST(self):
+        if not is_valid_local_origin(self.headers):
+            self.send_response(403); self.end_headers()
+            self.wfile.write(b'{"error":"Forbidden cross-origin request"}')
+            return
+        cleanup_old_conversions()
         length = int(self.headers.get("Content-Length", 0))
         if self.path == "/api/stream_upload":
             fname = urllib.parse.unquote(self.headers.get("X-Filename", "upload.bin"))
@@ -215,3 +247,4 @@ if __name__ == "__main__":
     webbrowser.open(f"http://127.0.0.1:{PORT}")
     with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
         httpd.serve_forever()
+
