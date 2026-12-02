@@ -1,5 +1,258 @@
 [
   {
+    "keyword": "firewall",
+    "title": "The Role Of Firewall As A Service In The Evolving Security Landscape",
+    "url": "https://www.forbes.com/councils/forbestechcouncil/2020/08/28/the-role-of-firewall-as-a-service-in-the-evolving-security-landscape/",
+    "source": "Forbes",
+    "summary": "In 2020 a wave of ransomware and phishing attacks hit enterprises that migrated to cloud services, making them vulnerable to the new firewall\u2011as\u2011a\u2011service models. Attackers exploited a critical API gap in the firewall\u2011as\u2011a\u2011service platform\u2014an absent rate limit and weak admin authentication\u2014that let them inject malicious policies and take control of the perimeter. To defend, organizations must place the firewall\u2011as\u2011a\u2011service instance on its own isolated VLAN, block unnecessary ports, require MFA for all admin actions, and maintain the latest security patches.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-E50FE7C16198",
+      "utc_acquired": "2026-12-02T10:35:25Z",
+      "source_url": "https://www.forbes.com/councils/forbestechcouncil/2020/08/28/the-role-of-firewall-as-a-service-in-the-evolving-security-landscape/",
+      "title": "The Role Of Firewall As A Service In The Evolving Security Landscape",
+      "html_file": "EV-E50FE7C16198.html",
+      "html_sha256": "592ebf33af2af6b85fd2c955e895b39a48af6b49e8ad8477099d82d3133a7f0e",
+      "png_file": "EV-E50FE7C16198.png",
+      "png_sha256": "dc7bda6afb7009da116d6a47330007def1f5cd5b3726cd3b282563bf08f4fdec"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:39 PKT"
+  },
+  {
+    "keyword": "firewall",
+    "title": "The best firewall software for 2026: Reviewed by the experts",
+    "url": "https://www.msn.com/en-us/technology/cybersecurity/the-best-firewall-software-for-2026-reviewed-by-the-experts/ar-AA2ch0h1?ocid=BingNewsVerp",
+    "source": "MSN",
+    "summary": "New security report detected under 'The best firewall software for 2026: Reviewed by the experts'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-58046DF3456D",
+      "utc_acquired": "2026-12-02T10:35:39Z",
+      "source_url": "https://www.msn.com/en-us/technology/cybersecurity/the-best-firewall-software-for-2026-reviewed-by-the-experts/ar-AA2ch0h1?ocid=BingNewsVerp",
+      "title": "The best firewall software for 2026: Reviewed by the experts",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:39 PKT"
+  },
+  {
+    "keyword": "firewall",
+    "title": "\u00d8rsted builds compliance into automation, speeds firewall changes",
+    "url": "https://www.networkworld.com/article/4229048/orsted-builds-compliance-into-automation-speeds-firewall-changes.html",
+    "source": "Network World",
+    "summary": "\u00d8rsted faced slow, error-prone firewall changes that put its network security and compliance posture at risk. The technical issue involved manual or unvalidated firewall policy updates that could bypass compliance checks and introduce risky configurations. The defensive fix was to enable automated compliance validation and policy enforcement within the firewall change management workflow before updates were applied.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-2882214913FE",
+      "utc_acquired": "2026-12-02T10:35:45Z",
+      "source_url": "https://www.networkworld.com/article/4229048/orsted-builds-compliance-into-automation-speeds-firewall-changes.html",
+      "title": "\u00d8rsted builds compliance into automation, speeds firewall changes",
+      "html_file": "EV-2882214913FE.html",
+      "html_sha256": "9c027997c58ea61d6e5f8ff78a149a1f6d371c799b3c88bfca196c40fa6b7783",
+      "png_file": "EV-2882214913FE.png",
+      "png_sha256": "81f3abedc06f6958c63614d7accaf68b20e8396c35f5850b78768134b5f1c29e"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:39 PKT"
+  },
+  {
+    "keyword": "firewall",
+    "title": "What Firewall, Flow and DNS Logs Already Reveal About an Intrusion",
+    "url": "https://circleid.com/posts/what-firewall-flow-and-dns-logs-already-reveal-about-an-intrusion",
+    "source": "CircleID",
+    "summary": "Unable to summarize: the provided content contains only website navigation and header elements, not the actual article text about firewall, flow, and DNS log analysis for intrusion detection.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-0106B217BD38",
+      "utc_acquired": "2026-12-02T10:36:37Z",
+      "source_url": "https://circleid.com/posts/what-firewall-flow-and-dns-logs-already-reveal-about-an-intrusion",
+      "title": "What Firewall, Flow and DNS Logs Already Reveal About an Intrusion",
+      "html_file": "EV-0106B217BD38.html",
+      "html_sha256": "1c532f73842fbc821c37cdb69c19094e9ac0f6453c71ba5024cc627bc1d920a6",
+      "png_file": "EV-0106B217BD38.png",
+      "png_sha256": "9dfc1282338d5cd0e6d75618c7f7c05967205e48552bd31329806e2c48037a37"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:39 PKT"
+  },
+  {
+    "keyword": "firewall",
+    "title": "Fortinet\u2019s new FortiGate platform converges firewall, SASE technologies",
+    "url": "https://www.networkworld.com/article/4202426/fortinets-new-fortigate-platform-converges-firewall-sase-technologies.html",
+    "source": "Network World",
+    "summary": "Fortinet unveiled a new FortiGate platform that merges traditional firewall capabilities with Secure Access Service Edge (SASE) features, targeting enterprises that need unified network security and cloud\u2011access protection. The platform operates by employing a single policy engine and integrated threat intelligence that secures traffic across on\u2011premises, cloud, and remote users, effectively replacing separate firewall and SASE appliances. To defend the network, organizations should deploy the latest FortiOS version on their FortiGate devices, enable the built\u2011in SASE module, and apply unified security policies with automated SD\u2011WAN routing.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-81B8BDBDE53D",
+      "utc_acquired": "2026-12-02T10:36:47Z",
+      "source_url": "https://www.networkworld.com/article/4202426/fortinets-new-fortigate-platform-converges-firewall-sase-technologies.html",
+      "title": "Fortinet\u2019s new FortiGate platform converges firewall, SASE technologies",
+      "html_file": "EV-81B8BDBDE53D.html",
+      "html_sha256": "87edaa0995a366ea9e996f2a1c81b50a1907761a2e7b78ee3115f6fb234e5607",
+      "png_file": "EV-81B8BDBDE53D.png",
+      "png_sha256": "2c2952fc6859e36154b0e2f1641b42a00e1f80f5327f9cbc73792303524ea79e"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:39 PKT"
+  },
+  {
+    "keyword": "firewall",
+    "title": "$1 of GPT-5.1 tokens finds new ways around China\u2019s Great Firewall",
+    "url": "https://www.theregister.com/security/2026/11/23/1-of-gpt-51-tokens-finds-new-ways-around-chinas-great-firewall/5311532",
+    "source": "The Register",
+    "summary": "Researchers demonstrated that roughly $1 of GPT-5.1 tokens was enough to uncover new ways around China\u2019s Great Firewall, affecting users and network defenders who rely on the firewall for access control. The attack works by using GPT-5.1 to generate novel obfuscated prompts and traffic patterns that evade the Great Firewall\u2019s real-time filtering and censorship logic. Defensively, the fix is to configure the firewall with a default-deny egress policy and enable DNS sinkholing for newly observed evasion domains.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-82CF2A2E564D",
+      "utc_acquired": "2026-12-02T10:37:17Z",
+      "source_url": "https://www.theregister.com/security/2026/11/23/1-of-gpt-51-tokens-finds-new-ways-around-chinas-great-firewall/5311532",
+      "title": "$1 of GPT-5.1 tokens finds new ways around China\u2019s Great Firewall",
+      "html_file": "EV-82CF2A2E564D.html",
+      "html_sha256": "1cc35755323bd6295eb2fb5a82f7f761a745e845a74ff80a8bc0a841fc8ad1a9",
+      "png_file": "EV-82CF2A2E564D.png",
+      "png_sha256": "dfd54b95ad3baa0d3bbf1c3ff641fbfd34f887957f7132e99cf1eb6e72d389d1"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:39 PKT"
+  },
+  {
+    "keyword": "firewall",
+    "title": "Muro di fuoco (book)",
+    "url": "https://grokipedia.com/page/muro_di_fuoco_(book)",
+    "source": "Web",
+    "summary": "An international cyber conspiracy destabilizes global financial markets by exploiting impenetrable digital barriers, targeting vulnerable infrastructure in a technologically advanced society. The attack mechanism uses covert malware and compromised firewalls to infiltrate financial networks, manipulating market data while evading detection through encrypted digital barriers. The defensive fix requires implementing strict network segmentation, real-time intrusion prevention systems, and updated firewall configurations with continuous monitoring to block covert financial cyber intrusions.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-E8114F978692",
+      "utc_acquired": "2026-12-02T10:39:35Z",
+      "source_url": "https://grokipedia.com/page/muro_di_fuoco_(book)",
+      "title": "Muro di fuoco (book)",
+      "html_file": "EV-E8114F978692.html",
+      "html_sha256": "d244371707b37b2f1fb50482f242376cc3858c30f5ab21f63a26def5edd71131",
+      "png_file": "EV-E8114F978692.png",
+      "png_sha256": "9dec5691b2595162486272d0d119b559ad33ad6329f6dacab80bb4bd5bb90972"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 15:39 PKT"
+  },
+  {
     "keyword": "artex",
     "title": "ARTEX AI Cyberattack: What is it? Why is FBI issuing warning about hacking?",
     "url": "https://economictimes.indiatimes.com/world/us/artex-ai-cyberattack-what-is-it-why-is-fbi-issuing-warning-about-hacking/articleshow/135940083.cms",
