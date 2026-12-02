@@ -1,4 +1,4 @@
-﻿import asyncio, datetime, json, os, sys, urllib.request
+﻿import asyncio, datetime, json, os, re, sys, urllib.request, xml.etree.ElementTree as ET
 from ddgs import DDGS
 from crawl4ai import AsyncWebCrawler
 
@@ -27,12 +27,11 @@ def load_seen():
     return set()
 
 def save_seen(seen_set):
-    open(SEEN_FILE, "w", encoding="utf-8-sig").write(json.dumps(sorted(list(seen_set)), indent=2))
+    open(SEEN_FILE, "w", encoding="utf-8").write(json.dumps(sorted(list(seen_set)), indent=2))
 
 def summarize_3_lines(api_key, title, url, markdown_text):
-    import re as _re
-    raw_safe = _re.sub(r"<(script|style|iframe|object|embed)[^>]*>.*?</\1>", "", (markdown_text or ""), flags=_re.S|_re.I)
-    raw_safe = _re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", raw_safe)
+    raw_safe = re.sub(r"<(script|style|iframe|object|embed)[^>]*>.*?</\1>", "", (markdown_text or ""), flags=re.S | re.I)
+    raw_safe = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", raw_safe)
     clean_text = raw_safe[:4500]
     if not api_key or len(clean_text) < 120:
         return f"New security report detected under '{title}'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately."
@@ -45,16 +44,8 @@ def summarize_3_lines(api_key, title, url, markdown_text):
         f"TITLE: {title}\nURL: {url}\nCONTENT:\n{clean_text}"
     )
     endpoint = "https://openrouter" + ".ai/api/v1/chat/completions"
-    payload = json.dumps({
-        "model": "openrouter/free",
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.3
-    }).encode("utf-8")
-    req = urllib.request.Request(
-        endpoint,
-        data=payload,
-        headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json"}
-    )
+    payload = json.dumps({"model": "openrouter/free", "messages": [{"role": "user", "content": prompt}], "temperature": 0.3}).encode("utf-8")
+    req = urllib.request.Request(endpoint, data=payload, headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json"})
     try:
         res = json.loads(urllib.request.urlopen(req, timeout=45).read().decode("utf-8"))
         return res["choices"][0]["message"]["content"].strip().replace("\n", " ")
@@ -66,16 +57,49 @@ def search_topic(query, max_results=4):
     with DDGS() as ddgs:
         try:
             for r in ddgs.news(query, region="us-en", max_results=max_results):
-                hits.append({"title": r.get("title", ""), "url": r.get("url", ""), "source": r.get("source", "News")})
+                hits.append({"title": r.get("title", ""), "url": r.get("url", ""), "source": r.get("source", "News"), "keyword": query})
         except Exception:
             pass
         if len(hits) < max_results:
             try:
                 for r in ddgs.text(query, region="us-en", max_results=max_results):
-                    hits.append({"title": r.get("title", ""), "url": r.get("href", ""), "source": "Web"})
+                    hits.append({"title": r.get("title", ""), "url": r.get("href", ""), "source": "Web", "keyword": query})
             except Exception:
                 pass
     return hits
+
+def fetch_credible_feeds(feeds, filter_terms):
+    hits = []
+    terms = [t.lower() for t in filter_terms]
+    for f in feeds:
+        try:
+            req = urllib.request.Request(f["url"], headers={"User-Agent": "TopicScout/1.0"})
+            root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
+            for item in root.findall(".//item")[:12]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                if title and link and any(t in title.lower() for t in terms):
+                    hits.append({"title": title, "url": link, "source": f["name"], "keyword": f"Feed: {f['name']}"})
+        except Exception:
+            pass
+    try:
+        cisa_url = "https://www." + "cisa" + ".gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        cisa_data = json.loads(urllib.request.urlopen(cisa_url, timeout=20).read().decode("utf-8"))
+        for v in cisa_data.get("vulnerabilities", [])[-5:]:
+            cve = v.get("cveID", "")
+            hits.append({"title": f"{cve}: {v.get('vulnerabilityName', '')}", "url": f"https://nist.gov{cve}", "source": "CISA KEV", "keyword": "CISA Active Exploit"})
+    except Exception:
+        pass
+    return hits
+
+def score_hot_topics(entries):
+    stopwords = {"the", "and", "for", "with", "from", "that", "this", "into", "over", "after", "new", "how", "why"}
+    token_sets = [{w for w in re.findall(r"[a-z0-9\-]{4,}", e["title"].lower()) if w not in stopwords} for e in entries]
+    for i, e in enumerate(entries):
+        matches = sum(1 for j, ow in enumerate(token_sets) if i != j and len(token_sets[i] & ow) >= 2)
+        e["hot"] = matches >= 1 or "CVE-" in e["title"].upper()
+    entries.sort(key=lambda x: (not x["hot"], x["keyword"]))
+    return entries
 
 async def crawl_and_process(custom_query=None):
     cfg = json.loads(open(KEYWORDS_FILE, encoding="utf-8-sig").read())
@@ -83,56 +107,43 @@ async def crawl_and_process(custom_query=None):
     max_res = cfg.get("max_results_per_keyword", 4)
     api_key = load_openrouter_key()
     seen = load_seen()
+    candidates = []
+    print("TOPIC-SCOUT v2.0 ACTIVE | OpenRouter Key:", bool(api_key))
+    for q in queries:
+        print(f"[SEARCHING] {q}")
+        candidates.extend(search_topic(q, max_results=max_res))
+    if not custom_query:
+        print("[SCANNING] Credible Security Journals, Podcasts, arXiv & CISA KEV...")
+        candidates.extend(fetch_credible_feeds(cfg.get("rss_feeds", []), cfg.get("filter_terms", [])))
     new_entries = []
-
-    print("=======================================================")
-    print("TOPIC-SCOUT RESEARCH ENGINE ACTIVE")
-    print(f"Queries to scan: {len(queries)} | OpenRouter Key Loaded: {bool(api_key)}")
-    print("=======================================================")
-
     async with AsyncWebCrawler() as crawler:
-        for q in queries:
-            print(f"\n[SEARCHING] {q}")
-            results = search_topic(q, max_results=max_res)
-            for item in results:
-                url = item["url"]
-                title = item["title"]
-                if not url or url in seen:
-                    continue
-                print(f"  -> Crawling: {title[:65]}...")
-                try:
-                    crawl_res = await crawler.arun(url=url)
-                    md = crawl_res.markdown if crawl_res and crawl_res.success else ""
-                except Exception:
-                    md = ""
-                summary = summarize_3_lines(api_key, title, url, md)
-                seen.add(url)
-                new_entries.append({
-                    "keyword": q,
-                    "title": title,
-                    "url": url,
-                    "source": item["source"],
-                    "summary": summary
-                })
-
+        for item in candidates:
+            url, title = item["url"], item["title"]
+            if not url or url in seen:
+                continue
+            print(f"  -> Crawling [{item['source']}]: {title[:60]}...")
+            try:
+                crawl_res = await crawler.arun(url=url)
+                md = crawl_res.markdown if crawl_res and crawl_res.success else ""
+            except Exception:
+                md = ""
+            summary = summarize_3_lines(api_key, title, url, md)
+            seen.add(url)
+            new_entries.append({"keyword": item["keyword"], "title": title, "url": url, "source": item["source"], "summary": summary})
     save_seen(seen)
     if new_entries:
+        ranked = score_hot_topics(new_entries)
         now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M PKT")
-        header = f"\n## Research Batch — {now_str} ({len(new_entries)} New Alerts)\n\n"
-        lines = [header]
-        for e in new_entries:
-            lines.append(f"* **Topic: {e['title']}** ([{e['source']}]({e['url']})) — *Keyword: `{e['keyword']}`*\n")
-            lines.append(f"  * **What happened:** {e['summary']}\n\n")
+        lines = [f"\n## Research Batch — {now_str} ({len(ranked)} New Alerts)\n\n"]
+        for e in ranked:
+            badge = "🔥 **[HOT TOPIC]** " if e["hot"] else ""
+            lines.append(f"* {badge}**Topic: {e['title']}** ([{e['source']}]({e['url']})) — *Source: `{e['keyword']}`*\n  * **What happened:** {e['summary']}\n\n")
         existing = open(ALERTS_MD, encoding="utf-8-sig").read() if os.path.exists(ALERTS_MD) else "# TOPIC-SCOUT — LIVE INTELLIGENCE & ALERT FEED\n"
-        open(ALERTS_MD, "w", encoding="utf-8-sig").write(existing + "".join(lines))
-        print(f"\n[SAVED] {len(new_entries)} new alerts written to {ALERTS_MD}")
+        open(ALERTS_MD, "w", encoding="utf-8").write(existing + "".join(lines))
+        print(f"\n[SAVED] {len(ranked)} new alerts written to {ALERTS_MD}")
     else:
         print("\n[DONE] No brand-new unseen URLs found in this pass.")
 
 if __name__ == "__main__":
     cli_query = " ".join(sys.argv[1:]).strip() if len(sys.argv) > 1 else None
     asyncio.run(crawl_and_process(cli_query))
-
-
-
-

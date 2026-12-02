@@ -6,5 +6,16 @@
     "autonomous AI cyber attack network intrusion",
     "network misconfiguration privilege escalation defense",
     "zero-day router VPN exploit patch"
+  ],
+  "filter_terms": [
+    "ai", "agent", "prompt", "llm", "firewall", "vpn", "router",
+    "zero-day", "cve", "exploit", "misconfiguration", "intrusion", "rce", "bgp"
+  ],
+  "rss_feeds": [
+    {"name": "The Hacker News", "url": "https://feedburner.com"},
+    {"name": "BleepingComputer", "url": "https://bleepingcomputer.com"},
+    {"name": "Krebs on Security", "url": "https://krebsonsecurity.com"},
+    {"name": "arXiv cs.CR Security", "url": "https://arxiv.org"},
+    {"name": "Risky Business Podcast", "url": "https://risky.biz"}
   ]
 }
