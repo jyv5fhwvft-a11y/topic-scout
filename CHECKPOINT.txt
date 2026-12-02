@@ -1,20 +1,21 @@
 ﻿======================================================================
 TOPIC-SCOUT — LIVE SESSION CHECKPOINT
-LAST UPDATED: 2026-12-02 15:02 PKT
+LAST UPDATED: 2026-12-02 15:35 PKT
 MAGIC WORD: execute project scout  |  SAVE TRIGGER: update file bud
-PROGRESS: 100% COMPLETED (V4.0 LAW ENFORCEMENT & DIGITAL FORENSICS SUITE)
+PROGRESS: 100% COMPLETED (V5.0 ENTERPRISE CTI & LAW ENFORCEMENT SUITE)
 ======================================================================
 
 1. COMPLETED MILESTONES
-- [DONE] Phases 1–5: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + [HOT TOPIC] ranking + GitHub auto-push + 4-hour Windows Task Scheduler.
-- [DONE] v4.0 Law Enforcement & Digital Forensics Suite ("Dinosaur of Search"):
-  * forensic_engine.py: Sealed PNG+HTML UTC SHA-256 Evidence Vault (EVIDENCE_VAULT/custody_manifest.json), Defanged IOC extractor (CVEs, IPs, SHA-256, crypto wallets), MITRE ATT&CK technique mapper, STIX 2.1 bundle exporter.
-  * scout_engine.py v4.0: 20-result deep search per keyword + CISA/RSS matching on ad-hoc queries + automatic screenshot & HTML evidence sealing.
-  * dashboard_server.py & dashboard.html v4.0: Case ID tagging, investigator notes, live PNG evidence viewer, SHA-256 integrity panel, STIX 2.1 & Dossier CSV downloads.
+- [DONE] Base Platform v1.0–v4.0: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + GitHub auto-push + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + STIX 2.1 & Case Dossier CSV.
+- [DONE] v5.0 Complete Enterprise CTI Suite ("Dinosaur of Search"):
+  * Chunk 1/5: Installed pypdf and added desktop_toast_alerts + webhook_url config to keywords.json.
+  * Chunk 2/5: Upgraded forensic_engine.py with NVD CVSS v3.1 + Abuse.ch MalwareBazaar live enrichment, Windows Desktop Toast & Webhook alerts, and standalone printable Case Dossier HTML generator.
+  * Chunk 3/5: Upgraded scout_engine.py with PDF whitepaper/advisory parsing, live IOC enrichment, CVSS-weighted Hot Topic ranking, and instant CRITICAL alerting.
+  * Chunk 4/5 & 5A–5C: Upgraded dashboard_server.py and dashboard.html (http://127.0.0.1:8080) with Interactive Entity-Link Graph, Chronological Timeline View, CVSS Severity badges, and one-click Print Case Dossier.
 
 2. CONTEXT FROM PARALLEL PROJECT (AXIOM FOUNDRY)
 - Ecosystem 1 (Axiom Foundry) has 3 of 10 videos published live (Video #3 AF-AI-003 published at https://youtu.be).
 - Ecosystem 2 (Strata Exchange) remains paused at Phase 1 (20% complete) until 10 videos are live on Axiom Foundry.
 
-3. HOW TO LAUNCH YOUR FORENSIC COMMAND CENTER ANYTIME
+3. HOW TO LAUNCH YOUR ENTERPRISE CTI COMMAND CENTER ANYTIME
 - Run .\RUN_DASHBOARD.bat in PowerShell to open http://127.0.0.1:8080.

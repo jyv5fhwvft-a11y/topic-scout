@@ -44,5 +44,7 @@
                           "name":  "Risky Business Podcast",
                           "url":  "https://risky.biz"
                       }
-                  ]
+                  ],
+    "desktop_toast_alerts":  true,
+    "webhook_url":  ""
 }
