@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic-Scout — Cyber & AI Intelligence Command</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: rgba(17, 25, 40, 0.78);
+    --border: rgba(56, 189, 248, 0.22);
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top right, #0f172a 0%, #070b14 60%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 28px 20px 60px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; padding: 22px 26px; border-radius: 18px;
+    background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(14px); box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+    margin-bottom: 24px;
+  }
+  .brand h1 { font-size: 1.55rem; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; }
+  .brand span.tag {
+    font-size: 0.72rem; background: rgba(56, 189, 248, 0.15); color: var(--cyan);
+    border: 1px solid rgba(56, 189, 248, 0.4); padding: 3px 10px; border-radius: 999px;
+  }
+  .brand p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .status-pill {
+    display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+    border-radius: 12px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.85rem; color: var(--emerald);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+  .dot.busy { background: var(--amber); box-shadow: 0 0 12px var(--amber); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .control-bar {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 12px;
+    margin-bottom: 22px;
+  }
+  input[type="text"] {
+    width: 100%; padding: 14px 18px; border-radius: 12px;
+    background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+    color: var(--text); font-size: 0.95rem; outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+  button {
+    padding: 14px 22px; border-radius: 12px; border: none; font-weight: 600;
+    font-size: 0.92rem; cursor: pointer; transition: transform 0.15s, opacity 0.15s;
+  }
+  button:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.94; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
+  .btn-secondary { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px;
+  }
+  .stat-chip {
+    background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 10px 16px; border-radius: 12px; font-size: 0.85rem; color: var(--muted);
+  }
+  .stat-chip strong { color: var(--text); margin-left: 6px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 16px; padding: 20px; display: flex; flex-direction: column;
+    justify-content: space-between; transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .card.hot { border-color: rgba(244, 63, 94, 0.55); box-shadow: 0 0 24px rgba(244, 63, 94, 0.12); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 8px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .badge-hot { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+  .badge-src { background: rgba(56, 189, 248, 0.14); color: var(--cyan); }
+  .card h3 { font-size: 1.05rem; line-height: 1.4; margin-bottom: 10px; color: #fff; }
+  .card p { font-size: 0.9rem; line-height: 1.58; color: #cbd5e1; margin-bottom: 16px; }
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .card-foot a {
+    color: var(--cyan); text-decoration: none; font-weight: 600;
+    padding: 5px 12px; border-radius: 8px; background: rgba(56, 189, 248, 0.12);
+  }
+  .card-foot a:hover { background: rgba(56, 189, 248, 0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>TOPIC-SCOUT <span class="tag">LIVE COMMAND v2.1</span></h1>
+      <p>Real-Time AI & Network Security Crawler &bull; Auto-Synced to GitHub</p>
+    </div>
+    <div class="status-pill">
+      <div id="statusDot" class="dot"></div>
+      <span id="statusText">Connecting...</span>
+    </div>
+  </header>
+
+  <div class="control-bar">
+    <input type="text" id="queryInput" placeholder="Enter any keyword to crawl live (e.g. 'BGP hijack defense' or leave blank for full watchlist)...">
+    <button id="btnCustom" class="btn-primary" onclick="triggerCrawl(true)">Search &amp; Crawl Keyword</button>
+    <button id="btnFull" class="btn-secondary" onclick="triggerCrawl(false)">Run Full Watchlist</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-chip">Total Alerts:<strong id="totalCount">0</strong></div>
+    <div class="stat-chip">Hot Topics:<strong id="hotCount">0</strong></div>
+    <div class="stat-chip">Repository:<strong><a href="https://github.com" target="_blank" style="color:#38bdf8;text-decoration:none;">jyv5fhwvft-a11y/topic-scout</a></strong></div>
+  </div>
+
+  <div id="cardsGrid" class="grid"></div>
+</div>
+<script>
+async function fetchFeed() {
+  try {
+    const res = await fetch('/api/alerts');
+    const data = await res.json();
+    const st = data.state;
+    const dot = document.getElementById('statusDot');
+    const txt = document.getElementById('statusText');
+    const btnC = document.getElementById('btnCustom');
+    const btnF = document.getElementById('btnFull');
+
+    txt.textContent = st.status;
+    if (st.running) {
+      dot.classList.add('busy');
+      btnC.disabled = true; btnF.disabled = true;
+    } else {
+      dot.classList.remove('busy');
+      btnC.disabled = false; btnF.disabled = false;
+    }
+
+    const alerts = data.alerts || [];
+    document.getElementById('totalCount').textContent = alerts.length;
+    document.getElementById('hotCount').textContent = alerts.filter(a => a.hot).length;
+
+    const grid = document.getElementById('cardsGrid');
+    grid.innerHTML = alerts.map(a => `
+      <div class="card ${a.hot ? 'hot' : ''}">
+        <div>
+          <div class="badges">
+            ${a.hot ? '<span class="badge badge-hot">&#128293; HOT TOPIC</span>' : ''}
+            <span class="badge badge-src">${a.source || 'Intel'}</span>
+          </div>
+          <h3>${a.title}</h3>
+          <p>${a.summary}</p>
+        </div>
+        <div class="card-foot">
+          <span>${a.timestamp || ''}</span>
+          <a href="${a.url}" target="_blank">Open Source &rarr;</a>
+        </div>
+      </div>
+    `).join('');
+  } catch (e) {}
+}
+
+async function triggerCrawl(useInput) {
+  const q = useInput ? document.getElementById('queryInput').value.trim() : '';
+  await fetch('/api/run', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({query: q})
+  });
+  fetchFeed();
+}
+
+fetchFeed();
+setInterval(fetchFeed, 3000);
+</script>
+</body>
+</html>

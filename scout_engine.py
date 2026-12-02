@@ -140,6 +140,11 @@ async def crawl_and_process(custom_query=None):
             lines.append(f"* {badge}**Topic: {e['title']}** ([{e['source']}]({e['url']})) — *Source: `{e['keyword']}`*\n  * **What happened:** {e['summary']}\n\n")
         existing = open(ALERTS_MD, encoding="utf-8-sig").read() if os.path.exists(ALERTS_MD) else "# TOPIC-SCOUT — LIVE INTELLIGENCE & ALERT FEED\n"
         open(ALERTS_MD, "w", encoding="utf-8").write(existing + "".join(lines))
+        alerts_json = os.path.join(BASE_DIR, "alerts.json")
+        old_j = json.loads(open(alerts_json, encoding="utf-8-sig").read()) if os.path.exists(alerts_json) else []
+        for e in ranked:
+            e["timestamp"] = now_str
+        open(alerts_json, "w", encoding="utf-8").write(json.dumps(ranked + old_j, indent=2))
         print(f"\n[SAVED] {len(ranked)} new alerts written to {ALERTS_MD}")
     else:
         print("\n[DONE] No brand-new unseen URLs found in this pass.")
@@ -147,3 +152,4 @@ async def crawl_and_process(custom_query=None):
 if __name__ == "__main__":
     cli_query = " ".join(sys.argv[1:]).strip() if len(sys.argv) > 1 else None
     asyncio.run(crawl_and_process(cli_query))
+

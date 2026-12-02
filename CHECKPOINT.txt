@@ -1,20 +1,17 @@
 ﻿======================================================================
 TOPIC-SCOUT — LIVE SESSION CHECKPOINT
-LAST UPDATED: 2026-12-02 14:27 PKT
+LAST UPDATED: 2026-12-02 14:37 PKT
 MAGIC WORD: execute project scout  |  SAVE TRIGGER: update file bud
-PROGRESS: 100% COMPLETED
+PROGRESS: 100% COMPLETED + LOCAL WEB DASHBOARD v2.1 LIVE
 ======================================================================
 
 1. COMPLETED MILESTONES
-- [DONE] Phase 1: Created C:\Users\amir7\Documents\AI_Projects\topic-scout and installed crawl4ai 0.9.6, ddgs 9.16.1, Playwright, and Patchright.
-- [DONE] Phase 2 & 3: Built keywords.json, hardened scout_engine.py, seen_urls.json deduplication, and LATEST_ALERTS.md.
-- [DONE] Phase 4: Connected GitHub remote origin (https://github.com), enabled automatic git push in RUN_SCOUT.bat, and registered 4-hour background schedule in Windows Task Scheduler (TopicScoutAutoCrawler).
-- [DONE] Phase 5: Upgraded scout_engine.py v2.0 with direct CISA KEV + arXiv cs.CR + security journal/podcast RSS feeds and cross-source [HOT TOPIC] trend scoring.
+- [DONE] Phases 1–5: Full Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + [HOT TOPIC] ranking + GitHub auto-push + 4-hour Windows Task Scheduler.
+- [DONE] Local Web Command Dashboard (v2.1): Created dashboard_server.py, dashboard.html (modern cyber-glass CSS UI), and RUN_DASHBOARD.bat (http://127.0.0.1:8080) to trigger custom or full crawls directly from the browser and view live alert cards.
 
 2. CONTEXT FROM PARALLEL PROJECT (AXIOM FOUNDRY)
 - Ecosystem 1 (Axiom Foundry) has 3 of 10 videos published live (Video #3 AF-AI-003 published at https://youtu.be).
 - Ecosystem 2 (Strata Exchange) remains paused at Phase 1 (20% complete) until 10 videos are live on Axiom Foundry.
 
-3. HOW TO USE YOUR COMPLETED PLATFORM ANYTIME
-- Automatic Mode: Runs silently every 4 hours via Task Scheduler and pushes new alerts straight to https://github.com/blob/main/LATEST_ALERTS.md.
-- On-Demand Keyword Mode: Run .\RUN_SCOUT.bat "any custom keyword" in PowerShell to immediately search, crawl, summarize in 3 lines, and push to GitHub.
+3. HOW TO LAUNCH YOUR WEB DASHBOARD ANYTIME
+- Double-click RUN_DASHBOARD.bat (or run .\RUN_DASHBOARD.bat in PowerShell) to open http://127.0.0.1:8080 in your browser.
