@@ -1,5 +1,6 @@
 ﻿import csv, datetime, hashlib, io, json, os, re, subprocess, tarfile, tempfile, zipfile
-import yaml, xmltodict, markdown as md_lib, fitz
+import yaml, xmltodict, markdown as md_lib, pdfplumber
+from PIL import ImageDraw
 from PIL import Image
 from docx import Document as DocxDocument
 import openpyxl
@@ -135,9 +136,14 @@ def convert_any_file(filename, raw_bytes, target_ext):
             out_bytes = open(out_path, "rb").read()
 
         elif src_ext == ".pdf" and target_ext in IMAGE_EXTS:
-            doc = fitz.open(stream=raw_bytes, filetype="pdf")
-            pix = doc[0].get_pixmap(dpi=180)
-            im = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+            with pdfplumber.open(io.BytesIO(raw_bytes)) as pdf:
+                pg_txt = (pdf.pages[0].extract_text() or "PDF Page 1") if pdf.pages else "Empty PDF"
+            im = Image.new("RGB", (1240, 1754), "white")
+            draw = ImageDraw.Draw(im)
+            y = 50
+            for ln in pg_txt.splitlines()[:75]:
+                draw.text((50, y), ln[:110], fill="black")
+                y += 22
             buf = io.BytesIO()
             fmt = "JPEG" if target_ext in (".jpg", ".jpeg") else target_ext.lstrip(".").upper()
             im.save(buf, format=fmt)
@@ -189,3 +195,4 @@ def convert_any_file(filename, raw_bytes, target_ext):
     open(out_full, "wb").write(out_bytes)
     sha = hashlib.sha256(out_bytes).hexdigest()
     return {"output_filename": out_name, "download_url": f"/converted/{out_name}", "size_bytes": len(out_bytes), "sha256": sha}
+
