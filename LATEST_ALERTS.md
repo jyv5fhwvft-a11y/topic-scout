@@ -89,3 +89,18 @@
 * **Topic: Former officer reveals three visual signs that identify a deepfake video** ([Andrew Bustamante on MSN](https://www.msn.com/en-us/news/other/former-officer-reveals-three-visual-signs-that-identify-a-deepfake-video/vi-AA2iCRsq?ocid=BingNewsVerp)) — *Source: `deepfake`*
   * **What happened:** New security report detected under 'Former officer reveals three visual signs that identify a deepfake video'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.
 
+
+## Research Batch — 2026-12-02 14:48 PKT (4 New Alerts)
+
+* 🔥 **[HOT TOPIC]** **Topic: What Does a Firewall Do To Protect My Home Network** ([TechRepublic](https://www.techrepublic.com/article/what-does-a-firewall-do/)) — *Source: `firewall`*
+  * **What happened:** New security report detected under 'What Does a Firewall Do To Protect My Home Network'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.
+
+* 🔥 **[HOT TOPIC]** **Topic: What is a firewall?** ([techtarget](https://www.techtarget.com/searchsecurity/definition/firewall?amp=1)) — *Source: `firewall`*
+  * **What happened:** Firewalls are security systems that filter network traffic to protect computers, servers, and entire networks from unauthorized access and cyberattacks. They examine data packets and enforce predetermined rules that allow or block communications based on criteria such as source and destination IP addresses, ports, and protocols. Organizations should install a stateful or next-generation firewall at the network perimeter with a default-deny policy, explicit allow rules for required traffic only, and periodic rule audits to maintain effective segmentation and access control.
+
+* **Topic: Positive Technologies positioned as a Leader in the SPARK Matrix™: Web Application Firewall (WAF), Q4 2026 by QKS Group** ([Yahoo Finance](https://finance.yahoo.com/technology/articles/positive-technologies-positioned-leader-spark-150000969.html)) — *Source: `firewall`*
+  * **What happened:** Positive Technologies was named a Leader in the Q4 2026 SPARK Matrix for Web Application Firewall by QKS Group, impacting its customers and the broader WAF market. The solution defends against web‑application attacks such as SQL injection, cross‑site scripting, and zero‑day exploits by inspecting HTTP traffic and applying behavioral and signature‑based rules. To achieve this protection, deploy the WAF inline, enable automatic signature updates, configure custom policies aligned with the OWASP Top 10, and integrate it with the SIEM for real‑time monitoring.
+
+* **Topic: Back to the Future of Firewall** ([Cisco](https://blogs.cisco.com/security/back-to-the-future-of-firewall)) — *Source: `firewall`*
+  * **What happened:** Cisco security strategist Andrew Ossipov argues that network firewalls must fundamentally evolve beyond "next-generation" marketing to address critical insertion and visibility gaps created by distributed cloud, SaaS, and SASE deployments. The core challenge stems from firewalls' inability to consistently inspect traffic across heterogeneous environments where IP networks remain the universal interconnect but traditional insertion points dissolve across shared infrastructure and encrypted tunnels. The solution requires rearchitecting firewalls as application-and-data-centric security controls that embed natively into any traffic path—whether on-premises, cloud-native, or SASE-managed—through policy abstraction layers that decouple enforcement from physical topology.
+
