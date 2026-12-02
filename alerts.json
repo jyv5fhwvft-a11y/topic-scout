@@ -1,5 +1,41 @@
 [
   {
+    "keyword": "Document (.docx)",
+    "title": "[DOC] sample-files.com-image-document.docx",
+    "url": "/vault_doc/DOC-8C2A8C4725E7.md",
+    "source": "MarkItDown + OCR",
+    "summary": "This technical reference document details six distinct image text-wrapping modes (Inline, Square, Tight, Behind Text, Top-and-Bottom, In Front of Text) within the DOCX format, targeting document processors, conversion engines (DOCX-to-HTML/PDF), and content extraction tools that parse drawing anchor properties. Key findings reveal that wrapping complexity\u2014particularly floating anchored objects (Square, Tight, Behind, In Front)\u2014causes frequent layout failures when processors incorrectly default to inline treatment, misinterpret z-index layering for behind-text watermarks, or mishandle vertical space reservation for top-and-bottom anchoring, breaking text flow fidelity during rendering or extraction. Implement wrapping-aware parsing that classifies each image by its `wp:anchor` wrapping type, applies CSS `float`/`position:absolute` with `z-index` for HTML output, leverages PDF layer semantics for behind-text content, and validates extraction pipelines against all six modes to prevent silent content loss or layout corruption.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1595 Active Scanning / Recon"
+    ],
+    "evidence": {
+      "evidence_id": "DOC-8C2A8C4725E7",
+      "utc_acquired": "2026-12-02T11:06:37Z",
+      "source_url": "local://DOC-8C2A8C4725E7_sample-files.com-image-document.docx",
+      "title": "sample-files.com-image-document.docx",
+      "html_file": "DOC-8C2A8C4725E7.md",
+      "html_sha256": "8c2a8c4725e77bbfb4ddc7925674dc221611a39b876dbd7ea2efc829e70b8530",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "timestamp": "2026-12-02 16:06 PKT",
+    "hot": false
+  },
+  {
     "keyword": "firewall",
     "title": "The Role Of Firewall As A Service In The Evolving Security Landscape",
     "url": "https://www.forbes.com/councils/forbestechcouncil/2020/08/28/the-role-of-firewall-as-a-service-in-the-evolving-security-landscape/",

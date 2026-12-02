@@ -1,5 +1,15 @@
 [
   {
+    "evidence_id": "DOC-8C2A8C4725E7",
+    "utc_acquired": "2026-12-02T11:06:37Z",
+    "source_url": "local://DOC-8C2A8C4725E7_sample-files.com-image-document.docx",
+    "title": "sample-files.com-image-document.docx",
+    "html_file": "DOC-8C2A8C4725E7.md",
+    "html_sha256": "8c2a8c4725e77bbfb4ddc7925674dc221611a39b876dbd7ea2efc829e70b8530",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
     "evidence_id": "EV-E8114F978692",
     "utc_acquired": "2026-12-02T10:39:35Z",
     "source_url": "https://grokipedia.com/page/muro_di_fuoco_(book)",
