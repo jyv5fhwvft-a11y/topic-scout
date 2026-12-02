@@ -1,5 +1,105 @@
 [
   {
+    "evidence_id": "EV-50BD0EED8979",
+    "utc_acquired": "2026-12-02T16:13:26Z",
+    "source_url": "https://thehackernews.com/2026/10/artex-ai-pentesting-tool-used-in-data.html",
+    "title": "ARTEX AI Pentesting Tool Used in Data Theft Attacks on South ...",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-9F632CAB038B",
+    "utc_acquired": "2026-12-02T16:13:26Z",
+    "source_url": "https://github.com/jiwoochris/artex-global",
+    "title": "GitHub - jiwoochris/artex-global: Global edition of ARTEX ...",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-875543E12101",
+    "utc_acquired": "2026-12-02T16:13:21Z",
+    "source_url": "https://en.wikipedia.org/wiki/Artex",
+    "title": "Artex",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-26F94F0C034C",
+    "utc_acquired": "2026-12-02T16:13:21Z",
+    "source_url": "https://www.msn.com/en-us/news/other/microsoft-links-six-hacking-groups-to-artex-as-researchers-detect-3783-exposed-servers/ar-AA2iki5i",
+    "title": "Microsoft links six hacking groups to ARTEX as researchers detect 3,783 exposed servers",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-2AE0D57C0E48",
+    "utc_acquired": "2026-12-02T16:13:20Z",
+    "source_url": "https://www.msn.com/en-us/news/other/china-linked-hackers-using-ai-model-artex-to-infiltrate-banks-fbi-warns/ar-AA2hHP5E",
+    "title": "China-linked hackers using AI model ARTEX to infiltrate banks, FBI warns",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-135FD8BF5EE6",
+    "utc_acquired": "2026-12-02T16:13:18Z",
+    "source_url": "https://www.gadgetreview.com/artex-ai-hacking-tool-turns-days-of-work-into-hours-criminals-love-it",
+    "title": "Artex AI Hacking Tool Turns Days of Work Into Hours, Criminals Love It",
+    "html_file": "EV-135FD8BF5EE6.html",
+    "html_sha256": "f7be9fda03432220c756f2e85f1245908966c4f1c979b6cd698d794802d3265e",
+    "png_file": "EV-135FD8BF5EE6.png",
+    "png_sha256": "005c2a676cf036986976bc35b279347100544738c74eaa90d8de510c4739647e"
+  },
+  {
+    "evidence_id": "EV-DDD80CD3BED8",
+    "utc_acquired": "2026-12-02T16:13:07Z",
+    "source_url": "https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/",
+    "title": "FBI warns ARTEX AI hacking tool is powering global cyberattacks",
+    "html_file": "EV-DDD80CD3BED8.html",
+    "html_sha256": "b276b7a1b0bb7d47d713b2fef6ee3e215c738a86a9f10d8936f7a9dd5c64c025",
+    "png_file": "EV-DDD80CD3BED8.png",
+    "png_sha256": "9063b6aaaaf10cb0dc823a46dd4f6b9a6f38785232619d441c87965a15182c1b"
+  },
+  {
+    "evidence_id": "EV-B45DCAD10944",
+    "utc_acquired": "2026-12-02T16:12:55Z",
+    "source_url": "https://www.msn.com/en-us/technology/artificial-intelligence/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/ar-AA2gTWnU",
+    "title": "Hundreds of Artex AI hacking tools found publicly exposed to the web",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-4C8A735E33AC",
+    "utc_acquired": "2026-12-02T16:12:53Z",
+    "source_url": "https://www.forbes.com/sites/larsdaniel/2026/11/24/fbi-warns-hackers-are-using-artex-ai-tool-to-automate-cyberattacks/",
+    "title": "FBI Warns Hackers Are Using ARTEX AI Tool To Automate Cyberattacks",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-B4A81053191D",
+    "utc_acquired": "2026-12-02T16:12:52Z",
+    "source_url": "https://www.business-standard.com/technology/tech-news/artex-ai-tool-hackers-cyberattacks-explained-126111800811_1.html",
+    "title": "ARTEX explained: How AI penetration-testing tool is powering cyberattacks",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
     "evidence_id": "EV-DF6ECC97602F",
     "utc_acquired": "2026-12-02T15:53:14Z",
     "source_url": "https://support.claude.com/en",

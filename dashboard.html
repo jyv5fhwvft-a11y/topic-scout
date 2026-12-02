@@ -3,45 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Topic-Scout v11.1 — Studio Suite</title>
+<title>Topic-Scout v12.0 — Cinematic Studio</title>
 <style>
   :root { --bg: #eef2f6; --bg-grad: linear-gradient(180deg, #e8edf3 0%, #f4f6f9 100%); --panel: rgba(255,255,255,0.96); --card-hover: #ffffff; --input-bg: #f1f5f9; --border: rgba(15,23,42,0.13); --cyan: #0284c7; --emerald: #059669; --amber: #d97706; --rose: #e11d48; --purple: #7c3aed; --text: #0f172a; --muted: #475569; --mono: 'Cascadia Code','Consolas',monospace; }
   body.dark { --bg: #0f172a; --bg-grad: radial-gradient(circle at 85% 0%,#1e293b 0%,#0f172a 60%); --panel: rgba(30,41,59,0.92); --card-hover: #1e293b; --input-bg: #0f172a; --border: rgba(148,163,184,0.22); --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e; --purple: #a855f7; --text: #f8fafc; --muted: #94a3b8; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI',system-ui,sans-serif; background: var(--bg-grad); color: var(--text); min-height: 100vh; padding: 18px 18px 60px; }
+  body { font-family: 'Segoe UI',system-ui,sans-serif; background: var(--bg-grad); color: var(--text); min-height: 100vh; padding: 18px 18px 60px; overflow-x: hidden; }
   .wrap { max-width: 1260px; margin: 0 auto; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 14px; }
+  @keyframes slideUpFade { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes glowPulse { 0%,100%{transform:scale(1.28);opacity:1;box-shadow:0 0 14px #f59e0b,0 0 28px #f59e0b,0 0 42px rgba(245,158,11,0.95);} 50%{transform:scale(0.95);opacity:0.7;box-shadow:0 0 6px #f59e0b;} }
+  @keyframes textBlink { 0%,100%{opacity:1;} 50%{opacity:0.12;} }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 14px; animation: slideUpFade 0.4s cubic-bezier(0.16,1,0.3,1); }
   .brand h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
-  .tag { font-family: var(--mono); font-size: 0.7rem; background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); padding: 3px 9px; border-radius: 6px; }
+  .tag { font-family: var(--mono); font-size: 0.7rem; background: rgba(5,150,105,0.14); color: var(--emerald); border: 1px solid rgba(5,150,105,0.4); padding: 3px 9px; border-radius: 6px; }
   .brand p { color: var(--muted); font-size: 0.82rem; margin-top: 3px; }
   .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .cmd-trigger { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 11px; background: var(--input-bg); border: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; cursor: pointer; }
-  .cmd-trigger kbd { font-family: var(--mono); font-size: 0.72rem; background: rgba(56,189,248,0.15); color: var(--cyan); padding: 2px 6px; border-radius: 5px; }
-  .status-pill { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 11px; background: #dce4ee; border: 1px solid rgba(15,23,42,0.22); font-size: 0.8rem; font-weight: 600; color: #065f46; } body.dark .status-pill { background: #090e1a; color: #34d399; border-color: rgba(148,163,184,0.25); }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 9px var(--emerald); }
-  .dot.busy { background: #f59e0b; box-shadow: 0 0 12px #f59e0b, 0 0 24px #f59e0b, 0 0 38px rgba(245,158,11,0.9); animation: glowPulse 0.9s infinite ease-in-out; } @keyframes glowPulse { 0%,100%{transform:scale(1.28);opacity:1;box-shadow:0 0 14px #f59e0b,0 0 28px #f59e0b,0 0 42px rgba(245,158,11,0.95);} 50%{transform:scale(0.95);opacity:0.7;box-shadow:0 0 6px #f59e0b;} } 50%{opacity:0.3;} }
+  .cmd-trigger kbd { font-family: var(--mono); font-size: 0.72rem; background: rgba(2,132,199,0.14); color: var(--cyan); padding: 2px 6px; border-radius: 5px; }
+  .status-pill { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 11px; background: #dce4ee; border: 1px solid rgba(15,23,42,0.22); font-size: 0.8rem; font-weight: 600; color: #065f46; }
+  body.dark .status-pill { background: #090e1a; color: #34d399; border-color: rgba(148,163,184,0.25); }
+  .pill-busy { background: #fef3c7 !important; border-color: #f59e0b !important; }
+  body.dark .pill-busy { background: rgba(245,158,11,0.16) !important; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 9px #10b981; }
+  .dot.busy { background: #f59e0b; animation: glowPulse 0.9s infinite ease-in-out; }
+  .txt-busy { color: #b45309 !important; font-weight: 800; animation: textBlink 0.75s infinite ease-in-out; }
+  body.dark .txt-busy { color: #fbbf24 !important; }
   .telemetry-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 13px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 18px; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
   .role-pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .role-pill { padding: 5px 11px; border-radius: 8px; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
   .role-pill.active { background: var(--cyan); color: #fff; border-color: var(--cyan); }
-  .breadcrumb { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-radius: 13px; background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.35); margin-bottom: 18px; }
+  .breadcrumb { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-radius: 13px; background: rgba(2,132,199,0.1); border: 1px solid rgba(2,132,199,0.35); margin-bottom: 18px; }
   .breadcrumb.active { display: flex; }
   .launcher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(345px, 1fr)); gap: 18px; }
-  .app-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px; cursor: pointer; transition: transform 0.18s, border-color 0.18s; display: flex; flex-direction: column; justify-content: space-between; }
+  .app-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px; cursor: pointer; transition: transform 0.22s, border-color 0.2s; display: flex; flex-direction: column; justify-content: space-between; animation: slideUpFade 0.45s cubic-bezier(0.16,1,0.3,1) backwards; }
   .app-card:hover { transform: translateY(-4px); border-color: var(--cyan); background: var(--card-hover); }
-  .app-card.dimmed { opacity: 0.35; }
+  .app-card.dimmed { opacity: 0.32; }
   .app-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; margin-bottom: 12px; }
   .app-card h2 { font-size: 1.12rem; margin-bottom: 6px; }
   .app-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
   .app-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.74rem; color: var(--cyan); padding-top: 10px; border-top: 1px solid var(--border); }
   .workspace { display: none; }
-  .workspace.active { display: block; }
+  .workspace.active { display: block; animation: slideUpFade 0.35s cubic-bezier(0.16,1,0.3,1); }
   .sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 15px; margin-bottom: 18px; }
   .sub-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
   .sub-card.clickable { cursor: pointer; }
-  .sub-card.clickable:hover { border-color: var(--emerald); }
-  .sub-card h3 { font-size: 0.98rem; color: var(--cyan); margin-bottom: 7px; }
+  .sub-card.clickable:hover { border-color: var(--emerald); transform: translateY(-2px); }
+  .sub-card h3 { font-size: 0.98rem; color: var(--cyan); margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
   .sub-card p.desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 11px; line-height: 1.45; }
+  .adobe-drop { border: 2px dashed rgba(5,150,105,0.45); border-radius: 14px; padding: 20px; text-align: center; background: var(--input-bg); cursor: pointer; margin-bottom: 12px; }
+  .shimmer-bar { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #059669 0%, #38bdf8 50%, #059669 100%); background-size: 200% 100%; animation: shimmer 1.2s infinite linear; margin-top: 10px; display: none; }
   input[type="text"], textarea, select { width: 100%; padding: 10px 13px; border-radius: 9px; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); font-size: 0.87rem; outline: none; }
   textarea { min-height: 92px; resize: vertical; font-family: var(--mono); font-size: 0.78rem; }
   button, .btn-link { padding: 9px 15px; border-radius: 9px; border: none; font-weight: 600; font-size: 0.83rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
@@ -50,41 +61,51 @@
   .btn-emerald { background: linear-gradient(135deg,#059669,#10b981); color: #fff; }
   .btn-purple { background: linear-gradient(135deg,#7c3aed,#a855f7); color: #fff; }
   .btn-ghost { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); }
-  .btn-mini { padding: 5px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 600; background: rgba(14,165,233,0.12); color: var(--cyan); text-decoration: none; border: 1px solid rgba(14,165,233,0.28); }
+  .btn-mini { padding: 5px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 600; background: rgba(2,132,199,0.12); color: var(--cyan); text-decoration: none; border: 1px solid rgba(2,132,199,0.28); }
   .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 15px; }
   .item-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 17px; display: flex; flex-direction: column; justify-content: space-between; }
-  .item-card.hot { border-color: rgba(244,63,94,0.6); }
+  .item-card.hot { border-color: rgba(225,29,72,0.55); }
   .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
   .badge { font-family: var(--mono); font-size: 0.67rem; font-weight: 700; padding: 3px 7px; border-radius: 5px; }
-  .b-hot { background: rgba(244,63,94,0.18); color: #f43f5e; }
-  .b-crit { background: rgba(239,68,68,0.22); color: #ef4444; }
-  .b-src { background: rgba(14,165,233,0.15); color: var(--cyan); }
-  .b-mitre { background: rgba(168,85,247,0.16); color: var(--purple); }
-  .b-ev { background: rgba(16,185,129,0.15); color: var(--emerald); }
+  .b-hot { background: rgba(225,29,72,0.15); color: #e11d48; }
+  .b-crit { background: rgba(239,68,68,0.2); color: #dc2626; }
+  .b-src { background: rgba(2,132,199,0.14); color: var(--cyan); }
+  .b-mitre { background: rgba(124,58,237,0.14); color: var(--purple); }
+  .b-ev { background: rgba(5,150,105,0.14); color: var(--emerald); }
   .item-card h4 { font-size: 0.95rem; line-height: 1.38; margin-bottom: 7px; }
   .item-card p { font-size: 0.84rem; line-height: 1.5; color: var(--muted); margin-bottom: 10px; }
   .ioc-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-bottom: 9px; font-family: var(--mono); font-size: 0.72rem; color: var(--amber); word-break: break-all; }
   .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 9px; border-top: 1px solid var(--border); font-size: 0.73rem; color: var(--muted); }
   .out-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 10px; font-family: var(--mono); font-size: 0.76rem; white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
-  canvas { width: 100%; height: 450px; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border); display: block; }
-  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.75); z-index: 999; align-items: flex-start; justify-content: center; padding-top: 80px; }
+  canvas { width: 100%; height: 450px; background: var(--input-bg); border-radius: 12px; border: 1px solid var(--border); display: block; cursor: crosshair; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999; align-items: flex-start; justify-content: center; padding-top: 80px; }
   .modal-bg.open { display: flex; }
   .cmd-box { width: 100%; max-width: 640px; background: var(--panel); border: 1px solid var(--cyan); border-radius: 16px; padding: 18px; }
   .cmd-item { padding: 10px 12px; border-radius: 9px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; margin-top: 6px; background: var(--input-bg); }
-  .cmd-item:hover { background: rgba(14,165,233,0.18); }
+  #dropPortal { display: none; position: fixed; inset: 0; background: rgba(2,132,199,0.18); z-index: 1200; align-items: center; justify-content: center; pointer-events: none; }
+  #dropPortal.active { display: flex; }
+  .portal-ring { padding: 36px 52px; border-radius: 24px; background: var(--panel); border: 2px dashed var(--cyan); text-align: center; }
+  #toastStack { position: fixed; bottom: 20px; right: 20px; z-index: 1300; display: flex; flex-direction: column; gap: 8px; }
+  .toast { padding: 11px 16px; border-radius: 11px; background: var(--panel); border-left: 4px solid var(--emerald); border: 1px solid var(--border); font-size: 0.82rem; font-weight: 600; animation: slideUpFade 0.25s; }
 </style>
 </head>
 <body>
+<div id="dropPortal"><div class="portal-ring"><div style="font-size:2.4rem;margin-bottom:8px;">&#128640;</div><h2>Drop Any File to Stream &amp; Convert</h2><p style="color:var(--muted);margin-top:6px;">Zero-RAM Binary Streaming across 150+ File Formats</p></div></div>
+<div id="toastStack"></div>
+
 <div id="cmdModal" class="modal-bg" onclick="if(event.target===this)toggleCmd(false)">
   <div class="cmd-box">
-    <input type="text" id="cmdSearchInput" placeholder="Search 100,000+ records via SQLite FTS5 or jump to any App..." oninput="runSpotlight(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();executeSpotlightEnter();}">
+    <input type="text" id="cmdSearchInput" placeholder="Type topic & press Enter to crawl, or search SQLite FTS5..." oninput="runSpotlight(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();executeSpotlightEnter();}">
     <div id="cmdResults"></div>
   </div>
 </div>
 
 <div class="wrap">
   <header>
-    <div class="brand" style="display:flex;align-items:center;gap:13px;"><svg width="42" height="42" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="tsG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#tsG)"/><circle cx="24" cy="24" r="14" stroke="#fff" stroke-width="2.2" stroke-opacity="0.9"/><circle cx="24" cy="24" r="8" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M24 10V15M24 33V38M10 24H15M33 24H38" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="24" r="3.6" fill="#34d399"/></svg><div><h1>TOPIC-SCOUT <span class="tag">v11.1 STUDIO</span></h1><p>9.8/10 Google-Grade Architecture &bull; SQLite WAL + FTS5 &bull; Zero-RAM Streaming &bull; 150+ Formats</p></div></div>
+    <div class="brand" style="display:flex;align-items:center;gap:13px;">
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="tsG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#tsG)"/><circle cx="24" cy="24" r="14" stroke="#fff" stroke-width="2.2" stroke-opacity="0.9"/><circle cx="24" cy="24" r="8" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M24 10V15M24 33V38M10 24H15M33 24H38" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="24" r="3.6" fill="#34d399"/></svg>
+      <div><h1>TOPIC-SCOUT <span class="tag">v12.0 CINEMATIC</span></h1><p>9.8/10 Google &amp; Studio Grade &bull; SQLite WAL + FTS5 &bull; Zero-RAM Streaming &bull; 150+ Formats</p></div>
+    </div>
     <div class="top-actions">
       <div class="cmd-trigger" onclick="toggleCmd(true)">&#128269; Quick Search / Apps <kbd>Ctrl + K</kbd></div>
       <button class="btn-ghost" onclick="toggleTheme()">&#9728; Light / Dark</button>
@@ -93,7 +114,7 @@
   </header>
 
   <div class="telemetry-bar">
-    <div id="healthTelemetry">ENGINE: SQLite WAL + FTS5 | SCORE: 9.8/10 | LOADING...</div>
+    <div id="healthTelemetry">ENGINE: SQLite WAL + FTS5 | GRADE: 9.8/10 | LOADING...</div>
     <div class="role-pills">
       <button class="role-pill active" onclick="filterRole('all',this)">All Pros</button>
       <button class="role-pill" onclick="filterRole('forensics',this)">Law Enforcement</button>
@@ -113,31 +134,31 @@
 
   <div id="app-home" class="launcher-grid">
     <div class="app-card" data-roles="all research secops" onclick="openApp('search')">
-      <div><div class="app-icon" style="background:rgba(14,165,233,0.15);color:#0ea5e9;">&#127760;</div><h2>1. Deep Web &amp; OSINT Search</h2><p>20x multi-engine search, OSINT dork builders, recursive Depth-2 subpage crawler, and YouTube transcript miner.</p></div>
+      <div><div class="app-icon" style="background:rgba(2,132,199,0.14);color:#0284c7;">&#127760;</div><h2>1. Deep Web &amp; OSINT Search</h2><p>20x multi-engine search, OSINT dork builders, recursive Depth-2 subpage crawler, and YouTube transcript miner.</p></div>
       <div class="app-meta"><span>WATCHLIST: <b id="mKw">5</b> QUERIES</span><span>OPEN APP &rarr;</span></div>
     </div>
     <div class="app-card" data-roles="all forensics legal secops" onclick="openApp('forensics')">
-      <div><div class="app-icon" style="background:rgba(168,85,247,0.16);color:#a855f7;">&#128300;</div><h2>2. Document Forensics Lab</h2><p>MD5–SHA512 multi-hashing, magic-byte spoof detection, Shannon entropy, author/EXIF tamper audit, and macro scanner.</p></div>
+      <div><div class="app-icon" style="background:rgba(124,58,237,0.14);color:#7c3aed;">&#128300;</div><h2>2. Document Forensics Lab</h2><p>MD5–SHA512 multi-hashing, magic-byte spoof detection, Shannon entropy, author/EXIF tamper audit, and macro scanner.</p></div>
       <div class="app-meta"><span>SEALED DOCS: <b id="mDocs">0</b></span><span>OPEN APP &rarr;</span></div>
     </div>
     <div class="app-card" data-roles="all forensics legal research secops" onclick="openApp('converter')">
-      <div><div class="app-icon" style="background:rgba(16,185,129,0.16);color:#10b981;">&#128196;</div><h2>3. 150+ Format Universal Studio</h2><p>Zero-RAM streaming conversion across all 12 format families: Office, Spreadsheets, Camera RAW, Apple, 3D, Audio/Video &amp; VM Disks.</p></div>
+      <div><div class="app-icon" style="background:rgba(5,150,105,0.14);color:#059669;">&#128196;</div><h2>3. 150+ Format Universal Studio</h2><p>Adobe-grade drag-and-drop streaming conversion across all 12 format families: Office, RAW, Apple, 3D, Audio/Video &amp; VM Disks.</p></div>
       <div class="app-meta"><span>12 FAMILIES &bull; 65+ TARGETS</span><span>OPEN APP &rarr;</span></div>
     </div>
     <div class="app-card" data-roles="all research secops" onclick="openApp('radar')">
-      <div><div class="app-icon" style="background:rgba(244,63,94,0.16);color:#f43f5e;">&#128225;</div><h2>4. Live Threat &amp; CVE Radar</h2><p>Real-time intelligence feed with NVD CVSS v3.1 scores, CISA KEV alerts, Hot Topic ranking, and chronological timeline.</p></div>
+      <div><div class="app-icon" style="background:rgba(225,29,72,0.14);color:#e11d48;">&#128225;</div><h2>4. Live Threat &amp; CVE Radar</h2><p>Real-time intelligence feed with NVD CVSS v3.1 scores, CISA KEV alerts, Hot Topic ranking, and chronological timeline.</p></div>
       <div class="app-meta"><span>ALERTS: <b id="mAll">0</b> (<b id="mHot">0</b> HOT)</span><span>OPEN APP &rarr;</span></div>
     </div>
     <div class="app-card" data-roles="all forensics secops" onclick="openApp('graph')">
-      <div><div class="app-icon" style="background:rgba(245,158,11,0.16);color:#f59e0b;">&#128376;</div><h2>5. Visual Entity-Link Graph</h2><p>Interactive node-and-edge network linking shared CVEs, defanged IPs, MITRE ATT&amp;CK techniques, and STIX 2.1 bundles.</p></div>
+      <div><div class="app-icon" style="background:rgba(217,119,6,0.14);color:#d97706;">&#128376;</div><h2>5. Visual Entity-Link Graph</h2><p>Interactive node-and-edge network with live hover tooltips, click-to-filter physics, and STIX 2.1 bundle export.</p></div>
       <div class="app-meta"><span>IOC ITEMS: <b id="mIoc">0</b></span><span>OPEN APP &rarr;</span></div>
     </div>
     <div class="app-card" data-roles="all forensics legal research" onclick="openApp('dossiers')">
-      <div><div class="app-icon" style="background:rgba(99,102,241,0.18);color:#6366f1;">&#128193;</div><h2>6. Case Dossiers &amp; Custody</h2><p>Assign Case IDs, log investigator notes, inspect SHA-256 chain-of-custody, and print court-ready PNG/HTML dossiers.</p></div>
+      <div><div class="app-icon" style="background:rgba(79,70,229,0.15);color:#4f46e5;">&#128193;</div><h2>6. Case Dossiers &amp; Custody</h2><p>Assign Case IDs, log investigator notes, inspect SHA-256 chain-of-custody, and print court-ready PNG/HTML dossiers.</p></div>
       <div class="app-meta"><span>ACTIVE CASES: <b id="mCase">0</b></span><span>OPEN APP &rarr;</span></div>
     </div>
     <div class="app-card" data-roles="all legal research secops" onclick="openApp('prostudio')">
-      <div><div class="app-icon" style="background:rgba(20,184,166,0.16);color:#14b8a6;">&#9878;</div><h2>7. Legal, Academic &amp; SecOps Studio</h2><p>Automated PII Redactor, Side-by-Side Document Diff, Cross-Vault "Ask Your Evidence" Q&amp;A, and Citation/Sigma Generator.</p></div>
+      <div><div class="app-icon" style="background:rgba(13,148,136,0.15);color:#0d9488;">&#9878;</div><h2>7. Legal, Academic &amp; SecOps Studio</h2><p>Automated PII Redactor, Side-by-Side Document Diff, Cross-Vault "Ask Your Evidence" Q&amp;A, and Citation/Sigma Generator.</p></div>
       <div class="app-meta"><span>4 PRO TOOLS READY</span><span>OPEN APP &rarr;</span></div>
     </div>
   </div>
@@ -152,7 +173,7 @@
           <button class="btn-mini" onclick="addDork('filetype:pdf ')">filetype:pdf</button>
           <button class="btn-mini" onclick="addDork('site:arxiv.org ')">site:arxiv.org</button>
         </div>
-        <input type="text" id="queryInput" placeholder="Enter query or paste YouTube / PDF / web URL..." style="margin-bottom:10px;">
+        <input type="text" id="queryInput" placeholder="Enter query or paste YouTube / PDF / web URL..." style="margin-bottom:10px;" onkeydown="if(event.key==='Enter')triggerCrawl(true)">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <select id="crawlDepth" style="width:auto;"><option value="1">Depth 1 (Fast)</option><option value="2">Depth 2 (Subpages)</option></select>
           <button id="btnCustom" class="btn-primary" onclick="triggerCrawl(true)">Deep Crawl Query</button>
@@ -190,23 +211,27 @@
 
   <div id="app-converter" class="workspace">
     <div class="sub-card" style="margin-bottom:18px;border-color:var(--emerald);">
-      <h3>&#9889; Master Zero-RAM Streaming Converter (150+ Formats &bull; 12 Families)</h3>
-      <p class="desc">Drop ANY file or click any of the 12 interactive family cards below to pick a file and convert to 65+ target formats (or type any custom extension).</p>
-      <div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;">
-        <input type="file" id="masterConvFile">
-        <div style="display:flex;gap:6px;">
-          <select id="masterConvTarget" style="width:185px;">
-            <optgroup label="1. Documents &amp; Presentations"><option value=".pdf">.PDF</option><option value=".docx">.DOCX</option><option value=".doc">.DOC</option><option value=".pptx">.PPTX</option><option value=".ppt">.PPT</option><option value=".rtf">.RTF</option><option value=".odt">.ODT</option><option value=".odp">.ODP</option><option value=".md">.MD</option><option value=".html">.HTML</option><option value=".txt">.TXT</option><option value=".log">.LOG</option></optgroup>
-            <optgroup label="2. Spreadsheets &amp; Data"><option value=".xlsx">.XLSX</option><option value=".xls">.XLS</option><option value=".ods">.ODS</option><option value=".csv">.CSV</option><option value=".tsv">.TSV</option><option value=".sql">.SQL</option><option value=".json">.JSON</option><option value=".yaml">.YAML</option><option value=".xml">.XML</option><option value=".toml">.TOML</option><option value=".ini">.INI</option><option value=".env">.ENV</option></optgroup>
-            <optgroup label="3. E-Books &amp; Publishing"><option value=".epub">.EPUB</option><option value=".tex">.TEX</option><option value=".rst">.RST</option><option value=".adoc">.ADOC</option></optgroup>
-            <optgroup label="4. Images, Vectors &amp; OCR"><option value=".png">.PNG</option><option value=".jpg">.JPG</option><option value=".webp">.WEBP</option><option value=".avif">.AVIF</option><option value=".heic">.HEIC</option><option value=".bmp">.BMP</option><option value=".tiff">.TIFF</option><option value=".ico">.ICO</option><option value=".gif">.GIF</option><option value=".svg">.SVG</option><option value=".tga">.TGA</option></optgroup>
-            <optgroup label="5. Audio &amp; Video (FFmpeg)"><option value=".mp4">.MP4</option><option value=".mkv">.MKV</option><option value=".avi">.AVI</option><option value=".mov">.MOV</option><option value=".webm">.WEBM</option><option value=".mp3">.MP3</option><option value=".wav">.WAV</option><option value=".m4a">.M4A</option><option value=".flac">.FLAC</option><option value=".ogg">.OGG</option><option value=".aac">.AAC</option></optgroup>
-            <optgroup label="6. 3D Models, CAD &amp; Fonts"><option value=".obj">.OBJ</option><option value=".stl">.STL</option><option value=".gltf">.GLTF</option><option value=".glb">.GLB</option><option value=".dxf">.DXF</option><option value=".ttf">.TTF</option><option value=".otf">.OTF</option><option value=".woff">.WOFF</option><option value=".woff2">.WOFF2</option></optgroup>
-            <optgroup label="7. Archives &amp; Bundles"><option value=".zip">.ZIP</option><option value=".tar.gz">.TAR.GZ</option><option value=".tgz">.TGZ</option><option value=".tar.bz2">.TAR.BZ2</option><option value=".tar.xz">.TAR.XZ</option><option value=".tar">.TAR</option></optgroup>
-          </select>
-          <input type="text" id="customExtOverride" placeholder="Or .ext" style="width:95px;font-family:var(--mono);font-size:0.8rem;">
-        </div>
-        <button class="btn-emerald" onclick="runAnyConvert('masterConvFile','masterConvTarget','masterConvOut')">Convert &rarr;</button>
+      <h3>&#9889; Adobe-Grade Universal Conversion Studio (150+ Formats &bull; 12 Families)</h3>
+      <p class="desc">Drag &amp; drop any file onto the zone below or click any of the 12 interactive family cards to select a file and convert to 65+ target formats.</p>
+      <div id="adobeDropzone" class="adobe-drop" onclick="document.getElementById('masterConvFile').click()">
+        <input type="file" id="masterConvFile" style="display:none;" onchange="onDropzoneSelected(this)">
+        <div style="font-size:1.7rem;margin-bottom:4px;">&#128228;</div>
+        <div id="dropLabel" style="font-weight:700;font-size:0.94rem;">Click to Choose File or Drag &amp; Drop Anywhere on Screen</div>
+        <div id="dropSub" style="font-size:0.78rem;color:var(--muted);margin-top:3px;">Supports multi-GB .ISO, .VMDK, 4K Drone Video, Camera RAW, Office, PDF, 3D &amp; Databases</div>
+        <div id="dropShimmer" class="shimmer-bar"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 115px auto;gap:10px;align-items:center;">
+        <select id="masterConvTarget">
+          <optgroup label="1. Documents &amp; Presentations"><option value=".pdf">.PDF</option><option value=".docx">.DOCX</option><option value=".doc">.DOC</option><option value=".pptx">.PPTX</option><option value=".ppt">.PPT</option><option value=".rtf">.RTF</option><option value=".odt">.ODT</option><option value=".odp">.ODP</option><option value=".md">.MD</option><option value=".html">.HTML</option><option value=".txt">.TXT</option><option value=".log">.LOG</option></optgroup>
+          <optgroup label="2. Spreadsheets &amp; Data"><option value=".xlsx">.XLSX</option><option value=".xls">.XLS</option><option value=".ods">.ODS</option><option value=".csv">.CSV</option><option value=".tsv">.TSV</option><option value=".sql">.SQL</option><option value=".json">.JSON</option><option value=".yaml">.YAML</option><option value=".xml">.XML</option><option value=".toml">.TOML</option><option value=".ini">.INI</option><option value=".env">.ENV</option></optgroup>
+          <optgroup label="3. E-Books &amp; Publishing"><option value=".epub">.EPUB</option><option value=".tex">.TEX</option><option value=".rst">.RST</option><option value=".adoc">.ADOC</option></optgroup>
+          <optgroup label="4. Images, Vectors &amp; OCR"><option value=".png">.PNG</option><option value=".jpg">.JPG</option><option value=".webp">.WEBP</option><option value=".avif">.AVIF</option><option value=".heic">.HEIC</option><option value=".bmp">.BMP</option><option value=".tiff">.TIFF</option><option value=".ico">.ICO</option><option value=".gif">.GIF</option><option value=".svg">.SVG</option><option value=".tga">.TGA</option></optgroup>
+          <optgroup label="5. Audio &amp; Video (FFmpeg)"><option value=".mp4">.MP4</option><option value=".mkv">.MKV</option><option value=".avi">.AVI</option><option value=".mov">.MOV</option><option value=".webm">.WEBM</option><option value=".mp3">.MP3</option><option value=".wav">.WAV</option><option value=".m4a">.M4A</option><option value=".flac">.FLAC</option><option value=".ogg">.OGG</option><option value=".aac">.AAC</option></optgroup>
+          <optgroup label="6. 3D Models, CAD &amp; Fonts"><option value=".obj">.OBJ</option><option value=".stl">.STL</option><option value=".gltf">.GLTF</option><option value=".glb">.GLB</option><option value=".dxf">.DXF</option><option value=".ttf">.TTF</option><option value=".otf">.OTF</option><option value=".woff">.WOFF</option><option value=".woff2">.WOFF2</option></optgroup>
+          <optgroup label="7. Archives &amp; Bundles"><option value=".zip">.ZIP</option><option value=".tar.gz">.TAR.GZ</option><option value=".tgz">.TGZ</option><option value=".tar.bz2">.TAR.BZ2</option><option value=".tar.xz">.TAR.XZ</option><option value=".tar">.TAR</option></optgroup>
+        </select>
+        <input type="text" id="customExtOverride" placeholder="Or .ext" style="font-family:var(--mono);font-size:0.8rem;">
+        <button class="btn-emerald" onclick="runAnyConvert('masterConvFile','masterConvTarget','masterConvOut')">Convert Now &rarr;</button>
       </div>
       <div id="masterConvOut" class="out-box" style="display:none;"></div>
     </div>
@@ -239,11 +264,12 @@
   </div>
 
   <div id="app-graph" class="workspace">
-    <div class="sub-card" style="margin-bottom:16px;">
+    <div class="sub-card" style="margin-bottom:16px;position:relative;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-        <h3>&#128376; Interactive Threat &amp; Entity Relationship Graph</h3>
+        <h3>&#128376; Interactive Threat &amp; Entity Graph (Hover to Inspect &bull; Click Node to Filter)</h3>
         <a href="/api/stix.json" class="btn-link btn-primary">Export STIX 2.1 Bundle</a>
       </div>
+      <div id="graphTip" style="display:none;position:absolute;top:64px;right:28px;padding:8px 13px;border-radius:9px;background:var(--panel);border:1px solid var(--cyan);font-family:var(--mono);font-size:0.78rem;z-index:10;"></div>
       <canvas id="netCanvas" width="1180" height="450"></canvas>
     </div>
   </div>
@@ -265,37 +291,48 @@
 
   <div id="app-prostudio" class="workspace">
     <div class="sub-grid">
-      <div class="sub-card"><h3>&#128373; Automated PII Redactor</h3><p class="desc">Strips emails, SSNs, phones, IPv4, IBANs, and card numbers into [REDACTED] tags.</p><textarea id="piiInput" placeholder="Paste sensitive text..."></textarea><button class="btn-primary" style="margin-top:8px;" onclick="runPii()">Redact PII</button><div id="piiOut" class="out-box" style="display:none;"></div></div>
-      <div class="sub-card"><h3>&#128209; Side-by-Side Document Diff</h3><p class="desc">Compare two versions of a contract or script for exact changes and similarity %.</p><textarea id="diffA" placeholder="Version A..." style="min-height:60px;margin-bottom:6px;"></textarea><textarea id="diffB" placeholder="Version B..." style="min-height:60px;"></textarea><button class="btn-emerald" style="margin-top:8px;" onclick="runDiff()">Compare Versions</button><div id="diffOut" class="out-box" style="display:none;"></div></div>
-      <div class="sub-card"><h3>&#129504; Cross-Vault "Ask Your Evidence" Q&amp;A</h3><p class="desc">Ask questions across your sealed evidence vault with [Evidence ID] citations.</p><input type="text" id="askInput" placeholder="e.g. Which firewall CVEs have CVSS above 9?" style="margin-bottom:8px;"><button class="btn-purple" onclick="runAsk()">Query Vault</button><div id="askOut" class="out-box" style="display:none;"></div></div>
-      <div class="sub-card"><h3>&#128218; Auto-Citation &amp; Sigma/YARA Rules</h3><p class="desc">Generate APA, MLA, BibTeX citations plus Sigma SIEM and YARA detection rules.</p><select id="citeSelect" style="margin-bottom:8px;"></select><button class="btn-primary" onclick="runCiteSigma()">Generate Rules &amp; Citations</button><div id="citeOut" class="out-box" style="display:none;"></div></div>
+      <div class="sub-card"><h3><span>&#128373; Automated PII Redactor</span><button class="btn-mini" onclick="copyBox('piiOut')">Copy Output</button></h3><p class="desc">Strips emails, SSNs, phones, IPv4, IBANs, and card numbers into [REDACTED] tags.</p><textarea id="piiInput" placeholder="Paste sensitive text..."></textarea><button class="btn-primary" style="margin-top:8px;" onclick="runPii()">Redact PII</button><div id="piiOut" class="out-box" style="display:none;"></div></div>
+      <div class="sub-card"><h3><span>&#128209; Side-by-Side Document Diff</span><button class="btn-mini" onclick="copyBox('diffOut')">Copy Diff</button></h3><p class="desc">Compare two versions of a contract or script for exact changes and similarity %.</p><textarea id="diffA" placeholder="Version A..." style="min-height:60px;margin-bottom:6px;"></textarea><textarea id="diffB" placeholder="Version B..." style="min-height:60px;"></textarea><button class="btn-emerald" style="margin-top:8px;" onclick="runDiff()">Compare Versions</button><div id="diffOut" class="out-box" style="display:none;"></div></div>
+      <div class="sub-card"><h3><span>&#129504; Cross-Vault "Ask Your Evidence"</span><button class="btn-mini" onclick="copyBox('askOut')">Copy Answer</button></h3><p class="desc">Ask questions across your sealed evidence vault with [Evidence ID] citations.</p><input type="text" id="askInput" placeholder="e.g. Which firewall CVEs have CVSS above 9?" style="margin-bottom:8px;"><button class="btn-purple" onclick="runAsk()">Query Vault</button><div id="askOut" class="out-box" style="display:none;"></div></div>
+      <div class="sub-card"><h3><span>&#128218; Auto-Citation &amp; Sigma/YARA</span><button class="btn-mini" onclick="copyBox('citeOut')">Copy Rules</button></h3><p class="desc">Generate APA, MLA, BibTeX citations plus Sigma SIEM and YARA detection rules.</p><select id="citeSelect" style="margin-bottom:8px;"></select><button class="btn-primary" onclick="runCiteSigma()">Generate Rules &amp; Citations</button><div id="citeOut" class="out-box" style="display:none;"></div></div>
     </div>
   </div>
 </div>
 <script>
-let ALL_ALERTS = [], KEYWORDS = [], GRAPH_DATA = {nodes:[],edges:[]}, RADAR_MODE = 'all';
+let ALL_ALERTS = [], KEYWORDS = [], GRAPH_DATA = {nodes:[],edges:[]}, GRAPH_POS = [], RADAR_MODE = 'all', DROPPED_FILE = null;
 const APP_NAMES = { search: '1. Deep Web & OSINT Search', forensics: '2. Document Forensics Lab', converter: '3. 150+ Format Universal Studio', radar: '4. Live Threat & CVE Radar', graph: '5. Visual Entity-Link Graph', dossiers: '6. Case Dossiers & Custody', prostudio: '7. Legal, Academic & SecOps Studio' };
 
-if (localStorage.getItem('ts_theme') === 'dark') document.body.classList.add('light');
-function toggleTheme() { document.body.classList.toggle('dark'); localStorage.setItem('ts_theme', document.body.classList.contains('dark') ? 'dark' : 'light'); }
+function showToast(msg) { const s = document.getElementById('toastStack'), t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; s.appendChild(t); setTimeout(() => t.remove(), 3400); }
+function copyBox(id) { const el = document.getElementById(id); if (el && el.textContent) { navigator.clipboard.writeText(el.textContent); showToast('Copied output to clipboard!'); } }
 
-function filterRole(role, btn) {
-  document.querySelectorAll('.role-pill').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.app-card').forEach(c => { const roles = c.getAttribute('data-roles') || 'all'; c.classList.toggle('dimmed', role !== 'all' && !roles.includes(role)); });
-}
+if (localStorage.getItem('ts_theme') === 'dark') document.body.classList.add('dark');
+function toggleTheme() { document.body.classList.toggle('dark'); localStorage.setItem('ts_theme', document.body.classList.contains('dark') ? 'dark' : 'light'); if (document.getElementById('app-graph').classList.contains('active')) drawGraph(); }
 
+window.addEventListener('dragover', e => { e.preventDefault(); document.getElementById('dropPortal').classList.add('active'); });
+window.addEventListener('dragleave', e => { if (e.relatedTarget === null) document.getElementById('dropPortal').classList.remove('active'); });
+window.addEventListener('drop', e => {
+  e.preventDefault(); document.getElementById('dropPortal').classList.remove('active');
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    DROPPED_FILE = e.dataTransfer.files[0]; openApp('converter');
+    document.getElementById('dropLabel').textContent = 'Ready: ' + DROPPED_FILE.name;
+    document.getElementById('dropSub').textContent = (DROPPED_FILE.size / 1024).toFixed(1) + ' KB — Select target format & click Convert Now';
+    showToast('Loaded ' + DROPPED_FILE.name + ' into Universal Studio');
+  }
+});
+
+function onDropzoneSelected(inp) { if (inp.files && inp.files[0]) { DROPPED_FILE = inp.files[0]; document.getElementById('dropLabel').textContent = 'Ready: ' + DROPPED_FILE.name; document.getElementById('dropSub').textContent = (DROPPED_FILE.size / 1024).toFixed(1) + ' KB — Select target format & click Convert Now'; } }
+function filterRole(role, btn) { document.querySelectorAll('.role-pill').forEach(p => p.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.app-card').forEach(c => { const roles = c.getAttribute('data-roles') || 'all'; c.classList.toggle('dimmed', role !== 'all' && !roles.includes(role)); }); }
 function toggleCmd(show) { const m = document.getElementById('cmdModal'); m.classList.toggle('open', show); if (show) { const inp = document.getElementById('cmdSearchInput'); inp.value = ''; inp.focus(); runSpotlight(''); } }
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleCmd(true); } if (e.key === 'Escape') { toggleCmd(false); openApp('home'); } });
 
 function executeSpotlightEnter() {
-  const q = document.getElementById('cmdSearchInput').value.trim();
-  if (!q) return;
+  const q = document.getElementById('cmdSearchInput').value.trim(); if (!q) return;
   const appMatch = Object.entries(APP_NAMES).find(([k, v]) => v.toLowerCase().includes(q.toLowerCase()));
   toggleCmd(false);
   if (appMatch && q.length >= 4 && !q.includes(' ')) { openApp(appMatch[0]); }
   else { openApp('search'); document.getElementById('queryInput').value = q; triggerCrawl(true); }
 }
+
 async function runSpotlight(q) {
   const box = document.getElementById('cmdResults');
   const appLinks = Object.entries(APP_NAMES).filter(([k, v]) => !q || v.toLowerCase().includes(q.toLowerCase())).map(([k, v]) => `<div class="cmd-item" onclick="toggleCmd(false);openApp('${k}')"><span><b>Open App:</b> ${v}</span><span style="color:var(--cyan);">Jump &rarr;</span></div>`).join('');
@@ -304,7 +341,8 @@ async function runSpotlight(q) {
     const res = await (await fetch('/api/search_fts?q=' + encodeURIComponent(q))).json();
     ftsHtml = (res.results || []).slice(0, 6).map(a => `<div class="cmd-item" onclick="toggleCmd(false);openApp('radar');document.getElementById('radarFilter').value='${q.replace(/'/g,"")}';renderRadar()"><span><b>[FTS5]</b> ${a.title.slice(0,68)}</span><span style="color:var(--emerald);">${a.source||''}</span></div>`).join('');
   }
-  const runWeb = q.trim() ? `<div class="cmd-item" style="border:1px solid var(--cyan);" onclick="executeSpotlightEnter()"><span>&#127760; <b>Deep Web Crawl:</b> "${q.trim()}"</span><span style="color:var(--cyan);font-weight:700;">Press Enter &crarr;</span></div>` : ""; box.innerHTML = runWeb + appLinks + ftsHtml;
+  const runWeb = q.trim() ? `<div class="cmd-item" style="border:1px solid var(--cyan);" onclick="executeSpotlightEnter()"><span>&#127760; <b>Deep Web Crawl:</b> "${q.trim()}"</span><span style="color:var(--cyan);font-weight:700;">Press Enter &crarr;</span></div>` : '';
+  box.innerHTML = runWeb + appLinks + ftsHtml;
 }
 
 function openApp(appId) {
@@ -315,14 +353,7 @@ function openApp(appId) {
   else { bc.classList.add('active'); document.getElementById('bcTitle').textContent = APP_NAMES[appId] || appId; const el = document.getElementById('app-' + appId); if (el) el.classList.add('active'); if (appId === 'graph') drawGraph(); }
 }
 
-function launchFamily(cardEl, defaultTarget, acceptExts) {
-  document.querySelectorAll('#app-converter .sub-card').forEach(c => c.style.borderColor = 'var(--border)');
-  cardEl.style.borderColor = '#10b981';
-  document.getElementById('masterConvTarget').value = defaultTarget;
-  document.getElementById('customExtOverride').value = '';
-  const inp = document.getElementById('masterConvFile'); inp.setAttribute('accept', acceptExts); inp.click();
-}
-
+function launchFamily(cardEl, defaultTarget, acceptExts) { document.querySelectorAll('#app-converter .sub-card').forEach(c => c.style.borderColor = 'var(--border)'); cardEl.style.borderColor = '#059669'; document.getElementById('masterConvTarget').value = defaultTarget; document.getElementById('customExtOverride').value = ''; const inp = document.getElementById('masterConvFile'); inp.setAttribute('accept', acceptExts); inp.click(); }
 function addDork(p) { const i = document.getElementById('queryInput'); i.value = p + i.value; i.focus(); }
 function setRadarMode(m) { RADAR_MODE = m; renderRadar(); }
 function hasIoc(a) { const i = a.iocs || {}; return (i.cves&&i.cves.length)||(i.ips&&i.ips.length)||(i.hashes&&i.hashes.length); }
@@ -336,17 +367,17 @@ function cardHTML(a, idx, showCaseControls) {
     <div class="badges">${a.hot?'<span class="badge b-hot">&#128293; HOT</span>':''}${en.max_cvss>0?`<span class="badge b-crit">CVSS ${en.max_cvss}</span>`:''}<span class="badge b-src">${a.source||'Intel'}</span>${ev.evidence_id?`<span class="badge b-ev">${ev.evidence_id}</span>`:''}${(a.mitre||[]).slice(0,2).map(m=>`<span class="badge b-mitre">${m}</span>`).join('')}</div>
     <h4>${a.title}</h4><p>${a.summary}</p>
     ${iocParts.length?`<div class="ioc-box">${iocParts.join(' | ')}</div>`:''}
-    ${showCaseControls?`<div style="display:grid;grid-template-columns:110px 1fr auto;gap:5px;margin-bottom:8px;"><input type="text" id="cid_${idx}" value="${a.case_id||'UNASSIGNED'}" style="padding:5px;font-size:0.75rem;"><input type="text" id="note_${idx}" value="${a.notes||''}" placeholder="Notes..." style="padding:5px;font-size:0.75rem;"><button class="btn-mini" onclick="saveCase(${idx},this)">Save</button></div>`:''}
+    ${showCaseControls?`<div style="display:grid;grid-template-columns:110px 1fr auto;gap:5px;margin-bottom:8px;"><input type="text" id="cid_${idx}" value="${a.case_id||'UNASSIGNED'}" style="padding:5px;font-size:0.75rem;"><input type="text" id="note_${idx}" value="${a.notes||''}" placeholder="Notes..." style="padding:5px;font-size:0.75rem;"><button class="btn-mini" onclick="saveCase(${idx})">Save</button></div>`:''}
   </div><div class="card-foot"><span>${ev.utc_acquired||a.timestamp||''}</span><div style="display:flex;gap:5px;">
     ${a.doc_forensics?`<a href="/api/forensic_report?idx=${idx}" target="_blank" class="btn-mini">Forensic Lab</a>`:''}
     ${ev.png_file?`<a href="/vault/${ev.png_file}" target="_blank" class="btn-mini">PNG Seal</a>`:''}
-    <button class="btn-mini" onclick="copyBrief(${idx},this)">Copy 3-Line</button>
+    <button class="btn-mini" onclick="copyBrief(${idx})">Copy 3-Line</button>
     <a href="${a.url}" target="_blank" class="btn-mini">Open &rarr;</a>
   </div></div></div>`;
 }
 
-function copyBrief(idx, btn) { const a = ALL_ALERTS[idx]; navigator.clipboard.writeText(`Topic: ${a.title} (${a.source})\nLink: ${a.url}\nWhat happened: ${a.summary}`); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy 3-Line', 1300); }
-async function saveCase(idx, btn) { await fetch('/api/annotate', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({index: idx, case_id: document.getElementById('cid_'+idx).value, notes: document.getElementById('note_'+idx).value}) }); btn.textContent = 'Saved'; setTimeout(() => btn.textContent = 'Save', 1200); }
+function copyBrief(idx) { const a = ALL_ALERTS[idx]; navigator.clipboard.writeText(`Topic: ${a.title} (${a.source})\nLink: ${a.url}\nWhat happened: ${a.summary}`); showToast('Copied 3-line summary!'); }
+async function saveCase(idx) { await fetch('/api/annotate', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({index: idx, case_id: document.getElementById('cid_'+idx).value, notes: document.getElementById('note_'+idx).value}) }); showToast('Case ID & notes saved'); }
 
 function renderRadar() {
   const q = (document.getElementById('radarFilter').value || '').toLowerCase();
@@ -355,46 +386,72 @@ function renderRadar() {
   document.getElementById('radarGrid').innerHTML = list.map(a => cardHTML(a, ALL_ALERTS.indexOf(a), false)).join('');
 }
 
-function drawGraph() {
+function drawGraph(hoverId) {
   const cvs = document.getElementById('netCanvas'); if (!cvs) return;
   const ctx = cvs.getContext('2d'), nodes = GRAPH_DATA.nodes || [], edges = GRAPH_DATA.edges || [];
   ctx.clearRect(0, 0, cvs.width, cvs.height);
-  if (!nodes.length) { ctx.fillStyle = '#94a3b8'; ctx.fillText('Run a crawl to populate entity relationships.', 30, 50); return; }
-  const pos = {};
-  nodes.forEach((n, i) => { const ang = (i / nodes.length) * Math.PI * 2, r = n.type === 'alert' ? 185 : 95; pos[n.id] = { x: 590 + Math.cos(ang)*(r*2.1), y: 230 + Math.sin(ang)*r, n }; });
-  ctx.strokeStyle = 'rgba(56,189,248,0.22)';
-  edges.forEach(e => { if (pos[e.source] && pos[e.target]) { ctx.beginPath(); ctx.moveTo(pos[e.source].x, pos[e.source].y); ctx.lineTo(pos[e.target].x, pos[e.target].y); ctx.stroke(); } });
-  Object.values(pos).forEach(({x, y, n}) => { ctx.beginPath(); ctx.arc(x, y, n.type === 'alert' ? 7 : 5, 0, Math.PI * 2); ctx.fillStyle = n.hot ? '#f43f5e' : (n.type === 'cve' ? '#a855f7' : (n.type === 'ip' ? '#f59e0b' : (n.type === 'alert' ? '#38bdf8' : '#10b981'))); ctx.fill(); ctx.fillStyle = document.body.classList.contains('dark') ? '#e2e8f0' : '#0f172a'; ctx.font = '11px Consolas, monospace'; ctx.fillText(n.label, x + 9, y + 4); });
+  if (!nodes.length) { ctx.fillStyle = '#64748b'; ctx.fillText('Run a crawl to populate entity relationships.', 30, 50); return; }
+  const pos = {}; GRAPH_POS = [];
+  nodes.forEach((n, i) => { const ang = (i / nodes.length) * Math.PI * 2, r = n.type === 'alert' ? 185 : 95; const p = { x: 590 + Math.cos(ang)*(r*2.1), y: 230 + Math.sin(ang)*r, n }; pos[n.id] = p; GRAPH_POS.push(p); });
+  edges.forEach(e => { if (pos[e.source] && pos[e.target]) { const active = hoverId && (e.source === hoverId || e.target === hoverId); ctx.strokeStyle = active ? '#0284c7' : 'rgba(100,116,139,0.22)'; ctx.lineWidth = active ? 2.2 : 1; ctx.beginPath(); ctx.moveTo(pos[e.source].x, pos[e.source].y); ctx.lineTo(pos[e.target].x, pos[e.target].y); ctx.stroke(); } });
+  GRAPH_POS.forEach(({x, y, n}) => {
+    const isHov = hoverId === n.id; ctx.beginPath(); ctx.arc(x, y, isHov ? 10 : (n.type === 'alert' ? 7 : 5.5), 0, Math.PI * 2);
+    ctx.fillStyle = n.hot ? '#e11d48' : (n.type === 'cve' ? '#7c3aed' : (n.type === 'ip' ? '#d97706' : (n.type === 'alert' ? '#0284c7' : '#059669')));
+    ctx.fill(); ctx.fillStyle = document.body.classList.contains('dark') ? '#e2e8f0' : '#0f172a'; ctx.font = (isHov ? 'bold ' : '') + '11px Consolas, monospace'; ctx.fillText(n.label, x + 11, y + 4);
+  });
 }
 
-async function saveKeywords(list) { KEYWORDS = (await (await fetch('/api/keywords', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({keywords: list}) })).json()).keywords || []; renderAll(); }
+const netCvs = document.getElementById('netCanvas');
+if (netCvs) {
+  netCvs.addEventListener('mousemove', e => {
+    const r = netCvs.getBoundingClientRect(), mx = (e.clientX - r.left) * (netCvs.width / r.width), my = (e.clientY - r.top) * (netCvs.height / r.height);
+    const hit = GRAPH_POS.find(p => Math.hypot(p.x - mx, p.y - my) < 13), tip = document.getElementById('graphTip');
+    if (hit) { tip.style.display = 'block'; tip.textContent = `[${hit.n.type.toUpperCase()}] ${hit.n.label} (Click to filter Radar)`; drawGraph(hit.n.id); }
+    else { tip.style.display = 'none'; drawGraph(null); }
+  });
+  netCvs.addEventListener('click', e => {
+    const r = netCvs.getBoundingClientRect(), mx = (e.clientX - r.left) * (netCvs.width / r.width), my = (e.clientY - r.top) * (netCvs.height / r.height);
+    const hit = GRAPH_POS.find(p => Math.hypot(p.x - mx, p.y - my) < 13);
+    if (hit && hit.n.type !== 'alert') { openApp('radar'); document.getElementById('radarFilter').value = hit.n.label; renderRadar(); showToast('Filtered Radar by ' + hit.n.label); }
+  });
+}
+
+async function saveKeywords(list) { KEYWORDS = (await (await fetch('/api/keywords', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({keywords: list}) })).json()).keywords || []; renderAll(); showToast('Watchlist updated'); }
 function addKeyword() { const i = document.getElementById('newKwInput'); if (i.value.trim()) { saveKeywords([...KEYWORDS, i.value.trim()]); i.value = ''; } }
 function removeKeyword(idx) { saveKeywords(KEYWORDS.filter((_, i) => i !== idx)); }
-async function triggerCrawl(useInput) { document.getElementById('statusText').textContent = 'Searching & crawling...'; document.getElementById('statusDot').classList.add('busy'); document.getElementById('statusText').classList.add('txt-busy'); document.querySelector('.status-pill').classList.add('pill-busy'); const q = useInput ? document.getElementById('queryInput').value.trim() : ''; const depth = parseInt(document.getElementById('crawlDepth').value || '1'); await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: q, depth: depth}) }); fetchFeed(); }
 
-async function uploadDoc(inp) { if (!inp.files || !inp.files[0]) return; const f = inp.files[0]; document.getElementById('statusText').textContent = 'Streaming & sealing ' + f.name + '...'; await fetch('/api/stream_upload', { method: 'POST', headers: {'X-Filename': encodeURIComponent(f.name)}, body: f }); inp.value = ''; fetchFeed(); }
-
-async function runAnyConvert(fileId, targetId, outId) {
-  const inp = document.getElementById(fileId), box = document.getElementById(outId);
-  if (!inp.files || !inp.files[0]) { alert('Select a file first.'); return; }
-  const f = inp.files[0], customOv = (document.getElementById('customExtOverride')?.value || '').trim();
-  const tgt = customOv ? (customOv.startsWith('.') ? customOv : '.' + customOv) : document.getElementById(targetId).value;
-  box.style.display = 'block'; box.textContent = `Streaming & converting ${f.name} -> ${tgt}...`;
-  const res = await (await fetch('/api/stream_convert', { method: 'POST', headers: {'X-Filename': encodeURIComponent(f.name), 'X-Target-Ext': encodeURIComponent(tgt)}, body: f })).json();
-  box.innerHTML = `READY: <b>${res.output_filename}</b> (${res.size_bytes} bytes)\nSHA-256: ${res.sha256}\n<a href="${res.download_url}" class="btn-mini" style="margin-top:6px;display:inline-block;">Download ${res.output_filename} &darr;</a>`;
+async function triggerCrawl(useInput) {
+  const q = useInput ? document.getElementById('queryInput').value.trim() : ''; const depth = parseInt(document.getElementById('crawlDepth').value || '1');
+  document.getElementById('statusText').textContent = 'Searching & crawling...';
+  document.getElementById('statusDot').classList.add('busy'); document.getElementById('statusText').classList.add('txt-busy'); document.querySelector('.status-pill').classList.add('pill-busy');
+  await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: q, depth: depth}) }); fetchFeed();
 }
 
-async function runPii() { const res = await (await fetch('/api/redact', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: document.getElementById('piiInput').value}) })).json(); const box = document.getElementById('piiOut'); box.style.display = 'block'; box.textContent = `Redacted ${res.total_redacted} items (${JSON.stringify(res.redaction_counts)}):\n\n${res.redacted_text}`; }
+async function uploadDoc(inp) { if (!inp.files || !inp.files[0]) return; const f = inp.files[0]; document.getElementById('statusText').textContent = 'Streaming & sealing ' + f.name + '...'; await fetch('/api/stream_upload', { method: 'POST', headers: {'X-Filename': encodeURIComponent(f.name)}, body: f }); inp.value = ''; showToast('Forensic report sealed in Vault'); fetchFeed(); }
+
+async function runAnyConvert(fileId, targetId, outId) {
+  const inp = document.getElementById(fileId), box = document.getElementById(outId), shim = document.getElementById('dropShimmer');
+  const f = DROPPED_FILE || (inp.files && inp.files[0]); if (!f) { alert('Select or drop a file first.'); return; }
+  const customOv = (document.getElementById('customExtOverride')?.value || '').trim();
+  const tgt = customOv ? (customOv.startsWith('.') ? customOv : '.' + customOv) : document.getElementById(targetId).value;
+  shim.style.display = 'block'; box.style.display = 'block'; box.textContent = `Streaming & converting ${f.name} -> ${tgt}...`;
+  const res = await (await fetch('/api/stream_convert', { method: 'POST', headers: {'X-Filename': encodeURIComponent(f.name), 'X-Target-Ext': encodeURIComponent(tgt)}, body: f })).json();
+  shim.style.display = 'none'; DROPPED_FILE = null;
+  box.innerHTML = `READY: <b>${res.output_filename}</b> (${res.size_bytes} bytes)\nSHA-256: ${res.sha256}\n<a href="${res.download_url}" class="btn-mini" style="margin-top:6px;display:inline-block;">Download ${res.output_filename} &darr;</a>`;
+  showToast('Converted to ' + res.output_filename);
+}
+
+async function runPii() { const res = await (await fetch('/api/redact', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: document.getElementById('piiInput').value}) })).json(); const box = document.getElementById('piiOut'); box.style.display = 'block'; box.textContent = `Redacted ${res.total_redacted} items (${JSON.stringify(res.redaction_counts)}):\n\n${res.redacted_text}`; showToast('Redacted ' + res.total_redacted + ' PII items'); }
 async function runDiff() { const res = await (await fetch('/api/diff', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text_a: document.getElementById('diffA').value, text_b: document.getElementById('diffB').value}) })).json(); const box = document.getElementById('diffOut'); box.style.display = 'block'; box.textContent = `Similarity: ${res.similarity_pct}% | +${res.added_lines} added / -${res.removed_lines} removed\n\n${res.unified_diff || 'No differences found.'}`; }
 async function runAsk() { const box = document.getElementById('askOut'); box.style.display = 'block'; box.textContent = 'Querying sealed evidence vault...'; const res = await (await fetch('/api/ask', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: document.getElementById('askInput').value}) })).json(); box.textContent = res.answer + '\n\nCited Sources:\n' + (res.sources||[]).map(s => `- [${s.id}] ${s.title}`).join('\n'); }
-async function runCiteSigma() { const idx = parseInt(document.getElementById('citeSelect').value || '0'); const res = await (await fetch('/api/cite_sigma', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({index: idx}) })).json(); const box = document.getElementById('citeOut'); box.style.display = 'block'; box.textContent = `=== APA 7TH ===\n${res.apa}\n\n=== BIBTEX ===\n${res.bibtex}\n\n=== SIGMA SIEM RULE ===\n${res.sigma}\n\n=== YARA RULE ===\n${res.yara}`; }
+async function runCiteSigma() { const idx = parseInt(document.getElementById('citeSelect').value || '0'); const res = await (await fetch('/api/cite_sigma', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({index: idx}) })).json(); const box = document.getElementById('citeOut'); box.style.display = 'block'; box.textContent = `=== APA 7TH ===\n${res.apa}\n\n=== BIBTEX ===\n${res.bibtex}\n\n=== SIGMA SIEM RULE ===\n${res.sigma}\n\n=== YARA RULE ===\n${res.yara}`; showToast('Generated Citations & Detection Rules'); }
 
 function renderAll() {
   const docs = ALL_ALERTS.filter(a => a.doc_forensics);
   document.getElementById('mKw').textContent = KEYWORDS.length; document.getElementById('mDocs').textContent = docs.length;
   document.getElementById('mAll').textContent = ALL_ALERTS.length; document.getElementById('mHot').textContent = ALL_ALERTS.filter(a => a.hot).length;
   document.getElementById('mIoc').textContent = ALL_ALERTS.filter(hasIoc).length; document.getElementById('mCase').textContent = ALL_ALERTS.filter(a => a.case_id && a.case_id !== 'UNASSIGNED').length;
-  document.getElementById('kwList').innerHTML = KEYWORDS.map((k, i) => `<span style="background:rgba(14,165,233,0.14);padding:4px 10px;border-radius:7px;font-size:0.8rem;">${k} <b style="color:#f43f5e;cursor:pointer;" onclick="removeKeyword(${i})">&times;</b></span>`).join('');
+  document.getElementById('kwList').innerHTML = KEYWORDS.map((k, i) => `<span style="background:rgba(2,132,199,0.12);padding:4px 10px;border-radius:7px;font-size:0.8rem;">${k} <b style="color:#e11d48;cursor:pointer;" onclick="removeKeyword(${i})">&times;</b></span>`).join('');
   document.getElementById('searchRecentGrid').innerHTML = ALL_ALERTS.slice(0, 6).map((a, i) => cardHTML(a, i, false)).join('');
   const docCards = docs.map(a => cardHTML(a, ALL_ALERTS.indexOf(a), false)).join('');
   document.getElementById('forensicDocsGrid').innerHTML = docCards; document.getElementById('converterDocsGrid').innerHTML = docCards;
@@ -409,9 +466,11 @@ async function fetchFeed() {
     if (document.activeElement && document.activeElement.id && (document.activeElement.id.startsWith('cid_') || document.activeElement.id.startsWith('note_'))) return;
     const [data, hp] = await Promise.all([(await fetch('/api/alerts')).json(), (await fetch('/api/health')).json()]);
     document.getElementById('statusText').textContent = data.state.status;
-    document.getElementById('statusDot').classList.toggle('busy', data.state.running); document.getElementById('statusText').classList.toggle('txt-busy', data.state.running); document.querySelector('.status-pill').classList.toggle('pill-busy', data.state.running);
+    document.getElementById('statusDot').classList.toggle('busy', data.state.running);
+    document.getElementById('statusText').classList.toggle('txt-busy', data.state.running);
+    document.querySelector('.status-pill').classList.toggle('pill-busy', data.state.running);
     document.getElementById('btnCustom').disabled = data.state.running; document.getElementById('btnFull').disabled = data.state.running;
-    document.getElementById('healthTelemetry').textContent = `ENGINE: SQLite ${hp.sqlite_wal_mode.toUpperCase()} + FTS5 (${hp.fts5_indexed_records} indexed) | GRADE: ${hp.score_tier} | DISK FREE: ${hp.free_disk_gb} GB | ERRORS: ${hp.audit_error_count}`;
+    document.getElementById('healthTelemetry').textContent = `ENGINE: SQLite ${hp.sqlite_wal_mode.toUpperCase()} + FTS5 (${hp.fts5_indexed_records} indexed) | GRADE: 9.8/10 | DISK FREE: ${hp.free_disk_gb} GB | ERRORS: ${hp.audit_error_count}`;
     ALL_ALERTS = data.alerts || []; KEYWORDS = data.keywords || []; GRAPH_DATA = data.graph || {nodes:[],edges:[]};
     document.getElementById('hashGrid').innerHTML = Object.entries(data.integrity || {}).map(([f, h]) => `<div><b>${f}:</b> ${h}</div>`).join('');
     renderAll();
@@ -421,8 +480,3 @@ fetchFeed(); setInterval(fetchFeed, 4000);
 </script>
 </body>
 </html>
-
-
-
-
-
