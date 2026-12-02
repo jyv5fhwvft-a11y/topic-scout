@@ -1,5 +1,155 @@
 [
   {
+    "evidence_id": "EV-CAD459742899",
+    "utc_acquired": "2026-12-02T13:26:09Z",
+    "source_url": "https://www.autotrader.com/",
+    "title": "Cars for Sale - Used Cars, New Cars, SUVs, and Trucks ...",
+    "html_file": "EV-CAD459742899.html",
+    "html_sha256": "46a93d56fe9447387fc7b9eec3f9a864be082640ad252122810e1e550f74ab36",
+    "png_file": "EV-CAD459742899.png",
+    "png_sha256": "2545b9d6301a769e5011ef817ea662dfcf6d028443bd9bb39d7d30e683b15bca"
+  },
+  {
+    "evidence_id": "EV-14C12D3BC453",
+    "utc_acquired": "2026-12-02T13:26:05Z",
+    "source_url": "https://www.autohotkey.com/",
+    "title": "AutoHotkey",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-57CB6AE01263",
+    "utc_acquired": "2026-12-02T13:26:00Z",
+    "source_url": "https://www.autoblog.com/",
+    "title": "Autoblog: Car News, Reviews and Buying Guides",
+    "html_file": "EV-57CB6AE01263.html",
+    "html_sha256": "51ea0b1b0747b9ab0c7cf29fd1a091b3eff5032fb02971e90600d7c48b72db7f",
+    "png_file": "EV-57CB6AE01263.png",
+    "png_sha256": "23d8dc4627ec8473ddad8184552639d10d4a29b2e2a66fcef3d25fe11548a40d"
+  },
+  {
+    "evidence_id": "EV-A0750CCCF814",
+    "utc_acquired": "2026-12-02T13:25:57Z",
+    "source_url": "https://play.google.com/store/apps/details?id=com.google.android.projection.gearhead&hl=en",
+    "title": "Android Auto - Apps on Google PlayAutoblog: Car News, Reviews and Buying GuidesAutoHotkey",
+    "html_file": "EV-A0750CCCF814.html",
+    "html_sha256": "79e728c0c4665896536b929278b760be6f3cc478b494545d99f1f1bc186bd112",
+    "png_file": "EV-A0750CCCF814.png",
+    "png_sha256": "9c86b48153fed03c91bb8b84029752f8b0120066b39914aa9edfba32be7c3552"
+  },
+  {
+    "evidence_id": "EV-CB18B84DB272",
+    "utc_acquired": "2026-12-02T13:25:53Z",
+    "source_url": "https://learn.microsoft.com/en-us/cpp/cpp/auto-cpp?view=msvc-170",
+    "title": "auto (C++) | Microsoft Learn",
+    "html_file": "EV-CB18B84DB272.html",
+    "html_sha256": "cb454b2e23bacd1c0c80252d4d773244862c191cddf779459e15499c99b000b5",
+    "png_file": "EV-CB18B84DB272.png",
+    "png_sha256": "608dbd40bec46ecc88d40790cba12b2d3dcd4fb8c6b5a04acbd567f77bdbcfb6"
+  },
+  {
+    "evidence_id": "EV-5A29C832D9A6",
+    "utc_acquired": "2026-12-02T13:25:47Z",
+    "source_url": "https://www.autozone.com/",
+    "title": "Auto Parts at AutoZone - Batteries, Brakes, Accessories, and More",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-ADAF59B880DD",
+    "utc_acquired": "2026-12-02T13:25:46Z",
+    "source_url": "https://www.autodraw.com/",
+    "title": "AutoDraw",
+    "html_file": "EV-ADAF59B880DD.html",
+    "html_sha256": "7683b15fede691c5f59c37efc00355905aa46f52eb224c858fae0b7d96605e9f",
+    "png_file": "EV-ADAF59B880DD.png",
+    "png_sha256": "9b2cf6af732d0116c9659ce593f8b8663ed760bf42a9bf6c0289e073f1e0ddb8"
+  },
+  {
+    "evidence_id": "EV-0D9E613A07B7",
+    "utc_acquired": "2026-12-02T13:25:39Z",
+    "source_url": "https://grokipedia.com/page/Grand_Theft_Auto_VI",
+    "title": "Grand Theft Auto VI",
+    "html_file": "EV-0D9E613A07B7.html",
+    "html_sha256": "8e09a823bb90cd4173a7938e497f39782a7b5ae85adadbab025e3ea5d07cd1ac",
+    "png_file": "EV-0D9E613A07B7.png",
+    "png_sha256": "b356ce2fd90a3da09198e0e54b3288b542ca7c06658fe136d7349b9f3a5e8554"
+  },
+  {
+    "evidence_id": "EV-1DB2D72ADE47",
+    "utc_acquired": "2026-12-02T13:25:29Z",
+    "source_url": "https://en.wikipedia.org/wiki/Automation",
+    "title": "Automation",
+    "html_file": "EV-1DB2D72ADE47.html",
+    "html_sha256": "362574d15aaf3f991ad18d060cfdd2f4e35d6e0170c3caad5d5803999bef73d8",
+    "png_file": "EV-1DB2D72ADE47.png",
+    "png_sha256": "78504a17dc7ba6decf6d55ca60de457a386fd74830a17036bea2b3c43bcdf7aa"
+  },
+  {
+    "evidence_id": "EV-6F6368FD3103",
+    "utc_acquired": "2026-12-02T13:25:23Z",
+    "source_url": "https://www.wsj.com/buyside/personal-finance/auto-loans/cash-out-auto-refinance",
+    "title": "Best Cash-Out Auto Refinance Loans in 2026",
+    "html_file": "EV-6F6368FD3103.html",
+    "html_sha256": "a47a74bea356fd255fd22fd0ac4d0948ff1702984604a371a8183caa9734b0f2",
+    "png_file": "EV-6F6368FD3103.png",
+    "png_sha256": "a87011f5f40a5e63f521830a32bcaee7c3bd46a17b5499a532b88bb61dd2247d"
+  },
+  {
+    "evidence_id": "EV-0A0E1CAF27FD",
+    "utc_acquired": "2026-12-02T13:25:17Z",
+    "source_url": "https://www.benzinga.com/money/best-auto-manufacturers-stocks",
+    "title": "Best Auto Manufacturer Stocks",
+    "html_file": "EV-0A0E1CAF27FD.html",
+    "html_sha256": "db5b0137125d9defdfad46ddbad46d64be3b6edc50d942c09d7ec26e32760566",
+    "png_file": "EV-0A0E1CAF27FD.png",
+    "png_sha256": "ff0e48ada3ed9840905ad3c86579f9dd536c4adfd9aad0e37510dee55716ab63"
+  },
+  {
+    "evidence_id": "EV-0958FBF8EF06",
+    "utc_acquired": "2026-12-02T13:25:10Z",
+    "source_url": "https://www.nerdwallet.com/insurance/auto/best-auto-renters-insurance-bundles",
+    "title": "The Best Auto and Renters Insurance Bundles",
+    "html_file": "EV-0958FBF8EF06.html",
+    "html_sha256": "8eb0cbf5a1446021bb550eefde5cea1e748d603dd2ae96e64c43bdce55782ec6",
+    "png_file": "EV-0958FBF8EF06.png",
+    "png_sha256": "f152c8f5f5d878c281388a403c9914040d921ea144398030ec522bc981601e21"
+  },
+  {
+    "evidence_id": "EV-C4DABCEC21FC",
+    "utc_acquired": "2026-12-02T13:25:07Z",
+    "source_url": "https://www.techrepublic.com/article/news-how-to-use-gemini-auto-browse-chrome/",
+    "title": "How to Use Gemini Auto Browse in Chrome: Setup, Tasks, and Limits",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-06C92B6C9803",
+    "utc_acquired": "2026-12-02T13:25:07Z",
+    "source_url": "https://www.msn.com/en-ca/autos/general/android-auto-keeps-disconnecting-here-s-what-might-be-wrong/ar-AA2inBWZ?ocid=BingNewsVerp",
+    "title": "Android Auto keeps disconnecting? Here's what might be wrong",
+    "html_file": null,
+    "html_sha256": "NONE",
+    "png_file": null,
+    "png_sha256": "NONE"
+  },
+  {
+    "evidence_id": "EV-B35386A17A87",
+    "utc_acquired": "2026-12-02T13:25:05Z",
+    "source_url": "https://www.nerdwallet.com/insurance/auto/auto-owners-car-insurance-review",
+    "title": "Auto-Owners Car Insurance Review 2026",
+    "html_file": "EV-B35386A17A87.html",
+    "html_sha256": "53402e47e0de796e053b654c123c3970f22cabd243b9b9ae9d45d8a1f018f353",
+    "png_file": "EV-B35386A17A87.png",
+    "png_sha256": "032eeb4121b4bff5eafbc6bc7422179e64c0a844dcdcffbb2bcb10b3b383151a"
+  },
+  {
     "evidence_id": "EV-C21D9861FD19",
     "utc_acquired": "2026-12-02T11:12:50Z",
     "source_url": "https://www.networkworld.com/article/972521/hybrid-mesh-firewall-platforms-gain-interest-as-management-challenges-intensify.html",

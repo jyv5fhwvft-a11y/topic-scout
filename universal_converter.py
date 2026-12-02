@@ -14,6 +14,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas as rl_canvas
 import imageio_ffmpeg
 from doc_converter import _MD, ocr_image_bytes
+from pro_formats import ALL_PRO_EXTS, convert_pro_format
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "CONVERTED_FILES")
@@ -22,7 +23,7 @@ IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".tif", ".ico",
 RAW_EXTS = {".cr2", ".cr3", ".crw", ".srw", ".dng", ".nef", ".arw", ".raf", ".orf", ".rw2", ".pef", ".raw"}
 MEDIA_EXTS = {".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv", ".wmv", ".m4v", ".3gp", ".ts", ".lrf", ".mp3", ".wav", ".m4a", ".flac", ".ogg", ".aac", ".wma", ".opus", ".aiff"}
 ARCHIVE_EXTS = {".zip", ".tar", ".tgz", ".gz", ".bz2", ".xz"}
-CODE_EXTS = {".py", ".js", ".ts", ".jsx", ".tsx", ".ps1", ".sh", ".bat", ".sql", ".css", ".java", ".cpp", ".c", ".cs", ".go", ".rs", ".php", ".rb"}
+CODE_EXTS = {".py", ".js", ".ts", ".jsx", ".tsx", ".ps1", ".sh", ".bat", ".cmd", ".sql", ".css", ".java", ".cpp", ".c", ".h", ".cs", ".go", ".rs", ".php", ".rb", ".swift", ".kt"}
 
 def text_to_pdf_bytes(text):
     buf = io.BytesIO()
@@ -158,7 +159,10 @@ def convert_any_file(filename, raw_bytes, target_ext):
         open(src_path, "wb").write(raw_bytes)
         out_bytes = None
 
-        if src_ext in ARCHIVE_EXTS and target_ext in {".zip", ".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tar.xz"}:
+        if src_ext in ALL_PRO_EXTS:
+            out_bytes = convert_pro_format(src_path, filename, raw_bytes, src_ext, target_ext, IMAGE_EXTS, text_to_pdf_bytes, text_to_docx_bytes)
+
+        elif src_ext in ARCHIVE_EXTS and target_ext in {".zip", ".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tar.xz"}:
             out_bytes = convert_archive(src_path, src_ext, target_ext)
 
         elif src_ext in MEDIA_EXTS or target_ext in MEDIA_EXTS:
@@ -248,4 +252,5 @@ def convert_any_file(filename, raw_bytes, target_ext):
     out_name = f"{base_name}_converted{target_ext}"
     open(os.path.join(OUT_DIR, out_name), "wb").write(out_bytes)
     return {"output_filename": out_name, "download_url": f"/converted/{out_name}", "size_bytes": len(out_bytes), "sha256": hashlib.sha256(out_bytes).hexdigest()}
+
 

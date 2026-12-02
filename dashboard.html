@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Topic-Scout v9.2 — Enterprise Product Suite</title>
+<title>Topic-Scout v9.3 — Enterprise Product Suite</title>
 <style>
   :root { --bg: #050811; --panel: rgba(14,22,38,0.92); --border: rgba(56,189,248,0.22); --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e; --purple: #a855f7; --text: #f8fafc; --muted: #94a3b8; --mono: 'Cascadia Code','Consolas',monospace; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,7 +63,7 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>TOPIC-SCOUT <span class="tag">PRODUCT SUITE v9.2</span></h1>
+      <h1>TOPIC-SCOUT <span class="tag">PRODUCT SUITE v9.3</span></h1>
       <p>Select an application workspace below — modular forensic, legal, academic &amp; CTI tools</p>
     </div>
     <div class="status-pill"><div id="statusDot" class="dot"></div><span id="statusText">Connecting...</span></div>
@@ -154,7 +154,7 @@
 
   <div id="app-converter" class="workspace">
     <div class="sub-card" style="margin-bottom:18px;border-color:rgba(16,185,129,0.45);">
-      <h3>&#9889; Master Auto-Detect Anything Converter (100+ Formats Supported)</h3>
+      <h3>&#9889; Master Auto-Detect Anything Converter (150+ Formats Supported Across All 12 Families)</h3>
       <p class="desc">Drop ANY file in the world (Office, PDF, Spreadsheet, JSON/YAML/TOML/XML, E-Book EPUB/LaTeX, Source Code, Image/SVG/Texture, Audio/Video, Email/Calendar/vCard, or Archive) and pick any target extension.</p>
       <div style="display:grid;grid-template-columns:1fr 220px auto;gap:10px;align-items:center;">
         <input type="file" id="masterConvFile">
@@ -166,11 +166,11 @@
           </optgroup>
           <optgroup label="Spreadsheets &amp; Data">
             <option value=".xlsx">.XLSX (Excel)</option><option value=".csv">.CSV</option><option value=".tsv">.TSV</option>
-            <option value=".json">.JSON</option><option value=".yaml">.YAML</option><option value=".xml">.XML</option><option value=".toml">.TOML</option>
+            <option value=".json">.JSON</option><option value=".yaml">.YAML</option><option value=".xml">.XML</option><option value=".toml">.TOML</option><option value=".sql">.SQL (Database Script)</option>
           </optgroup>
           <optgroup label="Images &amp; Textures">
             <option value=".png">.PNG</option><option value=".jpg">.JPG</option><option value=".webp">.WEBP</option><option value=".ico">.ICO</option>
-            <option value=".tiff">.TIFF</option><option value=".bmp">.BMP</option><option value=".gif">.GIF</option><option value=".tga">.TGA</option>
+            <option value=".tiff">.TIFF</option><option value=".bmp">.BMP</option><option value=".gif">.GIF</option><option value=".tga">.TGA</option><option value=".avif">.AVIF</option>
           </optgroup>
           <optgroup label="Audio &amp; Video (FFmpeg)">
             <option value=".mp3">.MP3 (Audio)</option><option value=".mp4">.MP4 (Video)</option><option value=".wav">.WAV</option>
@@ -178,8 +178,7 @@
           </optgroup>
           <optgroup label="Archives">
             <option value=".zip">.ZIP</option><option value=".tar.gz">.TAR.GZ</option><option value=".tar.bz2">.TAR.BZ2</option><option value=".tar.xz">.TAR.XZ</option><option value=".tar">.TAR</option>
-          </optgroup>
-        </select>
+          </optgroup><optgroup label="3D Models &amp; Fonts"><option value=".obj">.OBJ (3D Mesh)</option><option value=".stl">.STL (3D Print)</option><option value=".glb">.GLB (glTF Binary)</option><option value=".ttf">.TTF (Font)</option><option value=".woff2">.WOFF2 (Web Font)</option></optgroup></select>
         <button class="btn-emerald" onclick="runAnyConvert('masterConvFile','masterConvTarget','masterConvOut')">Convert Anything &rarr;</button>
       </div>
       <div id="masterConvOut" class="out-box" style="display:none;"></div>
@@ -194,7 +193,10 @@
       <div class="sub-card"><h3>&#128187; 6. Source Code &amp; Logs</h3><p class="desc">.py, .js, .ts, .ps1, .sh, .sql, .java, .cpp, .go, .rs, .log &rarr; Highlighted HTML/PDF</p></div>
       <div class="sub-card"><h3>&#128231; 7. Email, Calendar &amp; Contacts</h3><p class="desc">.eml, .msg, .mbox, .ics (Calendar), .vcf (vCard) &rarr; Excel/CSV/JSON/PDF</p></div>
       <div class="sub-card"><h3>&#128230; 8. Archives &amp; Compression</h3><p class="desc">.zip, .tar, .tar.gz, .tgz, .tar.bz2, .tar.xz</p></div>
-      <div class="sub-card"><h3>&#128248; 9. Camera RAW, Apple &amp; Drone Media</h3><p class="desc">Apple (.heic, .heif, ProRAW .dng, ProRes .mov), Canon (.cr2, .cr3), Samsung (.srw), Yashica/Sony/Nikon (.raw, .arw, .nef), DJI Drones (.dng, .lrf)</p></div>
+            <div class="sub-card"><h3>&#128248; 9. Camera RAW, Apple &amp; Drone</h3><p class="desc">Apple (.heic, .heif, .dng, .mov), Canon (.cr2, .cr3), Samsung (.srw), Yashica/Sony/Nikon (.raw, .arw, .nef), DJI (.dng, .lrf)</p></div>
+      <div class="sub-card"><h3>&#128451; 10. Databases &amp; Apple iWork</h3><p class="desc">.db, .sqlite, .sqlite3, .mdb, .accdb (Access), .dbf, .pages, .numbers, .key, .odt, .ods, .odp, .wpd, .mobi, .azw3, .djvu</p></div>
+      <div class="sub-card"><h3>&#129482; 11. 3D Models, CAD &amp; Fonts</h3><p class="desc">.obj, .stl, .gltf, .glb, .fbx, .blend, .dwg, .dxf, .ttf, .otf, .woff, .woff2, .eot</p></div>
+      <div class="sub-card"><h3>&#128191; 12. Executables, Packages &amp; VM Disks</h3><p class="desc">.exe, .dll, .msi, .sys, .so, .wasm, .reg, .7z, .rar, .deb, .rpm, .apk, .ipa, .iso, .vmdk, .vhd, .vhdx, .vdi, .qcow2</p></div>
     </div>
     <div id="converterDocsGrid" class="cards-grid"></div>
   </div>
@@ -438,6 +440,7 @@ fetchFeed(); setInterval(fetchFeed, 4000);
 </script>
 </body>
 </html>
+
 
 
 
