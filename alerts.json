@@ -1,0 +1,38 @@
+[
+  {
+    "keyword": "deepfake",
+    "title": "Hollywood actors demand 'urgent' AI deepfake action \u2014 open letter says big tech companies have been'helping themselves to intellectual property'",
+    "url": "https://www.yahoo.com/news/politics/articles/hollywood-actors-demand-urgent-ai-132526929.html",
+    "source": "Yahoo",
+    "summary": "Hollywood actors and the performers\u2019 union Equity are demanding urgent AI deepfake action from the UK government and big tech after an open letter accused AI companies of taking intellectual property without permission, affecting actors\u2019 voices, likenesses, and performances. The alleged mechanism involves generative AI systems that train on or clone actors\u2019 voices, appearances, and mannerisms from existing footage to create deepfakes without consent. The defensive fix is to configure AI networks and production systems with consent-based data governance, model-level access controls, watermarking, and provenance tracking so only licensed or authorized likenesses and voices can be used.",
+    "hot": false,
+    "timestamp": "2026-12-02 14:43 PKT"
+  },
+  {
+    "keyword": "deepfake",
+    "title": "The Deepfake CEO: When a Fake Voice Can Empty a Company's Bank Account",
+    "url": "https://www.analyticsinsight.net/artificial-intelligence/the-deepfake-ceo-when-a-fake-voice-can-empty-a-companys-bank-account",
+    "source": "Analytics Insight",
+    "summary": "A deepfake audio of a company\u2019s CEO was used to convince employees to authorize fraudulent bank transfers, putting the firm\u2019s finances at risk. The attack leverages AI\u2011driven voice cloning to replicate the CEO\u2019s speech patterns and exploit urgency and hierarchical trust, bypassing conventional voice verification. To defend, firms must adopt multi\u2011person, out\u2011of\u2011band payment approval workflows with mandatory secondary identity verification (e.g., a separate confirmation call or cryptographic challenge) for any high\u2011value transfers.",
+    "hot": false,
+    "timestamp": "2026-12-02 14:43 PKT"
+  },
+  {
+    "keyword": "deepfake",
+    "title": "Deepfake of Ajit Doval praises Pakistan-China space partnership",
+    "url": "https://www.msn.com/en-in/news/other/deepfake-of-ajit-doval-praises-pakistan-china-space-partnership/ar-AA2ixMTg?ocid=BingNewsVerp",
+    "source": "BOOM on MSN",
+    "summary": "New security report detected under 'Deepfake of Ajit Doval praises Pakistan-China space partnership'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
+    "hot": false,
+    "timestamp": "2026-12-02 14:43 PKT"
+  },
+  {
+    "keyword": "deepfake",
+    "title": "Former officer reveals three visual signs that identify a deepfake video",
+    "url": "https://www.msn.com/en-us/news/other/former-officer-reveals-three-visual-signs-that-identify-a-deepfake-video/vi-AA2iCRsq?ocid=BingNewsVerp",
+    "source": "Andrew Bustamante on MSN",
+    "summary": "New security report detected under 'Former officer reveals three visual signs that identify a deepfake video'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
+    "hot": false,
+    "timestamp": "2026-12-02 14:43 PKT"
+  }
+]

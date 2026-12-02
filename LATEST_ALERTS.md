@@ -1,4 +1,4 @@
-﻿# TOPIC-SCOUT — LIVE INTELLIGENCE & ALERT FEED
+# TOPIC-SCOUT — LIVE INTELLIGENCE & ALERT FEED
 
 ## Research Batch — 2026-12-02 13:36 PKT (19 New Alerts)
 
@@ -73,4 +73,19 @@
 
 * **Topic: How to use wireless Android Auto** ([9to5google.com](https://9to5google.com/2024/04/03/wireless-android-auto-how-to-use/)) — *Keyword: `--auto`*
   * **What happened:** The provided article is a tutorial on using wireless Android Auto, not a cybersecurity or AI vulnerability report. It does not describe a technical flaw, attack mechanism, or defensive fix, making the requested summary format inapplicable. Please share a relevant cybersecurity or AI article for a proper 3-sentence summary.
+
+
+## Research Batch — 2026-12-02 14:43 PKT (4 New Alerts)
+
+* **Topic: Hollywood actors demand 'urgent' AI deepfake action — open letter says big tech companies have been'helping themselves to intellectual property'** ([Yahoo](https://www.yahoo.com/news/politics/articles/hollywood-actors-demand-urgent-ai-132526929.html)) — *Source: `deepfake`*
+  * **What happened:** Hollywood actors and the performers’ union Equity are demanding urgent AI deepfake action from the UK government and big tech after an open letter accused AI companies of taking intellectual property without permission, affecting actors’ voices, likenesses, and performances. The alleged mechanism involves generative AI systems that train on or clone actors’ voices, appearances, and mannerisms from existing footage to create deepfakes without consent. The defensive fix is to configure AI networks and production systems with consent-based data governance, model-level access controls, watermarking, and provenance tracking so only licensed or authorized likenesses and voices can be used.
+
+* **Topic: The Deepfake CEO: When a Fake Voice Can Empty a Company's Bank Account** ([Analytics Insight](https://www.analyticsinsight.net/artificial-intelligence/the-deepfake-ceo-when-a-fake-voice-can-empty-a-companys-bank-account)) — *Source: `deepfake`*
+  * **What happened:** A deepfake audio of a company’s CEO was used to convince employees to authorize fraudulent bank transfers, putting the firm’s finances at risk. The attack leverages AI‑driven voice cloning to replicate the CEO’s speech patterns and exploit urgency and hierarchical trust, bypassing conventional voice verification. To defend, firms must adopt multi‑person, out‑of‑band payment approval workflows with mandatory secondary identity verification (e.g., a separate confirmation call or cryptographic challenge) for any high‑value transfers.
+
+* **Topic: Deepfake of Ajit Doval praises Pakistan-China space partnership** ([BOOM on MSN](https://www.msn.com/en-in/news/other/deepfake-of-ajit-doval-praises-pakistan-china-space-partnership/ar-AA2ixMTg?ocid=BingNewsVerp)) — *Source: `deepfake`*
+  * **What happened:** New security report detected under 'Deepfake of Ajit Doval praises Pakistan-China space partnership'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.
+
+* **Topic: Former officer reveals three visual signs that identify a deepfake video** ([Andrew Bustamante on MSN](https://www.msn.com/en-us/news/other/former-officer-reveals-three-visual-signs-that-identify-a-deepfake-video/vi-AA2iCRsq?ocid=BingNewsVerp)) — *Source: `deepfake`*
+  * **What happened:** New security report detected under 'Former officer reveals three visual signs that identify a deepfake video'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.
 
