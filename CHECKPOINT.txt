@@ -1,21 +1,20 @@
 ﻿======================================================================
 TOPIC-SCOUT — LIVE SESSION CHECKPOINT
-LAST UPDATED: 2026-12-02 15:56 PKT
+LAST UPDATED: 2026-12-02 16:25 PKT
 MAGIC WORD: execute project scout  |  SAVE TRIGGER: update file bud
-PROGRESS: 100% COMPLETED (V6.0 UNIVERSAL DOCUMENT CONVERSION & DEEP SEARCH SUITE)
+PROGRESS: 100% COMPLETED (V7.0 COMPLETE DOCUMENT FORENSICS & METADATA SUITE)
 ======================================================================
 
 1. COMPLETED MILESTONES
-- [DONE] Base Platform v1.0–v5.0: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + GitHub auto-push + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + NVD CVSS + Abuse.ch + Entity-Link Graph + Printable Case Dossiers.
-- [DONE] v6.0 Universal Document Conversion & Deep Search Suite:
-  * Installed markitdown[all], rapidocr-onnxruntime, and yt-dlp + created DROP_DOCS/.
-  * Created doc_converter.py for universal Office/PDF/ZIP conversion, RapidOCR image text extraction, and YouTube talk transcript extraction.
-  * Upgraded scout_engine.py with Depth-2 recursive subpage crawling, direct URL/YouTube ingestion, and automatic screenshot OCR.
-  * Upgraded dashboard_server.py and dashboard.html (http://127.0.0.1:8080) with Convert Doc/Image uploader, OSINT Search Dorks (site:cisa.gov, site:github.com, filetype:pdf, site:arxiv.org), Crawl Depth toggle, and .MD export.
+- [DONE] Base Platform v1.0–v6.0: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + GitHub auto-push + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + NVD CVSS + Abuse.ch + Entity-Link Graph + Printable Case Dossiers + Depth-2 Subpage Crawler + OSINT Dorks.
+- [DONE] v7.0 Complete Document Forensics & Universal Format Suite:
+  * Installed pdfplumber, python-docx, openpyxl, python-pptx, Pillow, oletools, striprtf, and ebooklib.
+  * Upgraded doc_converter.py with MD5/SHA-1/SHA-256/SHA-512 hashing, Magic-Byte spoof detection, Shannon Entropy scoring, Author/Software/EXIF/EML metadata extraction, timestamp tamper checks, Word tracked deletions/comments/hidden Excel sheets, PDF table extraction, PDF /JavaScript & VBA macro detection, and entity harvesting.
+  * Upgraded dashboard_server.py and dashboard.html (http://127.0.0.1:8080) with one-click Forensic Lab Report inspection on every uploaded file.
 
 2. CONTEXT FROM PARALLEL PROJECT (AXIOM FOUNDRY)
 - Ecosystem 1 (Axiom Foundry) has 3 of 10 videos published live (Video #3 AF-AI-003 published at https://youtu.be).
 - Ecosystem 2 (Strata Exchange) remains paused at Phase 1 (20% complete) until 10 videos are live on Axiom Foundry.
 
-3. HOW TO LAUNCH YOUR UNIVERSAL CTI & DOCUMENT SUITE ANYTIME
+3. HOW TO LAUNCH YOUR DOCUMENT FORENSICS & CTI SUITE ANYTIME
 - Run .\RUN_DASHBOARD.bat in PowerShell to open http://127.0.0.1:8080.

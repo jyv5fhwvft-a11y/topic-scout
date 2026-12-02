@@ -1,4 +1,4 @@
-﻿import base64, csv, hashlib, http.server, io, json, os, socketserver, subprocess, threading, urllib.parse, webbrowser
+﻿import base64, csv, hashlib, html, http.server, io, json, os, socketserver, subprocess, threading, urllib.parse, webbrowser
 from forensic_engine import build_stix_bundle, build_case_dossier_html
 from doc_converter import convert_and_seal_file
 
@@ -7,7 +7,7 @@ PY_EXE = r"C:\Users\amir7\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\pyt
 KW_PATH = os.path.join(BASE_DIR, "keywords.json")
 ALERTS_JSON = os.path.join(BASE_DIR, "alerts.json")
 VAULT_DIR = os.path.join(BASE_DIR, "EVIDENCE_VAULT")
-STATE = {"running": False, "status": "Idle — Universal CTI v6.0 Ready", "last_query": "Full Watchlist"}
+STATE = {"running": False, "status": "Idle — Document Forensics & CTI v7.0 Ready", "last_query": "Full Watchlist"}
 
 def file_sha256(name):
     p = os.path.join(BASE_DIR, name)
@@ -46,6 +46,28 @@ def build_entity_graph(alerts):
             edges.append({"source": aid, "target": eid})
     return {"nodes": nodes, "edges": edges}
 
+def build_forensic_lab_html(a):
+    df = a.get("doc_forensics", {})
+    hashes, magic = df.get("hashes", {}), df.get("magic", {})
+    meta_rows = "".join(f"<tr><td style='padding:6px;border:1px solid #cbd5e1;font-weight:bold;'>{html.escape(str(k))}</td><td style='padding:6px;border:1px solid #cbd5e1;'>{html.escape(str(v))}</td></tr>" for k, v in df.get("metadata", {}).items()) or "<tr><td colspan='2'>No internal metadata tags</td></tr>"
+    flags_html = "".join(f"<li style='color:#b91c1c;font-weight:bold;'>{html.escape(f)}</li>" for f in df.get("risk_flags", [])) or "<li style='color:#047857;'>Zero spoofing, macro, or timestamp anomalies detected.</li>"
+    hidden_html = "".join(f"<li>{html.escape(h)}</li>" for h in df.get("hidden_content", [])) or "<li>No hidden comments, tracked deletions, or hidden sheets found.</li>"
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Forensic Doc Lab Report</title></head>
+    <body style="font-family:Segoe UI,sans-serif;max-width:920px;margin:24px auto;color:#0f172a;line-height:1.5;">
+    <h1>DIGITAL DOCUMENT FORENSICS LAB REPORT</h1>
+    <p><b>Target File:</b> {html.escape(a.get('title',''))} | <b>Evidence ID:</b> {html.escape(a.get('evidence',{}).get('evidence_id',''))} | <b>Case ID:</b> {html.escape(a.get('case_id','UNASSIGNED'))}</p>
+    <p><b>Magic-Byte Type:</b> {html.escape(magic.get('detected_type',''))} (Claimed: {html.escape(magic.get('claimed_ext',''))}) | <b>Shannon Entropy:</b> {df.get('entropy',0)} / 8.0 | <b>Size:</b> {df.get('file_size_bytes',0)} bytes</p>
+    <hr style="margin:14px 0;"><h3>1. Cryptographic Multi-Hash Ledger</h3>
+    <pre style="background:#f1f5f9;padding:12px;border-radius:8px;font-size:12px;">MD5:    {hashes.get('md5','N/A')}
+SHA-1:  {hashes.get('sha1','N/A')}
+SHA-256:{hashes.get('sha256','N/A')}
+SHA-512:{hashes.get('sha512','N/A')}</pre>
+    <h3>2. Forensic Risk & Tamper Audit</h3><ul>{flags_html}</ul>
+    <h3>3. Internal Author, Software & EXIF Metadata</h3><table style="border-collapse:collapse;width:100%;font-size:13px;">{meta_rows}</table>
+    <h3>4. Hidden Revisions, Comments & Worksheets</h3><ul>{hidden_html}</ul>
+    <h3>5. Harvested Entities & IOCs</h3><pre style="background:#f1f5f9;padding:12px;border-radius:8px;font-size:12px;">{html.escape(json.dumps({'iocs': a.get('iocs',{}), 'entities': df.get('entities',{})}, indent=2))}</pre>
+    </body></html>"""
+
 def sync_git(msg):
     subprocess.run(["git", "add", "LATEST_ALERTS.md", "alerts.json", "seen_urls.json", "keywords.json", "CHECKPOINT.txt", "EVIDENCE_VAULT/custody_manifest.json"], cwd=BASE_DIR, check=False)
     subprocess.run(["git", "commit", "-m", msg], cwd=BASE_DIR, check=False)
@@ -61,7 +83,7 @@ def run_worker(query, depth=1):
         if query: cmd.append(query)
         subprocess.run(cmd, cwd=BASE_DIR, check=False)
         STATE["status"] = "Syncing alerts & custody manifest to GitHub..."
-        sync_git(f"Universal CTI v6.0 scan: {STATE['last_query']}")
+        sync_git(f"Document Forensics v7.0 scan: {STATE['last_query']}")
         STATE["status"] = f"Sealed & pushed to GitHub ({STATE['last_query']})"
     except Exception as e:
         STATE["status"] = f"Error: {e}"
@@ -81,6 +103,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if parsed.path == "/api/alerts":
             alerts = get_all_alerts()
             self.send_json({"state": STATE, "alerts": alerts, "keywords": get_keywords(), "integrity": get_integrity(), "graph": build_entity_graph(alerts)})
+        elif parsed.path == "/api/forensic_report":
+            idx = int(urllib.parse.parse_qs(parsed.query).get("idx", ["0"])[0])
+            alerts = get_all_alerts()
+            target = alerts[idx] if 0 <= idx < len(alerts) else {}
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers()
+            self.wfile.write(build_forensic_lab_html(target).encode("utf-8"))
         elif parsed.path == "/api/stix.json":
             self.send_json(build_stix_bundle(get_all_alerts()), download_name="topic_scout_stix21.json")
         elif parsed.path == "/api/export.md":
@@ -111,9 +139,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             else:
                 self.send_response(404); self.end_headers()
         else:
-            html = open(os.path.join(BASE_DIR, "dashboard.html"), encoding="utf-8-sig").read()
+            html_doc = open(os.path.join(BASE_DIR, "dashboard.html"), encoding="utf-8-sig").read()
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers()
-            self.wfile.write(html.encode("utf-8"))
+            self.wfile.write(html_doc.encode("utf-8"))
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
@@ -128,7 +156,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             fname = body.get("filename", "upload.bin")
             raw = base64.b64decode(body.get("data_b64", ""))
             entry = convert_and_seal_file(fname, raw)
-            threading.Thread(target=sync_git, args=(f"Document ingested: {fname}",), daemon=True).start()
+            threading.Thread(target=sync_git, args=(f"Forensic Doc v7.0 ingested: {fname}",), daemon=True).start()
             self.send_json({"converted": True, "entry": entry})
         elif self.path == "/api/keywords":
             kws = [k.strip() for k in body.get("keywords", []) if k.strip()]
@@ -146,7 +174,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 8080
-    print(f"TOPIC-SCOUT v6.0 UNIVERSAL CTI & DOC SUITE LIVE AT: http://127.0.0.1:{PORT}")
+    print(f"TOPIC-SCOUT v7.0 COMPLETE DOCUMENT FORENSICS SUITE LIVE AT: http://127.0.0.1:{PORT}")
     webbrowser.open(f"http://127.0.0.1:{PORT}")
     with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
         httpd.serve_forever()

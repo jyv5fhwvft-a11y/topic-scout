@@ -1,11 +1,11 @@
 ﻿======================================================================
-PROJECT: TOPIC-SCOUT — UNIVERSAL DOCUMENT CONVERSION & CTI RESEARCH SUITE
+PROJECT: TOPIC-SCOUT — COMPLETE DOCUMENT FORENSICS & ENTERPRISE CTI SUITE
 OFFICIAL MAGIC WORD: execute project scout
 MANUAL SAVE TRIGGER: update file bud
 AUTO-SAVE PROTOCOL: Update MASTER_PLAN.txt & CHECKPOINT.txt at every milestone
 FOLDER: C:\Users\amir7\Documents\AI_Projects\topic-scout
 GITHUB REPO: https://github.com
-PROGRESS: 100% COMPLETED (V6.0 UNIVERSAL DOCUMENT CONVERSION & DEEP SEARCH SUITE)
+PROGRESS: 100% COMPLETED (V7.0 COMPLETE DOCUMENT FORENSICS & METADATA SUITE)
 ======================================================================
 
 0. MANDATORY AI BOOT, AUTO-SAVE & RESUME PROTOCOL
@@ -13,8 +13,13 @@ PROGRESS: 100% COMPLETED (V6.0 UNIVERSAL DOCUMENT CONVERSION & DEEP SEARCH SUITE
 - Auto-Save Rule: Update CHECKPOINT.txt (and MASTER_PLAN.txt when architecture changes) at every milestone and whenever the user says "update file bud". Always display the live Project Progress Counter at the bottom of every response.
 - Summary format rule: Present discovered topics ONLY as Topic title, clickable source link, and a crisp 3-line summary (what happened, how it works, exact configuration fix).
 
-1. COMPLETE V6.0 UNIVERSAL ARCHITECTURE ($0.00/MO)
-- Universal Document & Media Converter (doc_converter.py): Microsoft MarkItDown (.pdf, .docx, .xlsx, .pptx, .csv, .html, .zip) + RapidOCR image/screenshot text extraction + yt-dlp YouTube security briefing transcript extractor.
-- Deep Recursive Search Engine (scout_engine.py): 20x multi-engine search + Depth-1/Depth-2 subpage crawler + Direct URL/YouTube/PDF ingestion + CISA KEV + The Hacker News + BleepingComputer + Krebs on Security + arXiv cs.CR + Risky Business Podcast.
+1. COMPLETE V7.0 ARCHITECTURE ($0.00/MO)
+- Complete Document Forensics & Universal Format Suite (doc_converter.py):
+  * Multi-Hash Ledger: MD5, SHA-1, SHA-256, and SHA-512 computed on every ingested file.
+  * Magic-Byte Spoof Detection & Shannon Entropy (0.00-8.00): Flags disguised executables/archives and high-entropy encrypted/packed payloads.
+  * Deep Metadata & Tamper Audit: Extracts PDF Info/XMP, Word/Excel/PowerPoint core.xml & app.xml (author, lastModifiedBy, revision, company, timestamps), Image EXIF/GPS, RTF, and EML headers; flags timestamp anomalies.
+  * Hidden Content & Weaponization Scanner: Extracts Word tracked deletions, comments, hidden Excel worksheets, PDF annotations, structured PDF tables (pdfplumber), PDF /JavaScript & /OpenAction tags, and embedded VBA macros (vbaProject.bin).
+  * Universal Conversion & OCR: MarkItDown (.pdf, .docx, .xlsx, .pptx, .rtf, .eml, .csv, .html, .zip) + RapidOCR image text extraction + yt-dlp YouTube transcript miner.
+- Deep Recursive Search Engine (scout_engine.py): 20x search + Depth-1/Depth-2 subpage crawler + Direct URL/YouTube/PDF ingestion + CISA KEV + The Hacker News + BleepingComputer + Krebs on Security + arXiv cs.CR + Risky Business Podcast.
 - Forensic & CTI Core (forensic_engine.py): NVD CVSS v3.1 + Abuse.ch MalwareBazaar live enrichment, defanged IOCs, MITRE ATT&CK mapping, sealed PNG+HTML SHA-256 Evidence Vault, Windows Desktop Toast & Webhook alerts, STIX 2.1 & Printable Case Dossiers.
-- Command Center UI (dashboard_server.py + dashboard.html at http://127.0.0.1:8080): Drag-and-drop document uploader, OSINT dork presets, Crawl Depth selector, Interactive Entity-Link Graph, Timeline View, and GitHub auto-sync.
+- Command Center UI (dashboard_server.py + dashboard.html at http://127.0.0.1:8080): Forensic Doc Lab Inspector, Convert Any File uploader, OSINT dork presets, Crawl Depth selector, Interactive Entity-Link Graph, Timeline View, and GitHub auto-sync.
