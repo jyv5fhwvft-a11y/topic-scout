@@ -1,35 +1,33 @@
 ﻿import csv, hashlib, http.server, io, json, os, re, socketserver, subprocess, threading, webbrowser
+from forensic_engine import build_stix_bundle
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PY_EXE = r"C:\Users\amir7\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
 KW_PATH = os.path.join(BASE_DIR, "keywords.json")
-STATE = {"running": False, "status": "Idle — Ready to scan", "last_query": "Full Watchlist"}
+ALERTS_JSON = os.path.join(BASE_DIR, "alerts.json")
+VAULT_DIR = os.path.join(BASE_DIR, "EVIDENCE_VAULT")
+STATE = {"running": False, "status": "Idle — Ready for forensic scan", "last_query": "Full Watchlist"}
 
 def file_sha256(name):
     p = os.path.join(BASE_DIR, name)
-    if not os.path.exists(p):
-        return "MISSING"
-    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+    return hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.exists(p) else "MISSING"
 
 def get_integrity():
-    files = ["scout_engine.py", "keywords.json", "LATEST_ALERTS.md", "alerts.json", "seen_urls.json"]
+    files = ["forensic_engine.py", "scout_engine.py", "keywords.json", "LATEST_ALERTS.md", "alerts.json", os.path.join("EVIDENCE_VAULT", "custody_manifest.json")]
     return {f: file_sha256(f) for f in files}
 
 def get_keywords():
-    if os.path.exists(KW_PATH):
-        return json.loads(open(KW_PATH, encoding="utf-8-sig").read()).get("keywords", [])
-    return []
+    return json.loads(open(KW_PATH, encoding="utf-8-sig").read()).get("keywords", []) if os.path.exists(KW_PATH) else []
 
 def save_keywords(kw_list):
-    cfg = json.loads(open(KW_PATH, encoding="utf-8-sig").read()) if os.path.exists(KW_PATH) else {"max_results_per_keyword": 4}
+    cfg = json.loads(open(KW_PATH, encoding="utf-8-sig").read()) if os.path.exists(KW_PATH) else {"max_results_per_keyword": 10}
     cfg["keywords"] = kw_list
     open(KW_PATH, "w", encoding="utf-8").write(json.dumps(cfg, indent=2))
 
 def get_all_alerts():
-    j_path = os.path.join(BASE_DIR, "alerts.json")
-    if os.path.exists(j_path):
+    if os.path.exists(ALERTS_JSON):
         try:
-            return json.loads(open(j_path, encoding="utf-8-sig").read())
+            return json.loads(open(ALERTS_JSON, encoding="utf-8-sig").read())
         except Exception:
             pass
     md_path = os.path.join(BASE_DIR, "LATEST_ALERTS.md")
@@ -38,49 +36,64 @@ def get_all_alerts():
         txt = open(md_path, encoding="utf-8-sig").read()
         blocks = re.findall(r"\* (🔥 \*\*\[HOT TOPIC\]\*\* )?\*\*Topic: (.*?)\*\* \(\[(.*?)\]\((.*?)\)\).*?\n  \* \*\*What happened:\*\* (.*?)\n", txt)
         for hot, title, src, url, summ in blocks:
-            items.append({"hot": bool(hot), "title": title, "source": src, "url": url, "keyword": "Watchlist", "summary": summ, "timestamp": "Recent Batch"})
+            items.append({"hot": bool(hot), "title": title, "source": src, "url": url, "summary": summ, "timestamp": "Prior Batch", "case_id": "UNASSIGNED", "notes": "", "iocs": {}, "mitre": [], "evidence": {}})
     return items
 
 def run_worker(query):
     STATE["running"] = True
     STATE["last_query"] = query if query else "Full Watchlist"
-    STATE["status"] = f"Crawling & summarizing: {STATE['last_query']}..."
+    STATE["status"] = f"Deep crawling & sealing evidence: {STATE['last_query']}..."
     try:
         cmd = [PY_EXE, os.path.join(BASE_DIR, "scout_engine.py")]
         if query:
             cmd.append(query)
         subprocess.run(cmd, cwd=BASE_DIR, check=False)
-        STATE["status"] = "Syncing alerts to GitHub repository..."
-        subprocess.run(["git", "add", "LATEST_ALERTS.md", "alerts.json", "seen_urls.json", "keywords.json", "CHECKPOINT.txt"], cwd=BASE_DIR, check=False)
-        subprocess.run(["git", "commit", "-m", f"Forensic Dashboard crawl: {STATE['last_query']}"], cwd=BASE_DIR, check=False)
+        STATE["status"] = "Syncing custody manifest & alerts to GitHub..."
+        subprocess.run(["git", "add", "LATEST_ALERTS.md", "alerts.json", "seen_urls.json", "keywords.json", "CHECKPOINT.txt", "EVIDENCE_VAULT/custody_manifest.json"], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "commit", "-m", f"Forensic v4.0 crawl: {STATE['last_query']}"], cwd=BASE_DIR, check=False)
         subprocess.run(["git", "push"], cwd=BASE_DIR, check=False)
-        STATE["status"] = f"Completed & pushed to GitHub ({STATE['last_query']})"
+        STATE["status"] = f"Sealed & pushed to GitHub ({STATE['last_query']})"
     except Exception as e:
         STATE["status"] = f"Error: {e}"
     finally:
         STATE["running"] = False
 
 class Handler(http.server.BaseHTTPRequestHandler):
-    def send_json(self, obj):
+    def send_json(self, obj, download_name=None):
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        if download_name:
+            self.send_header("Content-Disposition", f"attachment; filename={download_name}")
         self.end_headers()
-        self.wfile.write(json.dumps(obj).encode("utf-8"))
+        self.wfile.write(json.dumps(obj, indent=2).encode("utf-8"))
 
     def do_GET(self):
         if self.path == "/api/alerts":
             self.send_json({"state": STATE, "alerts": get_all_alerts(), "keywords": get_keywords(), "integrity": get_integrity()})
+        elif self.path == "/api/stix.json":
+            self.send_json(build_stix_bundle(get_all_alerts()), download_name="topic_scout_stix21_bundle.json")
         elif self.path == "/api/export.csv":
             buf = io.StringIO()
             w = csv.writer(buf)
-            w.writerow(["Hot", "Source", "Title", "Summary", "URL", "Timestamp"])
+            w.writerow(["Case_ID", "Evidence_ID", "UTC_Acquired", "SHA256_HTML", "Hot", "Source", "Title", "MITRE", "IOCs", "Summary", "URL", "Notes"])
             for a in get_all_alerts():
-                w.writerow([a.get("hot"), a.get("source"), a.get("title"), a.get("summary"), a.get("url"), a.get("timestamp")])
+                ev = a.get("evidence", {})
+                w.writerow([a.get("case_id", "UNASSIGNED"), ev.get("evidence_id", ""), ev.get("utc_acquired", ""), ev.get("html_sha256", ""), a.get("hot"), a.get("source"), a.get("title"), "; ".join(a.get("mitre", [])), json.dumps(a.get("iocs", {})), a.get("summary"), a.get("url"), a.get("notes", "")])
             self.send_response(200)
             self.send_header("Content-Type", "text/csv; charset=utf-8")
-            self.send_header("Content-Disposition", "attachment; filename=topic_scout_forensic_export.csv")
+            self.send_header("Content-Disposition", "attachment; filename=topic_scout_forensic_dossier.csv")
             self.end_headers()
             self.wfile.write(buf.getvalue().encode("utf-8"))
+        elif self.path.startswith("/vault/"):
+            fname = os.path.basename(self.path)
+            fpath = os.path.join(VAULT_DIR, fname)
+            if os.path.exists(fpath) and fname.endswith(".png"):
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.end_headers()
+                self.wfile.write(open(fpath, "rb").read())
+            else:
+                self.send_response(404); self.end_headers()
         else:
             html = open(os.path.join(BASE_DIR, "dashboard.html"), encoding="utf-8-sig").read()
             self.send_response(200)
@@ -100,13 +113,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
             kws = [k.strip() for k in body.get("keywords", []) if k.strip()]
             save_keywords(kws)
             self.send_json({"saved": True, "keywords": kws})
+        elif self.path == "/api/annotate":
+            idx = int(body.get("index", -1))
+            alerts = get_all_alerts()
+            if 0 <= idx < len(alerts):
+                alerts[idx]["case_id"] = body.get("case_id", "UNASSIGNED").strip() or "UNASSIGNED"
+                alerts[idx]["notes"] = body.get("notes", "").strip()
+                open(ALERTS_JSON, "w", encoding="utf-8").write(json.dumps(alerts, indent=2))
+            self.send_json({"saved": True})
 
     def log_message(self, *args):
         pass
 
 if __name__ == "__main__":
     PORT = 8080
-    print(f"TOPIC-SCOUT FORENSIC COMMAND CENTER LIVE AT: http://127.0.0.1:{PORT}")
+    print(f"TOPIC-SCOUT v4.0 LAW ENFORCEMENT COMMAND CENTER LIVE AT: http://127.0.0.1:{PORT}")
     webbrowser.open(f"http://127.0.0.1:{PORT}")
     with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
         httpd.serve_forever()

@@ -1,21 +1,20 @@
 ﻿======================================================================
 TOPIC-SCOUT — LIVE SESSION CHECKPOINT
-LAST UPDATED: 2026-12-02 14:48 PKT
+LAST UPDATED: 2026-12-02 15:02 PKT
 MAGIC WORD: execute project scout  |  SAVE TRIGGER: update file bud
-PROGRESS: 100% COMPLETED + FORENSIC COMMAND CENTER v3.0 LIVE
+PROGRESS: 100% COMPLETED (V4.0 LAW ENFORCEMENT & DIGITAL FORENSICS SUITE)
 ======================================================================
 
 1. COMPLETED MILESTONES
 - [DONE] Phases 1–5: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + [HOT TOPIC] ranking + GitHub auto-push + 4-hour Windows Task Scheduler.
-- [DONE] Forensic Intelligence Command Center (v3.0): Upgraded dashboard_server.py and dashboard.html (http://127.0.0.1:8080) with:
-  * Live Keyword Watchlist Editor (add/remove keywords directly in UI -> keywords.json)
-  * One-Click "Copy 3-Line" brief button on every card
-  * Forensic filter tabs (All Alerts, Hot Topics, CVE/Advisories) + instant search bar + auto-detected CVE badges
-  * Chain-of-Custody live SHA-256 file integrity verifier + one-click CSV forensic evidence export
+- [DONE] v4.0 Law Enforcement & Digital Forensics Suite ("Dinosaur of Search"):
+  * forensic_engine.py: Sealed PNG+HTML UTC SHA-256 Evidence Vault (EVIDENCE_VAULT/custody_manifest.json), Defanged IOC extractor (CVEs, IPs, SHA-256, crypto wallets), MITRE ATT&CK technique mapper, STIX 2.1 bundle exporter.
+  * scout_engine.py v4.0: 20-result deep search per keyword + CISA/RSS matching on ad-hoc queries + automatic screenshot & HTML evidence sealing.
+  * dashboard_server.py & dashboard.html v4.0: Case ID tagging, investigator notes, live PNG evidence viewer, SHA-256 integrity panel, STIX 2.1 & Dossier CSV downloads.
 
 2. CONTEXT FROM PARALLEL PROJECT (AXIOM FOUNDRY)
 - Ecosystem 1 (Axiom Foundry) has 3 of 10 videos published live (Video #3 AF-AI-003 published at https://youtu.be).
 - Ecosystem 2 (Strata Exchange) remains paused at Phase 1 (20% complete) until 10 videos are live on Axiom Foundry.
 
 3. HOW TO LAUNCH YOUR FORENSIC COMMAND CENTER ANYTIME
-- Run .\RUN_DASHBOARD.bat in PowerShell (or double-click RUN_DASHBOARD.bat) to open http://127.0.0.1:8080.
+- Run .\RUN_DASHBOARD.bat in PowerShell to open http://127.0.0.1:8080.

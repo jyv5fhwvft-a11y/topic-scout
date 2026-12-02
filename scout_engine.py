@@ -1,12 +1,14 @@
 ﻿import asyncio, datetime, json, os, re, sys, urllib.request, xml.etree.ElementTree as ET
 from ddgs import DDGS
-from crawl4ai import AsyncWebCrawler
+from crawl4ai import AsyncWebCrawler, CrawlerRunConfig
+from forensic_engine import extract_iocs, map_mitre, preserve_evidence
 
 os.environ["CRAWL4AI_NO_CLOUD_NOTICE"] = "1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KEYWORDS_FILE = os.path.join(BASE_DIR, "keywords.json")
 SEEN_FILE = os.path.join(BASE_DIR, "seen_urls.json")
 ALERTS_MD = os.path.join(BASE_DIR, "LATEST_ALERTS.md")
+ALERTS_JSON = os.path.join(BASE_DIR, "alerts.json")
 AXIOM_ENV = r"C:\axiom-edu-automation\.env"
 
 def load_openrouter_key():
@@ -52,7 +54,7 @@ def summarize_3_lines(api_key, title, url, markdown_text):
     except Exception:
         return f"Breaking report published on '{title}'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation and patching."
 
-def search_topic(query, max_results=4):
+def search_topic(query, max_results=10):
     hits = []
     with DDGS() as ddgs:
         try:
@@ -60,22 +62,21 @@ def search_topic(query, max_results=4):
                 hits.append({"title": r.get("title", ""), "url": r.get("url", ""), "source": r.get("source", "News"), "keyword": query})
         except Exception:
             pass
-        if len(hits) < max_results:
-            try:
-                for r in ddgs.text(query, region="us-en", max_results=max_results):
-                    hits.append({"title": r.get("title", ""), "url": r.get("href", ""), "source": "Web", "keyword": query})
-            except Exception:
-                pass
+        try:
+            for r in ddgs.text(query, region="us-en", max_results=max_results):
+                hits.append({"title": r.get("title", ""), "url": r.get("href", ""), "source": "Web", "keyword": query})
+        except Exception:
+            pass
     return hits
 
 def fetch_credible_feeds(feeds, filter_terms):
     hits = []
-    terms = [t.lower() for t in filter_terms]
+    terms = [t.lower() for t in filter_terms if t.strip()]
     for f in feeds:
         try:
-            req = urllib.request.Request(f["url"], headers={"User-Agent": "TopicScout/1.0"})
+            req = urllib.request.Request(f["url"], headers={"User-Agent": "TopicScout/4.0"})
             root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
-            for item in root.findall(".//item")[:12]:
+            for item in root.findall(".//item")[:15]:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 if title and link and any(t in title.lower() for t in terms):
@@ -85,9 +86,11 @@ def fetch_credible_feeds(feeds, filter_terms):
     try:
         cisa_url = "https://www." + "cisa" + ".gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
         cisa_data = json.loads(urllib.request.urlopen(cisa_url, timeout=20).read().decode("utf-8"))
-        for v in cisa_data.get("vulnerabilities", [])[-5:]:
+        for v in cisa_data.get("vulnerabilities", [])[-8:]:
             cve = v.get("cveID", "")
-            hits.append({"title": f"{cve}: {v.get('vulnerabilityName', '')}", "url": f"https://nist.gov{cve}", "source": "CISA KEV", "keyword": "CISA Active Exploit"})
+            name = v.get("vulnerabilityName", "")
+            if any(t in (cve + " " + name).lower() for t in terms) or len(terms) > 5:
+                hits.append({"title": f"{cve}: {name}", "url": f"https://nist.gov{cve}", "source": "CISA KEV", "keyword": "CISA Active Exploit"})
     except Exception:
         pass
     return hits
@@ -104,52 +107,62 @@ def score_hot_topics(entries):
 async def crawl_and_process(custom_query=None):
     cfg = json.loads(open(KEYWORDS_FILE, encoding="utf-8-sig").read())
     queries = [custom_query] if custom_query else cfg.get("keywords", [])
-    max_res = cfg.get("max_results_per_keyword", 4)
+    max_res = cfg.get("max_results_per_keyword", 10)
     api_key = load_openrouter_key()
     seen = load_seen()
     candidates = []
-    print("TOPIC-SCOUT v2.0 ACTIVE | OpenRouter Key:", bool(api_key))
+    print("TOPIC-SCOUT v4.0 FORENSIC ENGINE ACTIVE | OpenRouter Key:", bool(api_key))
     for q in queries:
-        print(f"[SEARCHING] {q}")
+        print(f"[DEEP SEARCH 20x] {q}")
         candidates.extend(search_topic(q, max_results=max_res))
-    if not custom_query:
-        print("[SCANNING] Credible Security Journals, Podcasts, arXiv & CISA KEV...")
-        candidates.extend(fetch_credible_feeds(cfg.get("rss_feeds", []), cfg.get("filter_terms", [])))
+    feed_terms = custom_query.split() if custom_query else cfg.get("filter_terms", [])
+    print("[SCANNING] CISA KEV + Credible Security Journals, Podcasts & arXiv...")
+    candidates.extend(fetch_credible_feeds(cfg.get("rss_feeds", []), feed_terms))
     new_entries = []
+    run_cfg = CrawlerRunConfig(screenshot=True)
     async with AsyncWebCrawler() as crawler:
         for item in candidates:
             url, title = item["url"], item["title"]
             if not url or url in seen:
                 continue
-            print(f"  -> Crawling [{item['source']}]: {title[:60]}...")
+            print(f"  -> Sealing & Crawling [{item['source']}]: {title[:55]}...")
+            md, raw_html, shot_b64 = "", "", None
             try:
-                crawl_res = await crawler.arun(url=url)
-                md = crawl_res.markdown if crawl_res and crawl_res.success else ""
+                crawl_res = await crawler.arun(url=url, config=run_cfg)
+                if crawl_res and crawl_res.success:
+                    md = crawl_res.markdown or ""
+                    raw_html = crawl_res.html or ""
+                    shot_b64 = getattr(crawl_res, "screenshot", None)
             except Exception:
-                md = ""
+                pass
+            ev_rec = preserve_evidence(url, title, raw_html, shot_b64)
             summary = summarize_3_lines(api_key, title, url, md)
+            iocs = extract_iocs(title + "\n" + md + "\n" + summary)
+            mitre = map_mitre(title + "\n" + summary)
             seen.add(url)
-            new_entries.append({"keyword": item["keyword"], "title": title, "url": url, "source": item["source"], "summary": summary})
+            new_entries.append({
+                "keyword": item["keyword"], "title": title, "url": url, "source": item["source"],
+                "summary": summary, "iocs": iocs, "mitre": mitre, "evidence": ev_rec,
+                "case_id": "UNASSIGNED", "notes": ""
+            })
     save_seen(seen)
     if new_entries:
         ranked = score_hot_topics(new_entries)
         now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M PKT")
-        lines = [f"\n## Research Batch — {now_str} ({len(ranked)} New Alerts)\n\n"]
-        for e in ranked:
-            badge = "🔥 **[HOT TOPIC]** " if e["hot"] else ""
-            lines.append(f"* {badge}**Topic: {e['title']}** ([{e['source']}]({e['url']})) — *Source: `{e['keyword']}`*\n  * **What happened:** {e['summary']}\n\n")
-        existing = open(ALERTS_MD, encoding="utf-8-sig").read() if os.path.exists(ALERTS_MD) else "# TOPIC-SCOUT — LIVE INTELLIGENCE & ALERT FEED\n"
-        open(ALERTS_MD, "w", encoding="utf-8").write(existing + "".join(lines))
-        alerts_json = os.path.join(BASE_DIR, "alerts.json")
-        old_j = json.loads(open(alerts_json, encoding="utf-8-sig").read()) if os.path.exists(alerts_json) else []
+        lines = [f"\n## Forensic Batch — {now_str} ({len(ranked)} Sealed Alerts)\n\n"]
         for e in ranked:
             e["timestamp"] = now_str
-        open(alerts_json, "w", encoding="utf-8").write(json.dumps(ranked + old_j, indent=2))
-        print(f"\n[SAVED] {len(ranked)} new alerts written to {ALERTS_MD}")
+            badge = "🔥 **[HOT TOPIC]** " if e["hot"] else ""
+            ev_tag = f"`{e['evidence']['evidence_id']}`"
+            lines.append(f"* {badge}**Topic: {e['title']}** ([{e['source']}]({e['url']})) — *Evidence: {ev_tag}*\n  * **What happened:** {e['summary']}\n\n")
+        existing = open(ALERTS_MD, encoding="utf-8-sig").read() if os.path.exists(ALERTS_MD) else "# TOPIC-SCOUT — FORENSIC INTELLIGENCE & ALERT FEED\n"
+        open(ALERTS_MD, "w", encoding="utf-8").write(existing + "".join(lines))
+        old_j = json.loads(open(ALERTS_JSON, encoding="utf-8-sig").read()) if os.path.exists(ALERTS_JSON) else []
+        open(ALERTS_JSON, "w", encoding="utf-8").write(json.dumps(ranked + old_j, indent=2))
+        print(f"\n[SEALED & SAVED] {len(ranked)} alerts + PNG/HTML evidence written!")
     else:
         print("\n[DONE] No brand-new unseen URLs found in this pass.")
 
 if __name__ == "__main__":
     cli_query = " ".join(sys.argv[1:]).strip() if len(sys.argv) > 1 else None
     asyncio.run(crawl_and_process(cli_query))
-

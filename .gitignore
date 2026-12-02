@@ -3,3 +3,5 @@
 __pycache__/
 .playwright/
 browser_data/
+EVIDENCE_VAULT/*.png
+EVIDENCE_VAULT/*.html
