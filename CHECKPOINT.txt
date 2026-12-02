@@ -1,21 +1,21 @@
 ﻿======================================================================
 TOPIC-SCOUT — LIVE SESSION CHECKPOINT
-LAST UPDATED: 2026-12-02 15:35 PKT
+LAST UPDATED: 2026-12-02 15:56 PKT
 MAGIC WORD: execute project scout  |  SAVE TRIGGER: update file bud
-PROGRESS: 100% COMPLETED (V5.0 ENTERPRISE CTI & LAW ENFORCEMENT SUITE)
+PROGRESS: 100% COMPLETED (V6.0 UNIVERSAL DOCUMENT CONVERSION & DEEP SEARCH SUITE)
 ======================================================================
 
 1. COMPLETED MILESTONES
-- [DONE] Base Platform v1.0–v4.0: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + GitHub auto-push + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + STIX 2.1 & Case Dossier CSV.
-- [DONE] v5.0 Complete Enterprise CTI Suite ("Dinosaur of Search"):
-  * Chunk 1/5: Installed pypdf and added desktop_toast_alerts + webhook_url config to keywords.json.
-  * Chunk 2/5: Upgraded forensic_engine.py with NVD CVSS v3.1 + Abuse.ch MalwareBazaar live enrichment, Windows Desktop Toast & Webhook alerts, and standalone printable Case Dossier HTML generator.
-  * Chunk 3/5: Upgraded scout_engine.py with PDF whitepaper/advisory parsing, live IOC enrichment, CVSS-weighted Hot Topic ranking, and instant CRITICAL alerting.
-  * Chunk 4/5 & 5A–5C: Upgraded dashboard_server.py and dashboard.html (http://127.0.0.1:8080) with Interactive Entity-Link Graph, Chronological Timeline View, CVSS Severity badges, and one-click Print Case Dossier.
+- [DONE] Base Platform v1.0–v5.0: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + GitHub auto-push + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + NVD CVSS + Abuse.ch + Entity-Link Graph + Printable Case Dossiers.
+- [DONE] v6.0 Universal Document Conversion & Deep Search Suite:
+  * Installed markitdown[all], rapidocr-onnxruntime, and yt-dlp + created DROP_DOCS/.
+  * Created doc_converter.py for universal Office/PDF/ZIP conversion, RapidOCR image text extraction, and YouTube talk transcript extraction.
+  * Upgraded scout_engine.py with Depth-2 recursive subpage crawling, direct URL/YouTube ingestion, and automatic screenshot OCR.
+  * Upgraded dashboard_server.py and dashboard.html (http://127.0.0.1:8080) with Convert Doc/Image uploader, OSINT Search Dorks (site:cisa.gov, site:github.com, filetype:pdf, site:arxiv.org), Crawl Depth toggle, and .MD export.
 
 2. CONTEXT FROM PARALLEL PROJECT (AXIOM FOUNDRY)
 - Ecosystem 1 (Axiom Foundry) has 3 of 10 videos published live (Video #3 AF-AI-003 published at https://youtu.be).
 - Ecosystem 2 (Strata Exchange) remains paused at Phase 1 (20% complete) until 10 videos are live on Axiom Foundry.
 
-3. HOW TO LAUNCH YOUR ENTERPRISE CTI COMMAND CENTER ANYTIME
+3. HOW TO LAUNCH YOUR UNIVERSAL CTI & DOCUMENT SUITE ANYTIME
 - Run .\RUN_DASHBOARD.bat in PowerShell to open http://127.0.0.1:8080.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Topic-Scout v5.0 — Enterprise CTI & Law Enforcement Command Center</title>
+<title>Topic-Scout v6.0 — Enterprise CTI & Law Enforcement Command Center</title>
 <style>
   :root { --bg: #04070f; --panel: rgba(12,19,33,0.92); --solid: #0c1321; --border: rgba(56,189,248,0.26); --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e; --purple: #a855f7; --text: #f1f5f9; --muted: #94a3b8; --mono: 'Cascadia Code','Consolas',monospace; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,12 +63,28 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>TOPIC-SCOUT <span class="tag">ENTERPRISE CTI &amp; FORENSICS v5.0</span></h1>
+      <h1>TOPIC-SCOUT <span class="tag">ENTERPRISE CTI &amp; FORENSICS v6.0</span></h1>
       <p>Entity-Link Graph &bull; NVD CVSS + Abuse.ch &bull; PDF Parser &bull; Sealed PNG+HTML Vault &bull; Printable Case Dossiers</p>
     </div>
     <div class="status-pill"><div id="statusDot" class="dot"></div><span id="statusText">Connecting...</span></div>
   </header>
-  <div class="control-bar">
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;">
+  <span style="font-family:monospace;font-size:0.75rem;color:#94a3b8;">OSINT Dorks:</span>
+  <button class="btn-mini" onclick="addDork('site:cisa.gov ')">site:cisa.gov</button>
+  <button class="btn-mini" onclick="addDork('site:github.com ')">site:github.com</button>
+  <button class="btn-mini" onclick="addDork('filetype:pdf ')">filetype:pdf</button>
+  <button class="btn-mini" onclick="addDork('site:arxiv.org ')">site:arxiv.org</button>
+  <select id="crawlDepth" style="background:#090f1e;color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:7px;padding:4px 8px;font-size:0.76rem;font-family:monospace;">
+    <option value="1">Crawl Depth 1 (Fast)</option>
+    <option value="2">Crawl Depth 2 (Subpages)</option>
+  </select>
+  <label class="btn-mini" style="cursor:pointer;background:rgba(16,185,129,0.16);color:#6ee7b7;border-color:rgba(16,185,129,0.4);">
+    &#128196; Convert Doc / Image (.pdf/.docx/.xlsx/.zip/.png)
+    <input type="file" id="docUploadInput" style="display:none;" onchange="uploadDoc(this)">
+  </label>
+  <a href="/api/export.md" class="btn-mini">Export .MD</a>
+</div>
+<div class="control-bar">
     <input type="text" id="queryInput" placeholder="Enter investigation query (20x Deep Search + PDF Reports + CVSS Enrichment + PNG/HTML Seal)...">
     <button id="btnCustom" class="btn-primary" onclick="triggerCrawl(true)">Deep Crawl Query</button>
     <button id="btnFull" class="btn-emerald" onclick="triggerCrawl(false)">Run Full Watchlist</button>
@@ -186,10 +202,24 @@ async function fetchFeed() {
 }
 async function triggerCrawl(useInput) {
   const q = useInput ? document.getElementById('queryInput').value.trim() : '';
-  await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: q}) });
+  await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: q, depth: parseInt(document.getElementById("crawlDepth").value||"1")}) });
   fetchFeed();
+}
+function addDork(prefix) { const inp = document.getElementById('queryInput'); inp.value = prefix + inp.value; inp.focus(); }
+async function uploadDoc(inp) {
+  if (!inp.files || !inp.files[0]) return;
+  const f = inp.files[0];
+  document.getElementById('statusText').textContent = 'Converting & sealing ' + f.name + '...';
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const b64 = reader.result.split(',')[1];
+    await fetch('/api/upload', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({filename: f.name, data_b64: b64}) });
+    inp.value = ''; fetchFeed();
+  };
+  reader.readAsDataURL(f);
 }
 fetchFeed(); setInterval(fetchFeed, 3500);
 </script>
 </body>
 </html>
+
