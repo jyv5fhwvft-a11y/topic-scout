@@ -370,7 +370,7 @@ function drawGraph() {
 async function saveKeywords(list) { KEYWORDS = (await (await fetch('/api/keywords', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({keywords: list}) })).json()).keywords || []; renderAll(); }
 function addKeyword() { const i = document.getElementById('newKwInput'); if (i.value.trim()) { saveKeywords([...KEYWORDS, i.value.trim()]); i.value = ''; } }
 function removeKeyword(idx) { saveKeywords(KEYWORDS.filter((_, i) => i !== idx)); }
-async function triggerCrawl(useInput) { const q = useInput ? document.getElementById('queryInput').value.trim() : ''; const depth = parseInt(document.getElementById('crawlDepth').value || '1'); await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: q, depth: depth}) }); fetchFeed(); }
+async function triggerCrawl(useInput) { document.getElementById('statusText').textContent = 'Searching & crawling...'; document.getElementById('statusDot').classList.add('busy'); document.getElementById('statusText').classList.add('txt-busy'); document.querySelector('.status-pill').classList.add('pill-busy'); const q = useInput ? document.getElementById('queryInput').value.trim() : ''; const depth = parseInt(document.getElementById('crawlDepth').value || '1'); await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: q, depth: depth}) }); fetchFeed(); }
 
 async function uploadDoc(inp) { if (!inp.files || !inp.files[0]) return; const f = inp.files[0]; document.getElementById('statusText').textContent = 'Streaming & sealing ' + f.name + '...'; await fetch('/api/stream_upload', { method: 'POST', headers: {'X-Filename': encodeURIComponent(f.name)}, body: f }); inp.value = ''; fetchFeed(); }
 
@@ -409,7 +409,7 @@ async function fetchFeed() {
     if (document.activeElement && document.activeElement.id && (document.activeElement.id.startsWith('cid_') || document.activeElement.id.startsWith('note_'))) return;
     const [data, hp] = await Promise.all([(await fetch('/api/alerts')).json(), (await fetch('/api/health')).json()]);
     document.getElementById('statusText').textContent = data.state.status;
-    document.getElementById('statusDot').classList.toggle('busy', data.state.running); document.getElementById('statusText').classList.toggle('txt-busy', data.state.running);
+    document.getElementById('statusDot').classList.toggle('busy', data.state.running); document.getElementById('statusText').classList.toggle('txt-busy', data.state.running); document.querySelector('.status-pill').classList.toggle('pill-busy', data.state.running);
     document.getElementById('btnCustom').disabled = data.state.running; document.getElementById('btnFull').disabled = data.state.running;
     document.getElementById('healthTelemetry').textContent = `ENGINE: SQLite ${hp.sqlite_wal_mode.toUpperCase()} + FTS5 (${hp.fts5_indexed_records} indexed) | GRADE: ${hp.score_tier} | DISK FREE: ${hp.free_disk_gb} GB | ERRORS: ${hp.audit_error_count}`;
     ALL_ALERTS = data.alerts || []; KEYWORDS = data.keywords || []; GRAPH_DATA = data.graph || {nodes:[],edges:[]};
@@ -421,6 +421,7 @@ fetchFeed(); setInterval(fetchFeed, 4000);
 </script>
 </body>
 </html>
+
 
 
 
