@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Topic-Scout v9.3 — Enterprise Product Suite</title>
+<title>Topic-Scout v10.0 — Enterprise Product Suite</title>
 <style>
   :root { --bg: #050811; --panel: rgba(14,22,38,0.92); --border: rgba(56,189,248,0.22); --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e; --purple: #a855f7; --text: #f8fafc; --muted: #94a3b8; --mono: 'Cascadia Code','Consolas',monospace; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,7 +63,7 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>TOPIC-SCOUT <span class="tag">PRODUCT SUITE v9.3</span></h1>
+      <h1>TOPIC-SCOUT <span class="tag">PRODUCT SUITE v10.0</span></h1>
       <p>Select an application workspace below — modular forensic, legal, academic &amp; CTI tools</p>
     </div>
     <div class="status-pill"><div id="statusDot" class="dot"></div><span id="statusText">Connecting...</span></div>
@@ -358,13 +358,9 @@ async function triggerCrawl(useInput) {
 async function uploadDoc(inp) {
   if (!inp.files || !inp.files[0]) return;
   const f = inp.files[0];
-  document.getElementById('statusText').textContent = 'Converting & sealing ' + f.name + '...';
-  const reader = new FileReader();
-  reader.onload = async () => {
-    await fetch('/api/upload', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({filename: f.name, data_b64: reader.result.split(',')[1]}) });
-    inp.value = ''; fetchFeed();
-  };
-  reader.readAsDataURL(f);
+  document.getElementById('statusText').textContent = 'Streaming & sealing ' + f.name + '...';
+  await fetch('/api/stream_upload', { method: 'POST', headers: {'X-Filename': encodeURIComponent(f.name)}, body: f });
+  inp.value = ''; fetchFeed();
 }
 
 async function runPii() {
@@ -428,18 +424,15 @@ async function runAnyConvert(fileId, targetId, outId) {
   const inp = document.getElementById(fileId), box = document.getElementById(outId);
   if (!inp.files || !inp.files[0]) { alert('Select a file first.'); return; }
   const f = inp.files[0], tgt = document.getElementById(targetId).value;
-  box.style.display = 'block'; box.textContent = `Converting ${f.name} -> ${tgt}...`;
-  const reader = new FileReader();
-  reader.onload = async () => {
-    const res = await (await fetch('/api/convert_any', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({filename: f.name, target_ext: tgt, data_b64: reader.result.split(',')[1]}) })).json();
-    box.innerHTML = `READY: <b>${res.output_filename}</b> (${res.size_bytes} bytes)\nSHA-256: ${res.sha256}\n<a href="${res.download_url}" class="btn-mini" style="margin-top:6px;display:inline-block;">Download ${res.output_filename} &darr;</a>`;
-  };
-  reader.readAsDataURL(f);
+  box.style.display = 'block'; box.textContent = `Streaming & converting ${f.name} -> ${tgt}...`;
+  const res = await (await fetch('/api/stream_convert', { method: 'POST', headers: {'X-Filename': encodeURIComponent(f.name), 'X-Target-Ext': encodeURIComponent(tgt)}, body: f })).json();
+  box.innerHTML = `READY: <b>${res.output_filename}</b> (${res.size_bytes} bytes)\nSHA-256: ${res.sha256}\n<a href="${res.download_url}" class="btn-mini" style="margin-top:6px;display:inline-block;">Download ${res.output_filename} &darr;</a>`;
 }
 fetchFeed(); setInterval(fetchFeed, 4000);
 </script>
 </body>
 </html>
+
 
 
 

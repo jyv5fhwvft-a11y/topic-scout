@@ -6,6 +6,7 @@ from pypdf import PdfReader
 import pdfplumber, openpyxl
 from striprtf.striprtf import rtf_to_text
 from forensic_engine import extract_iocs, map_mitre, enrich_iocs, VAULT_DIR, MANIFEST_FILE
+from storage_db import save_alerts_batch, log_error
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ALERTS_JSON = os.path.join(BASE_DIR, "alerts.json")
@@ -220,8 +221,8 @@ def convert_and_seal_file(filename, file_bytes):
     open(MANIFEST_FILE, "w", encoding="utf-8").write(json.dumps(manifest[:500], indent=2))
 
     entry = {"keyword": f"Forensic Doc ({ext or 'bin'})", "title": f"[DOC] {filename}", "url": f"/vault_doc/{md_name}", "source": magic["detected_type"], "summary": summary, "iocs": iocs, "enrichment": enrich, "mitre": mitre, "evidence": ev_rec, "doc_forensics": forensics_pkg, "case_id": "UNASSIGNED", "notes": "", "timestamp": now_str, "hot": bool(risk_flags) or enrich["max_cvss"] >= 8.5 or bool(iocs.get("cves"))}
-    old_j = json.loads(open(ALERTS_JSON, encoding="utf-8-sig").read()) if os.path.exists(ALERTS_JSON) else []
-    open(ALERTS_JSON, "w", encoding="utf-8").write(json.dumps([entry] + old_j, indent=2))
+    save_alerts_batch([entry])
     existing = open(ALERTS_MD, encoding="utf-8-sig").read() if os.path.exists(ALERTS_MD) else "# TOPIC-SCOUT — ENTERPRISE CTI FEED\n"
     open(ALERTS_MD, "w", encoding="utf-8").write(existing + f"\n* **[DOC] {filename}** (`{ev_id}`) — *Entropy: {entropy} | Flags: {len(risk_flags)}*\n  * **What happened:** {summary}\n")
     return entry
+

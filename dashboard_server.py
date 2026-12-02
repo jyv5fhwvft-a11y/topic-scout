@@ -1,22 +1,22 @@
-﻿import base64, csv, hashlib, html, http.server, io, json, os, socketserver, subprocess, threading, urllib.parse, webbrowser
+﻿import base64, csv, hashlib, html, http.server, io, json, os, shutil, socketserver, subprocess, tempfile, threading, urllib.parse, webbrowser
 from forensic_engine import build_stix_bundle, build_case_dossier_html
 from doc_converter import convert_and_seal_file
 from pro_tools import redact_pii, compare_texts, ask_vault, generate_citations_and_sigma
 from universal_converter import convert_any_file, OUT_DIR
+from storage_db import load_all_alerts, update_case_note, log_error, DB_PATH
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PY_EXE = r"C:\Users\amir7\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
 KW_PATH = os.path.join(BASE_DIR, "keywords.json")
-ALERTS_JSON = os.path.join(BASE_DIR, "alerts.json")
 VAULT_DIR = os.path.join(BASE_DIR, "EVIDENCE_VAULT")
-STATE = {"running": False, "status": "Idle — Document Forensics & CTI v7.0 Ready", "last_query": "Full Watchlist"}
+STATE = {"running": False, "status": "Idle — Production Hardened v10.0 (SQLite WAL + Streaming)", "last_query": "Full Watchlist"}
 
 def file_sha256(name):
     p = os.path.join(BASE_DIR, name)
     return hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.exists(p) else "MISSING"
 
 def get_integrity():
-    files = ["doc_converter.py", "forensic_engine.py", "scout_engine.py", "keywords.json", "LATEST_ALERTS.md", "alerts.json", os.path.join("EVIDENCE_VAULT", "custody_manifest.json")]
+    files = ["storage_db.py", "doc_converter.py", "forensic_engine.py", "scout_engine.py", "universal_converter.py", "pro_formats.py", "pro_tools.py", os.path.join("EVIDENCE_VAULT", "custody_manifest.json")]
     return {f: file_sha256(f) for f in files}
 
 def get_keywords():
@@ -26,12 +26,6 @@ def save_keywords(kw_list):
     cfg = json.loads(open(KW_PATH, encoding="utf-8-sig").read()) if os.path.exists(KW_PATH) else {"max_results_per_keyword": 10}
     cfg["keywords"] = kw_list
     open(KW_PATH, "w", encoding="utf-8").write(json.dumps(cfg, indent=2))
-
-def get_all_alerts():
-    if os.path.exists(ALERTS_JSON):
-        try: return json.loads(open(ALERTS_JSON, encoding="utf-8-sig").read())
-        except Exception: pass
-    return []
 
 def build_entity_graph(alerts):
     nodes, edges, seen_nodes = [], [], set()
@@ -70,6 +64,17 @@ SHA-512:{hashes.get('sha512','N/A')}</pre>
     <h3>5. Harvested Entities & IOCs</h3><pre style="background:#f1f5f9;padding:12px;border-radius:8px;font-size:12px;">{html.escape(json.dumps({'iocs': a.get('iocs',{}), 'entities': df.get('entities',{})}, indent=2))}</pre>
     </body></html>"""
 
+def stream_body_to_temp(rfile, length):
+    tf = tempfile.NamedTemporaryFile(delete=False)
+    rem = length
+    while rem > 0:
+        chunk = rfile.read(min(65536, rem))
+        if not chunk: break
+        tf.write(chunk)
+        rem -= len(chunk)
+    tf.close()
+    return tf.name
+
 def sync_git(msg):
     subprocess.run(["git", "add", "LATEST_ALERTS.md", "alerts.json", "seen_urls.json", "keywords.json", "CHECKPOINT.txt", "EVIDENCE_VAULT/custody_manifest.json"], cwd=BASE_DIR, check=False)
     subprocess.run(["git", "commit", "-m", msg], cwd=BASE_DIR, check=False)
@@ -85,9 +90,10 @@ def run_worker(query, depth=1):
         if query: cmd.append(query)
         subprocess.run(cmd, cwd=BASE_DIR, check=False)
         STATE["status"] = "Syncing alerts & custody manifest to GitHub..."
-        sync_git(f"Document Forensics v7.0 scan: {STATE['last_query']}")
+        sync_git(f"Production v10.0 scan: {STATE['last_query']}")
         STATE["status"] = f"Sealed & pushed to GitHub ({STATE['last_query']})"
     except Exception as e:
+        log_error("run_worker", e)
         STATE["status"] = f"Error: {e}"
     finally:
         STATE["running"] = False
@@ -103,30 +109,30 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/api/alerts":
-            alerts = get_all_alerts()
+            alerts = load_all_alerts()
             self.send_json({"state": STATE, "alerts": alerts, "keywords": get_keywords(), "integrity": get_integrity(), "graph": build_entity_graph(alerts)})
         elif parsed.path == "/api/forensic_report":
             idx = int(urllib.parse.parse_qs(parsed.query).get("idx", ["0"])[0])
-            alerts = get_all_alerts()
+            alerts = load_all_alerts()
             target = alerts[idx] if 0 <= idx < len(alerts) else {}
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers()
             self.wfile.write(build_forensic_lab_html(target).encode("utf-8"))
         elif parsed.path == "/api/stix.json":
-            self.send_json(build_stix_bundle(get_all_alerts()), download_name="topic_scout_stix21.json")
+            self.send_json(build_stix_bundle(load_all_alerts()), download_name="topic_scout_stix21.json")
         elif parsed.path == "/api/export.md":
             md_txt = open(os.path.join(BASE_DIR, "LATEST_ALERTS.md"), encoding="utf-8-sig").read() if os.path.exists(os.path.join(BASE_DIR, "LATEST_ALERTS.md")) else ""
             self.send_response(200); self.send_header("Content-Type", "text/markdown; charset=utf-8"); self.send_header("Content-Disposition", "attachment; filename=LATEST_ALERTS.md"); self.end_headers()
             self.wfile.write(md_txt.encode("utf-8"))
         elif parsed.path == "/api/dossier":
             cid = urllib.parse.parse_qs(parsed.query).get("case", ["ALL"])[0]
-            alerts = get_all_alerts()
+            alerts = load_all_alerts()
             subset = alerts if cid == "ALL" else [a for a in alerts if a.get("case_id", "").upper() == cid.upper()]
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers()
             self.wfile.write(build_case_dossier_html(cid, subset).encode("utf-8"))
         elif parsed.path == "/api/export.csv":
             buf = io.StringIO(); w = csv.writer(buf)
             w.writerow(["Case_ID", "CVSS", "Severity", "Evidence_ID", "UTC_Acquired", "SHA256", "Source", "Title", "MITRE", "IOCs", "Summary", "URL", "Notes"])
-            for a in get_all_alerts():
+            for a in load_all_alerts():
                 ev, en = a.get("evidence", {}), a.get("enrichment", {})
                 w.writerow([a.get("case_id", "UNASSIGNED"), en.get("max_cvss", 0), en.get("severity", "INFO"), ev.get("evidence_id", ""), ev.get("utc_acquired", ""), ev.get("html_sha256", ""), a.get("source"), a.get("title"), "; ".join(a.get("mitre", [])), json.dumps(a.get("iocs", {})), a.get("summary"), a.get("url"), a.get("notes", "")])
             self.send_response(200); self.send_header("Content-Type", "text/csv; charset=utf-8"); self.send_header("Content-Disposition", "attachment; filename=topic_scout_dossier.csv"); self.end_headers()
@@ -135,11 +141,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             fname = os.path.basename(parsed.path)
             fpath = os.path.join(OUT_DIR, fname)
             if os.path.exists(fpath):
-                self.send_response(200)
-                self.send_header("Content-Type", "application/octet-stream")
-                self.send_header("Content-Disposition", f"attachment; filename={fname}")
-                self.end_headers()
-                self.wfile.write(open(fpath, "rb").read())
+                self.send_response(200); self.send_header("Content-Type", "application/octet-stream"); self.send_header("Content-Disposition", f"attachment; filename={fname}"); self.end_headers()
+                with open(fpath, "rb") as f: shutil.copyfileobj(f, self.wfile)
             else:
                 self.send_response(404); self.end_headers()
         elif parsed.path.startswith(("/vault/", "/vault_doc/")):
@@ -148,7 +151,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if os.path.exists(fpath):
                 ctype = "image/png" if fname.endswith(".png") else "text/plain; charset=utf-8"
                 self.send_response(200); self.send_header("Content-Type", ctype); self.end_headers()
-                self.wfile.write(open(fpath, "rb").read())
+                with open(fpath, "rb") as f: shutil.copyfileobj(f, self.wfile)
             else:
                 self.send_response(404); self.end_headers()
         else:
@@ -158,6 +161,24 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
+        if self.path == "/api/stream_upload":
+            fname = urllib.parse.unquote(self.headers.get("X-Filename", "upload.bin"))
+            tmp_p = stream_body_to_temp(self.rfile, length)
+            raw = open(tmp_p, "rb").read()
+            os.remove(tmp_p)
+            entry = convert_and_seal_file(fname, raw)
+            threading.Thread(target=sync_git, args=(f"Forensic Doc ingested: {fname}",), daemon=True).start()
+            self.send_json({"converted": True, "entry": entry})
+            return
+        if self.path == "/api/stream_convert":
+            fname = urllib.parse.unquote(self.headers.get("X-Filename", "file.txt"))
+            target_ext = urllib.parse.unquote(self.headers.get("X-Target-Ext", ".pdf"))
+            tmp_p = stream_body_to_temp(self.rfile, length)
+            raw = open(tmp_p, "rb").read()
+            os.remove(tmp_p)
+            self.send_json(convert_any_file(fname, raw, target_ext))
+            return
+
         body = json.loads(self.rfile.read(length).decode("utf-8")) if length else {}
         if self.path == "/api/run":
             query = body.get("query", "").strip()
@@ -165,20 +186,6 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not STATE["running"]:
                 threading.Thread(target=run_worker, args=(query, depth), daemon=True).start()
             self.send_json({"started": True, "state": STATE})
-        elif self.path == "/api/upload":
-            fname = body.get("filename", "upload.bin")
-            raw = base64.b64decode(body.get("data_b64", ""))
-            entry = convert_and_seal_file(fname, raw)
-            threading.Thread(target=sync_git, args=(f"Forensic Doc v7.0 ingested: {fname}",), daemon=True).start()
-            self.send_json({"converted": True, "entry": entry})
-        elif self.path == "/api/keywords":
-            kws = [k.strip() for k in body.get("keywords", []) if k.strip()]
-            save_keywords(kws); self.send_json({"saved": True, "keywords": kws})
-        elif self.path == "/api/convert_any":
-            fname = body.get("filename", "file.txt")
-            target_ext = body.get("target_ext", ".pdf")
-            raw = base64.b64decode(body.get("data_b64", ""))
-            self.send_json(convert_any_file(fname, raw, target_ext))
         elif self.path == "/api/redact":
             self.send_json(redact_pii(body.get("text", "")))
         elif self.path == "/api/diff":
@@ -187,25 +194,24 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.send_json(ask_vault(body.get("question", "")))
         elif self.path == "/api/cite_sigma":
             idx = int(body.get("index", 0))
-            alerts = get_all_alerts()
+            alerts = load_all_alerts()
             target = alerts[idx] if 0 <= idx < len(alerts) else {}
             self.send_json(generate_citations_and_sigma(target))
+        elif self.path == "/api/keywords":
+            kws = [k.strip() for k in body.get("keywords", []) if k.strip()]
+            save_keywords(kws); self.send_json({"saved": True, "keywords": kws})
         elif self.path == "/api/annotate":
             idx = int(body.get("index", -1))
-            alerts = get_all_alerts()
-            if 0 <= idx < len(alerts):
-                alerts[idx]["case_id"] = body.get("case_id", "UNASSIGNED").strip() or "UNASSIGNED"
-                alerts[idx]["notes"] = body.get("notes", "").strip()
-                open(ALERTS_JSON, "w", encoding="utf-8").write(json.dumps(alerts, indent=2))
+            cid = body.get("case_id", "UNASSIGNED").strip() or "UNASSIGNED"
+            notes = body.get("notes", "").strip()
+            update_case_note(idx, cid, notes, is_db_id=False)
             self.send_json({"saved": True})
 
     def log_message(self, *args): pass
 
 if __name__ == "__main__":
     PORT = 8080
-    print(f"TOPIC-SCOUT v7.0 COMPLETE DOCUMENT FORENSICS SUITE LIVE AT: http://127.0.0.1:{PORT}")
+    print(f"TOPIC-SCOUT v10.0 PRODUCTION HARDENED SUITE LIVE AT: http://127.0.0.1:{PORT}")
     webbrowser.open(f"http://127.0.0.1:{PORT}")
     with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
         httpd.serve_forever()
-
-

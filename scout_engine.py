@@ -4,6 +4,7 @@ from crawl4ai import AsyncWebCrawler, CrawlerRunConfig
 from pypdf import PdfReader
 from forensic_engine import extract_iocs, map_mitre, enrich_iocs, send_instant_alert, preserve_evidence
 from doc_converter import extract_youtube_transcript, ocr_image_bytes
+from storage_db import save_alerts_batch, log_error
 
 os.environ["CRAWL4AI_NO_CLOUD_NOTICE"] = "1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -170,8 +171,7 @@ async def crawl_and_process(custom_query=None, depth=1):
             lines.append(f"* {badge}**Topic: {e['title']}** ([{e['source']}]({e['url']})) — *Evidence: `{e['evidence']['evidence_id']}`*\n  * **What happened:** {e['summary']}\n\n")
         existing = open(ALERTS_MD, encoding="utf-8-sig").read() if os.path.exists(ALERTS_MD) else "# TOPIC-SCOUT — ENTERPRISE CTI FEED\n"
         open(ALERTS_MD, "w", encoding="utf-8").write(existing + "".join(lines))
-        old_j = json.loads(open(ALERTS_JSON, encoding="utf-8-sig").read()) if os.path.exists(ALERTS_JSON) else []
-        open(ALERTS_JSON, "w", encoding="utf-8").write(json.dumps(ranked + old_j, indent=2))
+        save_alerts_batch(ranked)
         print(f"\n[SAVED] {len(ranked)} enriched CTI alerts written!")
 
 if __name__ == "__main__":
@@ -179,3 +179,4 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "--depth2"]
     cli_query = " ".join(args).strip() if args else None
     asyncio.run(crawl_and_process(cli_query, depth=depth_val))
+

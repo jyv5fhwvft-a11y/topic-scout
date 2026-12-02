@@ -7,3 +7,6 @@ EVIDENCE_VAULT/*.png
 EVIDENCE_VAULT/*.html
 
 CONVERTED_FILES/
+
+topic_scout.db*
+audit_errors.log
