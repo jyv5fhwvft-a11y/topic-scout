@@ -1,5 +1,733 @@
 [
   {
+    "keyword": "claude",
+    "title": "Claude Turns Artifacts Into Desktop Apps: What Changes on Mac and Windows",
+    "url": "https://www.techrepublic.com/article/news-claude-artifacts-desktop-apps/",
+    "source": "TechRepublic",
+    "summary": "New intelligence captured under 'Claude Turns Artifacts Into Desktop Apps: What Changes on Mac and Windows'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-81948E0496BF",
+      "utc_acquired": "2026-12-02T15:50:24Z",
+      "source_url": "https://www.techrepublic.com/article/news-claude-artifacts-desktop-apps/",
+      "title": "Claude Turns Artifacts Into Desktop Apps: What Changes on Mac and Windows",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 78
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude Now Lets You Install Artifacts as Desktop Apps",
+    "url": "https://www.macrumors.com/2026/11/25/claude-install-artifacts-desktop-apps/",
+    "source": "MacRumors",
+    "summary": "Breaking report published on 'Claude Now Lets You Install Artifacts as Desktop Apps'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-626D3CF165B6",
+      "utc_acquired": "2026-12-02T15:50:34Z",
+      "source_url": "https://www.macrumors.com/2026/11/25/claude-install-artifacts-desktop-apps/",
+      "title": "Claude Now Lets You Install Artifacts as Desktop Apps",
+      "html_file": "EV-626D3CF165B6.html",
+      "html_sha256": "f767f5294ccbf3c6c861f641357c1bc20762f5d0dafacf29a9ad41e8737dca66",
+      "png_file": "EV-626D3CF165B6.png",
+      "png_sha256": "2043c9b2a822e35de8200c53edd99ac63d0628dcc1d3121bd26a6ffeb4581189"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 77
+  },
+  {
+    "keyword": "claude",
+    "title": "You can turn Claude artifacts into Windows and Mac apps now \u2013 here\u2019s how",
+    "url": "https://www.msn.com/en-us/news/other/you-can-turn-claude-artifacts-into-windows-and-mac-apps-now-heres-how/ar-AA2igaNC?ocid=BingNewsVerp",
+    "source": "ZDNET on MSN",
+    "summary": "New intelligence captured under 'You can turn Claude artifacts into Windows and Mac apps now \u2013 here\u2019s how'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-A7310286A582",
+      "utc_acquired": "2026-12-02T15:50:37Z",
+      "source_url": "https://www.msn.com/en-us/news/other/you-can-turn-claude-artifacts-into-windows-and-mac-apps-now-heres-how/ar-AA2igaNC?ocid=BingNewsVerp",
+      "title": "You can turn Claude artifacts into Windows and Mac apps now \u2013 here\u2019s how",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 76
+  },
+  {
+    "keyword": "claude",
+    "title": "Anthropic has delayed its next Claude model by at least six weeks",
+    "url": "https://www.androidauthority.com/anthropic-claude-model-delay-six-weeks-3741590/",
+    "source": "Android Authority",
+    "summary": "Breaking report published on 'Anthropic has delayed its next Claude model by at least six weeks'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "a53ed6b4751896a56a03afdec7f9758c9b2f811e944ea66f22afa8c1bed4514c"
+      ],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-D1AB290CC9AB",
+      "utc_acquired": "2026-12-02T15:50:47Z",
+      "source_url": "https://www.androidauthority.com/anthropic-claude-model-delay-six-weeks-3741590/",
+      "title": "Anthropic has delayed its next Claude model by at least six weeks",
+      "html_file": "EV-D1AB290CC9AB.html",
+      "html_sha256": "618f4280f711b8d8410fcff58005a5ad1bee120876bc48420062d3f9791f59cc",
+      "png_file": "EV-D1AB290CC9AB.png",
+      "png_sha256": "62ef14f556876d81882458bc667e45b169209a88e078600d3a3bed3d268a8961"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 75
+  },
+  {
+    "keyword": "claude",
+    "title": "I let Claude clean up my cluttered Windows laptop; it freed up more space than I...",
+    "url": "https://www.androidpolice.com/let-claude-clean-up-cluttered-windows-laptop/",
+    "source": "Android Police",
+    "summary": "Breaking report published on 'I let Claude clean up my cluttered Windows laptop; it freed up more space than I...'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-9E582328E9F1",
+      "utc_acquired": "2026-12-02T15:50:58Z",
+      "source_url": "https://www.androidpolice.com/let-claude-clean-up-cluttered-windows-laptop/",
+      "title": "I let Claude clean up my cluttered Windows laptop; it freed up more space than I...",
+      "html_file": "EV-9E582328E9F1.html",
+      "html_sha256": "ff55bebd875cdaf740e094d8ea7117e3fdff362b2d0d66d607aa08d2cf819ca8",
+      "png_file": "EV-9E582328E9F1.png",
+      "png_sha256": "99fd41f8f9a9aa16e0037719c77422f20583c0c00c51dceafac54c404c0ef430"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 74
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude is now on Apple Watch for all plans, including Free",
+    "url": "https://www.neowin.net/news/claude-is-now-on-apple-watch-for-all-plans-including-free/",
+    "source": "Neowin",
+    "summary": "Breaking report published on 'Claude is now on Apple Watch for all plans, including Free'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-0BA077C62ED2",
+      "utc_acquired": "2026-12-02T15:51:11Z",
+      "source_url": "https://www.neowin.net/news/claude-is-now-on-apple-watch-for-all-plans-including-free/",
+      "title": "Claude is now on Apple Watch for all plans, including Free",
+      "html_file": "EV-0BA077C62ED2.html",
+      "html_sha256": "eab5584b7fe36422a5b9cfe726eb485cef6b2586b5ece814f90c5a1e167a05a0",
+      "png_file": "EV-0BA077C62ED2.png",
+      "png_sha256": "0d45bbb1ad1d8f0f3a8d2f276bb3106f0ee024343fc59adc61a0c212a9f8a037"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 73
+  },
+  {
+    "keyword": "claude",
+    "title": "Anthropic Launches Claude App for Apple Watch With Voice Conversations",
+    "url": "https://www.macobserver.com/news/anthropic-launches-claude-app-for-apple-watch-with-voice-conversations/",
+    "source": "The Mac Observer",
+    "summary": "Breaking report published on 'Anthropic Launches Claude App for Apple Watch With Voice Conversations'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "7ae8b050de25aa6a80b93f56ea78046daa943cbf9c0c2d307b97b9c200d72185"
+      ],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-F0829E801BA3",
+      "utc_acquired": "2026-12-02T15:51:18Z",
+      "source_url": "https://www.macobserver.com/news/anthropic-launches-claude-app-for-apple-watch-with-voice-conversations/",
+      "title": "Anthropic Launches Claude App for Apple Watch With Voice Conversations",
+      "html_file": "EV-F0829E801BA3.html",
+      "html_sha256": "eaa3a863d475f0248e9153bd3b35885ab1b3624d9834f85b5e77598e89d157bc",
+      "png_file": "EV-F0829E801BA3.png",
+      "png_sha256": "c2b4f6885e58d553e58bc9446352da27a72d25e4a7fd4d74d2a83eb3fe60fb19"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 72
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude is now on Apple Watch, but it's still missing from Wear OS",
+    "url": "https://www.androidauthority.com/claude-apple-watch-3742134/",
+    "source": "Android Authority",
+    "summary": "Breaking report published on 'Claude is now on Apple Watch, but it's still missing from Wear OS'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "058e8e6b631e57744dd9123c899b3e20af8d4935a921278e81df78bdcecb83ca"
+      ],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-52C21E0287D5",
+      "utc_acquired": "2026-12-02T15:51:25Z",
+      "source_url": "https://www.androidauthority.com/claude-apple-watch-3742134/",
+      "title": "Claude is now on Apple Watch, but it's still missing from Wear OS",
+      "html_file": "EV-52C21E0287D5.html",
+      "html_sha256": "9df71029b2f79191aedd9547a72c86ca4959cbb382fc67900020c29ccaf0e035",
+      "png_file": "EV-52C21E0287D5.png",
+      "png_sha256": "a057ffd9a1f8fb0781ddfc5d1876829f0262fc176be2bfcdce03646c658ecac2"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 71
+  },
+  {
+    "keyword": "claude",
+    "title": "AWS brings Anthropic's Claude agents to Bedrock in public preview",
+    "url": "https://seekingalpha.com/news/4678730-aws-brings-anthropics-claude-agents-to-bedrock-in-public-preview",
+    "source": "Seeking Alpha",
+    "summary": "Breaking report published on 'AWS brings Anthropic's Claude agents to Bedrock in public preview'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-9F9BA6DDFFB8",
+      "utc_acquired": "2026-12-02T15:51:39Z",
+      "source_url": "https://seekingalpha.com/news/4678730-aws-brings-anthropics-claude-agents-to-bedrock-in-public-preview",
+      "title": "AWS brings Anthropic's Claude agents to Bedrock in public preview",
+      "html_file": "EV-9F9BA6DDFFB8.html",
+      "html_sha256": "a2128433abe3d0f394f0ec2b2b7821e8119fcdae829db6852c52ddf35a3931ba",
+      "png_file": "EV-9F9BA6DDFFB8.png",
+      "png_sha256": "09ba69a1a61d0898a5b70b3e0912a257e388238489a6d0697a8d22d27075d961"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 70
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude by Anthropic | The AI for problem solvers",
+    "url": "https://claude.com/",
+    "source": "Web",
+    "summary": "Breaking report published on 'Claude by Anthropic | The AI for problem solvers'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-8B508401560D",
+      "utc_acquired": "2026-12-02T15:52:24Z",
+      "source_url": "https://claude.com/",
+      "title": "Claude by Anthropic | The AI for problem solvers",
+      "html_file": "EV-8B508401560D.html",
+      "html_sha256": "73c539a9e6ee28d31e6e175375e75782030ea2613af5b82e8d4daac2c19dd144",
+      "png_file": "EV-8B508401560D.png",
+      "png_sha256": "907bf99afc1a57516cfa343cada575efcc81d96a9518171e412b4adcdd3410f3"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 69
+  },
+  {
+    "keyword": "claude",
+    "title": "Sign in or create an account | Claude.ai",
+    "url": "https://claude.ai/",
+    "source": "Web",
+    "summary": "Breaking report published on 'Sign in or create an account | Claude.ai'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-4C1282370971",
+      "utc_acquired": "2026-12-02T15:52:32Z",
+      "source_url": "https://claude.ai/",
+      "title": "Sign in or create an account | Claude.ai",
+      "html_file": "EV-4C1282370971.html",
+      "html_sha256": "0c40d93205ad0b7331ff024a32855a7706c8d73dd8b03e2a4857f89ccbb96865",
+      "png_file": "EV-4C1282370971.png",
+      "png_sha256": "299448a76d16a1e2573cc16677a4a49166c8602504d762f87a065abb9eb1bc0a"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 68
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude | The AI assistant for work - Anthropic",
+    "url": "https://claude.com/product/overview",
+    "source": "Web",
+    "summary": "Breaking report published on 'Claude | The AI assistant for work - Anthropic'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": [
+        "1570c68cf10c792c5f990e599b50003a958dab18",
+        "34484a65640fb6585c2bfd40fe7f0743a429df61",
+        "3c80d8dc7dbf6556d1137977873dee26eaffae1d"
+      ]
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-578B50C79F2E",
+      "utc_acquired": "2026-12-02T15:52:37Z",
+      "source_url": "https://claude.com/product/overview",
+      "title": "Claude | The AI assistant for work - Anthropic",
+      "html_file": "EV-578B50C79F2E.html",
+      "html_sha256": "82617fef438c04f2617a747ab8e3db2bd059f66bfa432307114742166b84c740",
+      "png_file": "EV-578B50C79F2E.png",
+      "png_sha256": "006ad2d45d2ff9f2cc87f454d9055180f7864e132b23693bf63fee59e3aec764"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 67
+  },
+  {
+    "keyword": "claude",
+    "title": "Sign in | Claude Platform - Anthropic",
+    "url": "https://platform.claude.com/login",
+    "source": "Web",
+    "summary": "Breaking report published on 'Sign in | Claude Platform - Anthropic'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-466129DC1C06",
+      "utc_acquired": "2026-12-02T15:52:57Z",
+      "source_url": "https://platform.claude.com/login",
+      "title": "Sign in | Claude Platform - Anthropic",
+      "html_file": "EV-466129DC1C06.html",
+      "html_sha256": "8ec4d04e84fbd78c278ce6e590b8b6b8c7abae769b7ae148e7c49b050a9fa316",
+      "png_file": "EV-466129DC1C06.png",
+      "png_sha256": "7c1410d6b5dac89d0a67c5c88507a3d97cd1ddb0f08d50bfa8244b5e4e6372cf"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 66
+  },
+  {
+    "keyword": "claude",
+    "title": "Log in to your Claude account | Claude Help Center",
+    "url": "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account",
+    "source": "Web",
+    "summary": "Breaking report published on 'Log in to your Claude account | Claude Help Center'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "6aade395c7f419dd172b4d2409cf71e7f6e10b98f7fb04283c23405665342a23"
+      ],
+      "wallets": [
+        "369fee943d6bccaf717f37dc2f67",
+        "38ac2cf80abb9aeb3af2b9bef14b"
+      ]
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-42E921F4BC1B",
+      "utc_acquired": "2026-12-02T15:53:07Z",
+      "source_url": "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account",
+      "title": "Log in to your Claude account | Claude Help Center",
+      "html_file": "EV-42E921F4BC1B.html",
+      "html_sha256": "a190425a956b5257e63e4f373e01e392107d8af5eda1b53ac409bd053acd4e16",
+      "png_file": "EV-42E921F4BC1B.png",
+      "png_sha256": "9957096741178df3f28c6c15408094d2346e57ef6e636a2c75ac4c5ce038eb97"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 65
+  },
+  {
+    "keyword": "claude",
+    "title": "Home | Claude Help Center",
+    "url": "https://support.claude.com/en",
+    "source": "Web",
+    "summary": "Breaking report published on 'Home | Claude Help Center'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": [
+        "369fee943d6bccaf717f37dc2f67",
+        "38ac2cf80abb9aeb3af2b9bef14b"
+      ]
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-DF6ECC97602F",
+      "utc_acquired": "2026-12-02T15:53:14Z",
+      "source_url": "https://support.claude.com/en",
+      "title": "Home | Claude Help Center",
+      "html_file": "EV-DF6ECC97602F.html",
+      "html_sha256": "c9f33d506d57657c43195e0a9e02b2ab8a2e5faca8883da4dc680f94cbbacf89",
+      "png_file": "EV-DF6ECC97602F.png",
+      "png_sha256": "96d5ac0e91857e8ebfc12054496c1e01ce426d4f7c7847d7acd95f7a2a041b14"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 64
+  },
+  {
+    "keyword": "claude",
+    "title": "Stop using Claude to write emails \u2014 try these 7 everyday prompts instead",
+    "url": "https://tech.yahoo.com/ai/claude/articles/stop-using-claude-write-emails-060000568.html",
+    "source": "Tom's Guide \u00b7 via Yahoo Tech",
+    "summary": "Breaking report published on 'Stop using Claude to write emails \u2014 try these 7 everyday prompts instead'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [
+        "0d772bd89897d8785eaca35bd7a739eb4667cd286c2ddaea13b3e068fc1ccee1",
+        "1ccf488092c5a2f1fae40c96e4e10241af56c196e760e3b362b5b62e0b3d4d02",
+        "21a91387efdcea08826121ffe28905b5560e28770c0e0606b111199b4595b515",
+        "3847495e6835098dd820fd3ecff8ed2a7724a508c896ed13a155842c930a17dd",
+        "3bdc8e056451dd78c41ef54183848f4e15ee3699514ada60b11f4d1769f0d582",
+        "59f17fec3e62ee0c08a0b5af0399127f9cee6152349c590c0ef728e6733613b4"
+      ],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-12528E714C27",
+      "utc_acquired": "2026-12-02T15:52:02Z",
+      "source_url": "https://tech.yahoo.com/ai/claude/articles/stop-using-claude-write-emails-060000568.html",
+      "title": "Stop using Claude to write emails \u2014 try these 7 everyday prompts instead",
+      "html_file": "EV-12528E714C27.html",
+      "html_sha256": "3753421d3644b2a68642600e4b1164da36b81fc9b8d2bb4e6e3b4cf883fe1aa5",
+      "png_file": "EV-12528E714C27.png",
+      "png_sha256": "7b8659ec43e4b09c567a9087b2696db3d667e08ce45c45b93567ed06a2edc2c6"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 63
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude",
+    "url": "https://en.wikipedia.org/wiki/Claude",
+    "source": "Web",
+    "summary": "New intelligence captured under 'Claude'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-E41512D7D73A",
+      "utc_acquired": "2026-12-02T15:52:04Z",
+      "source_url": "https://en.wikipedia.org/wiki/Claude",
+      "title": "Claude",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 62
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude Kiambe",
+    "url": "https://grokipedia.com/page/Claude_Kiambe",
+    "source": "Web",
+    "summary": "Breaking report published on 'Claude Kiambe'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-49526F67032C",
+      "utc_acquired": "2026-12-02T15:52:17Z",
+      "source_url": "https://grokipedia.com/page/Claude_Kiambe",
+      "title": "Claude Kiambe",
+      "html_file": "EV-49526F67032C.html",
+      "html_sha256": "812ca87b9bb2427609acd37cbab55ffe233eedfc954e5b0b0ef00c7c8192c1d5",
+      "png_file": "EV-49526F67032C.png",
+      "png_sha256": "98d971db25cb67f31a14ee4667d2f6396c20693d9ac36851757b4071665d6ed5"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 61
+  },
+  {
+    "keyword": "claude",
+    "title": "Claude",
+    "url": "https://claude-k12.com/",
+    "source": "Web",
+    "summary": "Breaking report published on 'Claude'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-C5BD1677C115",
+      "utc_acquired": "2026-12-02T15:52:49Z",
+      "source_url": "https://claude-k12.com/",
+      "title": "Claude",
+      "html_file": "EV-C5BD1677C115.html",
+      "html_sha256": "6503972f842d68cc540d82022a20b9a61e87f8bfe6507d0291adf0c407431bce",
+      "png_file": "EV-C5BD1677C115.png",
+      "png_sha256": "7dcb4ad619d23094b622bdda6cf44995ed802c2bedb17545ed43553ca7e8c1f1"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 20:53 PKT",
+    "db_id": 60
+  },
+  {
     "keyword": "--auto",
     "title": "Android Auto keeps disconnecting? Here's what might be wrong",
     "url": "https://www.msn.com/en-ca/autos/general/android-auto-keeps-disconnecting-here-s-what-might-be-wrong/ar-AA2inBWZ?ocid=BingNewsVerp",
@@ -33,7 +761,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 59
   },
   {
     "keyword": "--auto",
@@ -80,7 +809,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 58
   },
   {
     "keyword": "--auto",
@@ -116,7 +846,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 57
   },
   {
     "keyword": "--auto",
@@ -152,7 +883,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 56
   },
   {
     "keyword": "--auto",
@@ -188,7 +920,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 55
   },
   {
     "keyword": "--auto",
@@ -224,7 +957,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 54
   },
   {
     "keyword": "--auto",
@@ -271,7 +1005,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 53
   },
   {
     "keyword": "--auto",
@@ -307,7 +1042,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 52
   },
   {
     "keyword": "--auto",
@@ -343,7 +1079,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 51
   },
   {
     "keyword": "--auto",
@@ -381,7 +1118,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 50
   },
   {
     "keyword": "--auto",
@@ -417,7 +1155,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 49
   },
   {
     "keyword": "--auto",
@@ -453,7 +1192,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 48
   },
   {
     "keyword": "--auto",
@@ -489,7 +1229,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 47
   },
   {
     "keyword": "--auto",
@@ -525,7 +1266,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 46
   },
   {
     "keyword": "--auto",
@@ -561,7 +1303,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 18:26 PKT"
+    "timestamp": "2026-12-02 18:26 PKT",
+    "db_id": 45
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -598,7 +1341,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 44
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -634,7 +1378,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 43
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -670,7 +1415,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 42
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -706,7 +1452,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 41
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -753,7 +1500,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 40
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -795,7 +1543,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 39
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -832,7 +1581,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 38
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -869,7 +1619,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 37
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -905,7 +1656,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 36
   },
   {
     "keyword": "filetype:pdf firewall",
@@ -941,7 +1693,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 16:12 PKT"
+    "timestamp": "2026-12-02 16:12 PKT",
+    "db_id": 35
   },
   {
     "keyword": "Document (.docx)",
@@ -977,7 +1730,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "timestamp": "2026-12-02 16:06 PKT",
-    "hot": false
+    "hot": false,
+    "db_id": 34
   },
   {
     "keyword": "firewall",
@@ -1013,7 +1767,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:39 PKT"
+    "timestamp": "2026-12-02 15:39 PKT",
+    "db_id": 33
   },
   {
     "keyword": "firewall",
@@ -1049,7 +1804,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:39 PKT"
+    "timestamp": "2026-12-02 15:39 PKT",
+    "db_id": 32
   },
   {
     "keyword": "firewall",
@@ -1085,7 +1841,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:39 PKT"
+    "timestamp": "2026-12-02 15:39 PKT",
+    "db_id": 31
   },
   {
     "keyword": "firewall",
@@ -1121,7 +1878,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:39 PKT"
+    "timestamp": "2026-12-02 15:39 PKT",
+    "db_id": 30
   },
   {
     "keyword": "firewall",
@@ -1157,7 +1915,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:39 PKT"
+    "timestamp": "2026-12-02 15:39 PKT",
+    "db_id": 29
   },
   {
     "keyword": "firewall",
@@ -1194,7 +1953,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:39 PKT"
+    "timestamp": "2026-12-02 15:39 PKT",
+    "db_id": 28
   },
   {
     "keyword": "firewall",
@@ -1230,7 +1990,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:39 PKT"
+    "timestamp": "2026-12-02 15:39 PKT",
+    "db_id": 27
   },
   {
     "keyword": "artex",
@@ -1260,7 +2021,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 26
   },
   {
     "keyword": "artex",
@@ -1290,7 +2052,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 25
   },
   {
     "keyword": "artex",
@@ -1320,7 +2083,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 24
   },
   {
     "keyword": "artex",
@@ -1355,7 +2119,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 23
   },
   {
     "keyword": "artex",
@@ -1385,7 +2150,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 22
   },
   {
     "keyword": "artex",
@@ -1415,7 +2181,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 21
   },
   {
     "keyword": "artex",
@@ -1447,7 +2214,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 20
   },
   {
     "keyword": "artex",
@@ -1483,7 +2251,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 19
   },
   {
     "keyword": "artex",
@@ -1519,7 +2288,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 18
   },
   {
     "keyword": "artex",
@@ -1550,7 +2320,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 17
   },
   {
     "keyword": "artex",
@@ -1580,7 +2351,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 16
   },
   {
     "keyword": "artex",
@@ -1611,7 +2383,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 15
   },
   {
     "keyword": "artex",
@@ -1642,7 +2415,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 14
   },
   {
     "keyword": "artex",
@@ -1673,7 +2447,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": true,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 13
   },
   {
     "keyword": "artex",
@@ -1707,7 +2482,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 12
   },
   {
     "keyword": "artex",
@@ -1738,7 +2514,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 11
   },
   {
     "keyword": "artex",
@@ -1768,7 +2545,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 10
   },
   {
     "keyword": "artex",
@@ -1806,7 +2584,8 @@
     "case_id": "UNASSIGNED",
     "notes": "",
     "hot": false,
-    "timestamp": "2026-12-02 15:10 PKT"
+    "timestamp": "2026-12-02 15:10 PKT",
+    "db_id": 9
   },
   {
     "keyword": "firewall",
@@ -1815,7 +2594,10 @@
     "source": "TechRepublic",
     "summary": "New security report detected under 'What Does a Firewall Do To Protect My Home Network'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
     "hot": true,
-    "timestamp": "2026-12-02 14:48 PKT"
+    "timestamp": "2026-12-02 14:48 PKT",
+    "db_id": 8,
+    "case_id": "UNASSIGNED",
+    "notes": ""
   },
   {
     "keyword": "firewall",
@@ -1824,7 +2606,10 @@
     "source": "techtarget",
     "summary": "Firewalls are security systems that filter network traffic to protect computers, servers, and entire networks from unauthorized access and cyberattacks. They examine data packets and enforce predetermined rules that allow or block communications based on criteria such as source and destination IP addresses, ports, and protocols. Organizations should install a stateful or next-generation firewall at the network perimeter with a default-deny policy, explicit allow rules for required traffic only, and periodic rule audits to maintain effective segmentation and access control.",
     "hot": true,
-    "timestamp": "2026-12-02 14:48 PKT"
+    "timestamp": "2026-12-02 14:48 PKT",
+    "db_id": 7,
+    "case_id": "UNASSIGNED",
+    "notes": ""
   },
   {
     "keyword": "firewall",
@@ -1833,7 +2618,10 @@
     "source": "Yahoo Finance",
     "summary": "Positive Technologies was named a Leader in the Q4\u202f2026 SPARK Matrix for Web Application Firewall by QKS Group, impacting its customers and the broader WAF market. The solution defends against web\u2011application attacks such as SQL injection, cross\u2011site scripting, and zero\u2011day exploits by inspecting HTTP traffic and applying behavioral and signature\u2011based rules. To achieve this protection, deploy the WAF inline, enable automatic signature updates, configure custom policies aligned with the OWASP Top\u202f10, and integrate it with the SIEM for real\u2011time monitoring.",
     "hot": false,
-    "timestamp": "2026-12-02 14:48 PKT"
+    "timestamp": "2026-12-02 14:48 PKT",
+    "db_id": 6,
+    "case_id": "UNASSIGNED",
+    "notes": ""
   },
   {
     "keyword": "firewall",
@@ -1842,7 +2630,10 @@
     "source": "Cisco",
     "summary": "Cisco security strategist Andrew Ossipov argues that network firewalls must fundamentally evolve beyond \"next-generation\" marketing to address critical insertion and visibility gaps created by distributed cloud, SaaS, and SASE deployments. The core challenge stems from firewalls' inability to consistently inspect traffic across heterogeneous environments where IP networks remain the universal interconnect but traditional insertion points dissolve across shared infrastructure and encrypted tunnels. The solution requires rearchitecting firewalls as application-and-data-centric security controls that embed natively into any traffic path\u2014whether on-premises, cloud-native, or SASE-managed\u2014through policy abstraction layers that decouple enforcement from physical topology.",
     "hot": false,
-    "timestamp": "2026-12-02 14:48 PKT"
+    "timestamp": "2026-12-02 14:48 PKT",
+    "db_id": 5,
+    "case_id": "UNASSIGNED",
+    "notes": ""
   },
   {
     "keyword": "deepfake",
@@ -1851,7 +2642,10 @@
     "source": "Yahoo",
     "summary": "Hollywood actors and the performers\u2019 union Equity are demanding urgent AI deepfake action from the UK government and big tech after an open letter accused AI companies of taking intellectual property without permission, affecting actors\u2019 voices, likenesses, and performances. The alleged mechanism involves generative AI systems that train on or clone actors\u2019 voices, appearances, and mannerisms from existing footage to create deepfakes without consent. The defensive fix is to configure AI networks and production systems with consent-based data governance, model-level access controls, watermarking, and provenance tracking so only licensed or authorized likenesses and voices can be used.",
     "hot": false,
-    "timestamp": "2026-12-02 14:43 PKT"
+    "timestamp": "2026-12-02 14:43 PKT",
+    "db_id": 4,
+    "case_id": "UNASSIGNED",
+    "notes": ""
   },
   {
     "keyword": "deepfake",
@@ -1860,7 +2654,10 @@
     "source": "Analytics Insight",
     "summary": "A deepfake audio of a company\u2019s CEO was used to convince employees to authorize fraudulent bank transfers, putting the firm\u2019s finances at risk. The attack leverages AI\u2011driven voice cloning to replicate the CEO\u2019s speech patterns and exploit urgency and hierarchical trust, bypassing conventional voice verification. To defend, firms must adopt multi\u2011person, out\u2011of\u2011band payment approval workflows with mandatory secondary identity verification (e.g., a separate confirmation call or cryptographic challenge) for any high\u2011value transfers.",
     "hot": false,
-    "timestamp": "2026-12-02 14:43 PKT"
+    "timestamp": "2026-12-02 14:43 PKT",
+    "db_id": 3,
+    "case_id": "UNASSIGNED",
+    "notes": ""
   },
   {
     "keyword": "deepfake",
@@ -1869,7 +2666,10 @@
     "source": "BOOM on MSN",
     "summary": "New security report detected under 'Deepfake of Ajit Doval praises Pakistan-China space partnership'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
     "hot": false,
-    "timestamp": "2026-12-02 14:43 PKT"
+    "timestamp": "2026-12-02 14:43 PKT",
+    "db_id": 2,
+    "case_id": "UNASSIGNED",
+    "notes": ""
   },
   {
     "keyword": "deepfake",
@@ -1878,6 +2678,9 @@
     "source": "Andrew Bustamante on MSN",
     "summary": "New security report detected under 'Former officer reveals three visual signs that identify a deepfake video'. Full technical details and affected systems are documented at the source link. Review vendor advisories and apply recommended network hardening immediately.",
     "hot": false,
-    "timestamp": "2026-12-02 14:43 PKT"
+    "timestamp": "2026-12-02 14:43 PKT",
+    "db_id": 1,
+    "case_id": "UNASSIGNED",
+    "notes": ""
   }
 ]

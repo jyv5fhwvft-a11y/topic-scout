@@ -269,3 +269,63 @@
 * **Topic: Cars for Sale - Used Cars, New Cars, SUVs, and Trucks ...** ([Web](https://www.autotrader.com/)) — *Evidence: `EV-CAD459742899`*
   * **What happened:** Breaking report published on 'Cars for Sale - Used Cars, New Cars, SUVs, and Trucks ...'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
 
+
+## CTI v6.0 Batch — 2026-12-02 20:53 PKT (19 Sealed Alerts)
+
+* 🔥 **[HOT TOPIC]** **Topic: Claude Turns Artifacts Into Desktop Apps: What Changes on Mac and Windows** ([TechRepublic](https://www.techrepublic.com/article/news-claude-artifacts-desktop-apps/)) — *Evidence: `EV-81948E0496BF`*
+  * **What happened:** New intelligence captured under 'Claude Turns Artifacts Into Desktop Apps: What Changes on Mac and Windows'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* 🔥 **[HOT TOPIC]** **Topic: Claude Now Lets You Install Artifacts as Desktop Apps** ([MacRumors](https://www.macrumors.com/2026/11/25/claude-install-artifacts-desktop-apps/)) — *Evidence: `EV-626D3CF165B6`*
+  * **What happened:** Breaking report published on 'Claude Now Lets You Install Artifacts as Desktop Apps'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: You can turn Claude artifacts into Windows and Mac apps now – here’s how** ([ZDNET on MSN](https://www.msn.com/en-us/news/other/you-can-turn-claude-artifacts-into-windows-and-mac-apps-now-heres-how/ar-AA2igaNC?ocid=BingNewsVerp)) — *Evidence: `EV-A7310286A582`*
+  * **What happened:** New intelligence captured under 'You can turn Claude artifacts into Windows and Mac apps now – here’s how'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* 🔥 **[HOT TOPIC]** **Topic: Anthropic has delayed its next Claude model by at least six weeks** ([Android Authority](https://www.androidauthority.com/anthropic-claude-model-delay-six-weeks-3741590/)) — *Evidence: `EV-D1AB290CC9AB`*
+  * **What happened:** Breaking report published on 'Anthropic has delayed its next Claude model by at least six weeks'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: I let Claude clean up my cluttered Windows laptop; it freed up more space than I...** ([Android Police](https://www.androidpolice.com/let-claude-clean-up-cluttered-windows-laptop/)) — *Evidence: `EV-9E582328E9F1`*
+  * **What happened:** Breaking report published on 'I let Claude clean up my cluttered Windows laptop; it freed up more space than I...'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Claude is now on Apple Watch for all plans, including Free** ([Neowin](https://www.neowin.net/news/claude-is-now-on-apple-watch-for-all-plans-including-free/)) — *Evidence: `EV-0BA077C62ED2`*
+  * **What happened:** Breaking report published on 'Claude is now on Apple Watch for all plans, including Free'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Anthropic Launches Claude App for Apple Watch With Voice Conversations** ([The Mac Observer](https://www.macobserver.com/news/anthropic-launches-claude-app-for-apple-watch-with-voice-conversations/)) — *Evidence: `EV-F0829E801BA3`*
+  * **What happened:** Breaking report published on 'Anthropic Launches Claude App for Apple Watch With Voice Conversations'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Claude is now on Apple Watch, but it's still missing from Wear OS** ([Android Authority](https://www.androidauthority.com/claude-apple-watch-3742134/)) — *Evidence: `EV-52C21E0287D5`*
+  * **What happened:** Breaking report published on 'Claude is now on Apple Watch, but it's still missing from Wear OS'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: AWS brings Anthropic's Claude agents to Bedrock in public preview** ([Seeking Alpha](https://seekingalpha.com/news/4678730-aws-brings-anthropics-claude-agents-to-bedrock-in-public-preview)) — *Evidence: `EV-9F9BA6DDFFB8`*
+  * **What happened:** Breaking report published on 'AWS brings Anthropic's Claude agents to Bedrock in public preview'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Claude by Anthropic | The AI for problem solvers** ([Web](https://claude.com/)) — *Evidence: `EV-8B508401560D`*
+  * **What happened:** Breaking report published on 'Claude by Anthropic | The AI for problem solvers'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Sign in or create an account | Claude.ai** ([Web](https://claude.ai/)) — *Evidence: `EV-4C1282370971`*
+  * **What happened:** Breaking report published on 'Sign in or create an account | Claude.ai'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Claude | The AI assistant for work - Anthropic** ([Web](https://claude.com/product/overview)) — *Evidence: `EV-578B50C79F2E`*
+  * **What happened:** Breaking report published on 'Claude | The AI assistant for work - Anthropic'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Sign in | Claude Platform - Anthropic** ([Web](https://platform.claude.com/login)) — *Evidence: `EV-466129DC1C06`*
+  * **What happened:** Breaking report published on 'Sign in | Claude Platform - Anthropic'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Log in to your Claude account | Claude Help Center** ([Web](https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account)) — *Evidence: `EV-42E921F4BC1B`*
+  * **What happened:** Breaking report published on 'Log in to your Claude account | Claude Help Center'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* 🔥 **[HOT TOPIC]** **Topic: Home | Claude Help Center** ([Web](https://support.claude.com/en)) — *Evidence: `EV-DF6ECC97602F`*
+  * **What happened:** Breaking report published on 'Home | Claude Help Center'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: Stop using Claude to write emails — try these 7 everyday prompts instead** ([Tom's Guide · via Yahoo Tech](https://tech.yahoo.com/ai/claude/articles/stop-using-claude-write-emails-060000568.html)) — *Evidence: `EV-12528E714C27`*
+  * **What happened:** Breaking report published on 'Stop using Claude to write emails — try these 7 everyday prompts instead'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: Claude** ([Web](https://en.wikipedia.org/wiki/Claude)) — *Evidence: `EV-E41512D7D73A`*
+  * **What happened:** New intelligence captured under 'Claude'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* **Topic: Claude Kiambe** ([Web](https://grokipedia.com/page/Claude_Kiambe)) — *Evidence: `EV-49526F67032C`*
+  * **What happened:** Breaking report published on 'Claude Kiambe'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
+* **Topic: Claude** ([Web](https://claude-k12.com/)) — *Evidence: `EV-C5BD1677C115`*
+  * **What happened:** Breaking report published on 'Claude'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.
+
