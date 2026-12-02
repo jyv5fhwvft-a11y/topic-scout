@@ -409,7 +409,7 @@ async function fetchFeed() {
     if (document.activeElement && document.activeElement.id && (document.activeElement.id.startsWith('cid_') || document.activeElement.id.startsWith('note_'))) return;
     const [data, hp] = await Promise.all([(await fetch('/api/alerts')).json(), (await fetch('/api/health')).json()]);
     document.getElementById('statusText').textContent = data.state.status;
-    document.getElementById('statusDot').classList.toggle('busy', data.state.running);
+    document.getElementById('statusDot').classList.toggle('busy', data.state.running); document.getElementById('statusText').classList.toggle('txt-busy', data.state.running);
     document.getElementById('btnCustom').disabled = data.state.running; document.getElementById('btnFull').disabled = data.state.running;
     document.getElementById('healthTelemetry').textContent = `ENGINE: SQLite ${hp.sqlite_wal_mode.toUpperCase()} + FTS5 (${hp.fts5_indexed_records} indexed) | GRADE: ${hp.score_tier} | DISK FREE: ${hp.free_disk_gb} GB | ERRORS: ${hp.audit_error_count}`;
     ALL_ALERTS = data.alerts || []; KEYWORDS = data.keywords || []; GRAPH_DATA = data.graph || {nodes:[],edges:[]};
@@ -421,6 +421,7 @@ fetchFeed(); setInterval(fetchFeed, 4000);
 </script>
 </body>
 </html>
+
 
 
 
