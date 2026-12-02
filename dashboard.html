@@ -3,124 +3,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Topic-Scout v7.0 — Enterprise CTI & Law Enforcement Command Center</title>
+<title>Topic-Scout v8.0 — Enterprise Product Suite</title>
 <style>
-  :root { --bg: #04070f; --panel: rgba(12,19,33,0.92); --solid: #0c1321; --border: rgba(56,189,248,0.26); --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e; --purple: #a855f7; --text: #f1f5f9; --muted: #94a3b8; --mono: 'Cascadia Code','Consolas',monospace; }
+  :root { --bg: #050811; --panel: rgba(14,22,38,0.92); --border: rgba(56,189,248,0.22); --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e; --purple: #a855f7; --text: #f8fafc; --muted: #94a3b8; --mono: 'Cascadia Code','Consolas',monospace; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI',system-ui,sans-serif; background: radial-gradient(circle at 80% 5%,#0e1b33 0%,#04070f 60%); color: var(--text); min-height: 100vh; padding: 20px 16px 60px; }
-  .wrap { max-width: 1280px; margin: 0 auto; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 22px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 14px; }
-  .brand h1 { font-size: 1.38rem; display: flex; align-items: center; gap: 10px; }
-  .tag { font-family: var(--mono); font-size: 0.72rem; background: rgba(16,185,129,0.14); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); padding: 3px 9px; border-radius: 6px; }
-  .brand p { color: var(--muted); font-size: 0.78rem; margin-top: 4px; font-family: var(--mono); }
-  .status-pill { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px; background: #070c18; border: 1px solid rgba(148,163,184,0.22); font-size: 0.82rem; color: var(--emerald); }
+  body { font-family: 'Segoe UI',system-ui,sans-serif; background: radial-gradient(circle at 85% 0%,#111e38 0%,#050811 58%); color: var(--text); min-height: 100vh; padding: 20px 18px 60px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 24px; border-radius: 16px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 20px; }
+  .brand h1 { font-size: 1.42rem; display: flex; align-items: center; gap: 10px; }
+  .tag { font-family: var(--mono); font-size: 0.72rem; background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); padding: 3px 9px; border-radius: 6px; }
+  .brand p { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+  .status-pill { display: flex; align-items: center; gap: 10px; padding: 9px 15px; border-radius: 10px; background: #080d1a; border: 1px solid rgba(148,163,184,0.22); font-size: 0.82rem; color: var(--emerald); }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
   .dot.busy { background: var(--amber); animation: pulse 1s infinite; }
   @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
-  .control-bar { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin-bottom: 14px; }
-  input[type="text"] { width: 100%; padding: 12px 15px; border-radius: 10px; background: #090f1e; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem; outline: none; }
-  button, .btn-link { padding: 10px 15px; border-radius: 10px; border: none; font-weight: 600; font-size: 0.82rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .breadcrumb { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-radius: 12px; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); margin-bottom: 20px; }
+  .breadcrumb.active { display: flex; }
+  .launcher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .app-card { background: var(--panel); border: 1px solid rgba(148,163,184,0.18); border-radius: 18px; padding: 24px; cursor: pointer; transition: transform 0.18s, border-color 0.18s; display: flex; flex-direction: column; justify-content: space-between; }
+  .app-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+  .app-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 12px; }
+  .app-card h2 { font-size: 1.12rem; margin-bottom: 6px; color: #fff; }
+  .app-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+  .app-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.75rem; color: var(--cyan); padding-top: 10px; border-top: 1px solid rgba(148,163,184,0.12); }
+  .workspace { display: none; }
+  .workspace.active { display: block; }
+  .sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .sub-card { background: var(--panel); border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 20px; }
+  .sub-card h3 { font-size: 1rem; color: var(--cyan); margin-bottom: 8px; }
+  .sub-card p.desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+  input[type="text"], textarea, select { width: 100%; padding: 10px 13px; border-radius: 9px; background: #080e1c; border: 1px solid var(--border); color: var(--text); font-size: 0.88rem; outline: none; }
+  textarea { min-height: 95px; resize: vertical; font-family: var(--mono); font-size: 0.78rem; }
+  button, .btn-link { padding: 10px 15px; border-radius: 9px; border: none; font-weight: 600; font-size: 0.84rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary { background: linear-gradient(135deg,#0284c7,#2563eb); color: #fff; }
   .btn-emerald { background: linear-gradient(135deg,#059669,#10b981); color: #fff; }
-  .btn-ghost { background: rgba(148,163,184,0.12); color: var(--text); border: 1px solid rgba(148,163,184,0.22); }
-  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(148,163,184,0.16); }
-  .tabs, .tools-right { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .tab { padding: 7px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; background: transparent; color: var(--muted); }
-  .tab.active { background: rgba(56,189,248,0.16); color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); }
-  .drawer { display: none; background: var(--solid); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-  .drawer.open { display: block; }
-  .drawer h4 { font-size: 0.86rem; color: var(--cyan); margin-bottom: 10px; font-family: var(--mono); }
-  .kw-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .kw-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 8px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3); font-size: 0.8rem; }
-  .kw-pill button { padding: 0 4px; background: transparent; color: var(--rose); }
-  .hash-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 8px; font-family: var(--mono); font-size: 0.74rem; }
-  .hash-row { background: #060a14; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.14); word-break: break-all; }
-  .hash-row span { color: var(--emerald); display: block; font-weight: 700; margin-bottom: 2px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(380px,1fr)); gap: 15px; }
-  .timeline-list { display: flex; flex-direction: column; gap: 12px; border-left: 2px solid var(--cyan); padding-left: 18px; margin-left: 8px; }
-  .card { background: var(--panel); border: 1px solid rgba(148,163,184,0.18); border-radius: 14px; padding: 17px; display: flex; flex-direction: column; justify-content: space-between; }
-  .card.hot { border-color: rgba(244,63,94,0.55); box-shadow: 0 0 20px rgba(244,63,94,0.12); }
-  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+  .btn-purple { background: linear-gradient(135deg,#7c3aed,#a855f7); color: #fff; }
+  .btn-ghost { background: rgba(148,163,184,0.12); color: var(--text); border: 1px solid rgba(148,163,184,0.24); }
+  .btn-mini { padding: 5px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; background: rgba(56,189,248,0.12); color: var(--cyan); text-decoration: none; border: 1px solid rgba(56,189,248,0.25); }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 15px; }
+  .item-card { background: var(--panel); border: 1px solid rgba(148,163,184,0.18); border-radius: 14px; padding: 17px; display: flex; flex-direction: column; justify-content: space-between; }
+  .item-card.hot { border-color: rgba(244,63,94,0.55); }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
   .badge { font-family: var(--mono); font-size: 0.68rem; font-weight: 700; padding: 3px 7px; border-radius: 5px; }
-  .b-hot { background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.45); }
-  .b-crit { background: rgba(239,68,68,0.28); color: #fecaca; border: 1px solid #ef4444; }
+  .b-hot { background: rgba(244,63,94,0.18); color: #fda4af; }
+  .b-crit { background: rgba(239,68,68,0.28); color: #fecaca; }
   .b-src { background: rgba(56,189,248,0.14); color: var(--cyan); }
-  .b-mitre { background: rgba(168,85,247,0.16); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
-  .b-ev { background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
-  .card h3 { font-size: 0.98rem; line-height: 1.38; margin-bottom: 8px; color: #fff; }
-  .card p { font-size: 0.86rem; line-height: 1.54; color: #cbd5e1; margin-bottom: 10px; }
-  .ioc-box { background: #070c17; border: 1px solid rgba(148,163,184,0.15); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; font-family: var(--mono); font-size: 0.72rem; color: #fbbf24; word-break: break-all; }
-  .case-bar { display: grid; grid-template-columns: 115px 1fr auto; gap: 6px; margin-bottom: 10px; }
-  .case-bar input { padding: 6px 9px; font-size: 0.76rem; border-radius: 6px; font-family: var(--mono); }
+  .b-mitre { background: rgba(168,85,247,0.16); color: #d8b4fe; }
+  .b-ev { background: rgba(16,185,129,0.14); color: #6ee7b7; }
+  .item-card h4 { font-size: 0.96rem; line-height: 1.38; margin-bottom: 8px; color: #fff; }
+  .item-card p { font-size: 0.85rem; line-height: 1.5; color: #cbd5e1; margin-bottom: 10px; }
+  .ioc-box { background: #070c17; border: 1px solid rgba(148,163,184,0.15); border-radius: 8px; padding: 8px; margin-bottom: 10px; font-family: var(--mono); font-size: 0.72rem; color: #fbbf24; word-break: break-all; }
   .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 9px; border-top: 1px solid rgba(148,163,184,0.12); font-size: 0.74rem; color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 5px; }
-  .btn-mini { padding: 4px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; background: rgba(56,189,248,0.12); color: var(--cyan); text-decoration: none; border: 1px solid rgba(56,189,248,0.25); }
-  canvas { width: 100%; height: 480px; background: #060a14; border-radius: 12px; border: 1px solid var(--border); display: block; }
+  .out-box { background: #060a14; border: 1px solid rgba(148,163,184,0.2); border-radius: 10px; padding: 12px; margin-top: 10px; font-family: var(--mono); font-size: 0.76rem; color: #e2e8f0; white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
+  canvas { width: 100%; height: 450px; background: #060a14; border-radius: 12px; border: 1px solid var(--border); display: block; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>TOPIC-SCOUT <span class="tag">ENTERPRISE CTI &amp; FORENSICS v7.0</span></h1>
-      <p>Entity-Link Graph &bull; NVD CVSS + Abuse.ch &bull; PDF Parser &bull; Sealed PNG+HTML Vault &bull; Printable Case Dossiers</p>
+      <h1>TOPIC-SCOUT <span class="tag">PRODUCT SUITE v8.0</span></h1>
+      <p>Select an application workspace below — modular forensic, legal, academic &amp; CTI tools</p>
     </div>
     <div class="status-pill"><div id="statusDot" class="dot"></div><span id="statusText">Connecting...</span></div>
   </header>
-  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;">
-  <span style="font-family:monospace;font-size:0.75rem;color:#94a3b8;">OSINT Dorks:</span>
-  <button class="btn-mini" onclick="addDork('site:cisa.gov ')">site:cisa.gov</button>
-  <button class="btn-mini" onclick="addDork('site:github.com ')">site:github.com</button>
-  <button class="btn-mini" onclick="addDork('filetype:pdf ')">filetype:pdf</button>
-  <button class="btn-mini" onclick="addDork('site:arxiv.org ')">site:arxiv.org</button>
-  <select id="crawlDepth" style="background:#090f1e;color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:7px;padding:4px 8px;font-size:0.76rem;font-family:monospace;">
-    <option value="1">Crawl Depth 1 (Fast)</option>
-    <option value="2">Crawl Depth 2 (Subpages)</option>
-  </select>
-  <label class="btn-mini" style="cursor:pointer;background:rgba(16,185,129,0.16);color:#6ee7b7;border-color:rgba(16,185,129,0.4);">
-    &#128196; Forensic Convert &amp; Inspect Any File (.pdf/.docx/.xlsx/.pptx/.rtf/.eml/.zip/.png)
-    <input type="file" id="docUploadInput" style="display:none;" onchange="uploadDoc(this)">
-  </label>
-  <a href="/api/export.md" class="btn-mini">Export .MD</a>
-</div>
-<div class="control-bar">
-    <input type="text" id="queryInput" placeholder="Enter investigation query (20x Deep Search + PDF Reports + CVSS Enrichment + PNG/HTML Seal)...">
-    <button id="btnCustom" class="btn-primary" onclick="triggerCrawl(true)">Deep Crawl Query</button>
-    <button id="btnFull" class="btn-emerald" onclick="triggerCrawl(false)">Run Full Watchlist</button>
-  </div>
-  <div class="toolbar">
-    <div class="tabs">
-      <button class="tab active" onclick="setView('grid','all',this)">All (<span id="cAll">0</span>)</button>
-      <button class="tab" onclick="setView('grid','hot',this)">&#128293; Hot (<span id="cHot">0</span>)</button>
-      <button class="tab" onclick="setView('grid','ioc',this)">&#128737; IOCs/CVSS (<span id="cIoc">0</span>)</button>
-      <button class="tab" onclick="setView('timeline','all',this)">&#9201; Timeline</button>
-      <button class="tab" onclick="setView('graph','all',this)">&#128376; Entity-Link Graph</button>
+  <div id="breadcrumbBar" class="breadcrumb">
+    <div style="display:flex;align-items:center;gap:12px;font-weight:600;">
+      <button class="btn-ghost" onclick="openApp('home')">&larr; All Apps</button>
+      <span id="bcTitle" style="color:#38bdf8;">Workspace</span>
     </div>
-    <div class="tools-right">
-      <input type="text" id="localFilter" oninput="renderMain()" placeholder="Filter Case / CVE / text..." style="width:170px;padding:6px 10px;font-size:0.8rem;">
-      <button class="btn-ghost" onclick="toggleDrawer('kwDrawer')">Watchlist (<span id="cKw">0</span>)</button>
-      <button class="btn-ghost" onclick="toggleDrawer('hashDrawer')">SHA-256</button>
-      <button class="btn-ghost" onclick="openDossier()">Print Case Dossier</button>
-      <a href="/api/stix.json" class="btn-link btn-ghost">STIX 2.1</a>
-      <a href="/api/export.csv" class="btn-link btn-ghost">CSV</a>
+    <a href="https://github.com" target="_blank" class="btn-link btn-ghost">GitHub Repo &nearr;</a>
+  </div>
+  <div id="app-home" class="launcher-grid">
+    <div class="app-card" onclick="openApp('search')">
+      <div><div class="app-icon" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#127760;</div><h2>1. Deep Web &amp; OSINT Search</h2><p>20x multi-engine search, OSINT dork builders, recursive Depth-2 subpage crawler, and YouTube transcript miner.</p></div>
+      <div class="app-meta"><span>WATCHLIST: <b id="mKw">5</b> QUERIES</span><span>OPEN APP &rarr;</span></div>
+    </div>
+    <div class="app-card" onclick="openApp('forensics')">
+      <div><div class="app-icon" style="background:rgba(168,85,247,0.16);color:#c084fc;">&#128300;</div><h2>2. Document Forensics Lab</h2><p>MD5–SHA512 multi-hashing, magic-byte spoof detection, Shannon entropy, author/EXIF tamper audit, and macro scanner.</p></div>
+      <div class="app-meta"><span>SEALED DOCS: <b id="mDocs">0</b></span><span>OPEN APP &rarr;</span></div>
+    </div>
+    <div class="app-card" onclick="openApp('converter')">
+      <div><div class="app-icon" style="background:rgba(16,185,129,0.16);color:#34d399;">&#128196;</div><h2>3. Universal Format Converter</h2><p>Convert PDF, Word, Excel, PowerPoint, RTF, EML, ZIP, and images (RapidOCR) into clean Markdown and 3-line briefs.</p></div>
+      <div class="app-meta"><span>12+ FORMATS + OCR</span><span>OPEN APP &rarr;</span></div>
+    </div>
+    <div class="app-card" onclick="openApp('radar')">
+      <div><div class="app-icon" style="background:rgba(244,63,94,0.16);color:#fb7185;">&#128225;</div><h2>4. Live Threat &amp; CVE Radar</h2><p>Real-time intelligence feed with NVD CVSS v3.1 scores, CISA KEV alerts, Hot Topic ranking, and chronological timeline.</p></div>
+      <div class="app-meta"><span>ALERTS: <b id="mAll">0</b> (<b id="mHot">0</b> HOT)</span><span>OPEN APP &rarr;</span></div>
+    </div>
+    <div class="app-card" onclick="openApp('graph')">
+      <div><div class="app-icon" style="background:rgba(245,158,11,0.16);color:#fbbf24;">&#128376;</div><h2>5. Visual Entity-Link Graph</h2><p>Interactive node-and-edge network linking shared CVEs, defanged IPs, MITRE ATT&amp;CK techniques, and STIX 2.1 bundles.</p></div>
+      <div class="app-meta"><span>IOC ITEMS: <b id="mIoc">0</b></span><span>OPEN APP &rarr;</span></div>
+    </div>
+    <div class="app-card" onclick="openApp('dossiers')">
+      <div><div class="app-icon" style="background:rgba(99,102,241,0.18);color:#818cf8;">&#128193;</div><h2>6. Case Dossiers &amp; Custody</h2><p>Assign Case IDs, log investigator notes, inspect SHA-256 chain-of-custody, and print court-ready PNG/HTML dossiers.</p></div>
+      <div class="app-meta"><span>ACTIVE CASES: <b id="mCase">0</b></span><span>OPEN APP &rarr;</span></div>
+    </div>
+    <div class="app-card" onclick="openApp('prostudio')">
+      <div><div class="app-icon" style="background:rgba(20,184,166,0.16);color:#2dd4bf;">&#9878;</div><h2>7. Legal, Academic &amp; SecOps Studio</h2><p>Automated PII Redactor, Side-by-Side Document Diff, Cross-Vault "Ask Your Evidence" Q&amp;A, and Citation/Sigma Generator.</p></div>
+      <div class="app-meta"><span>4 PRO TOOLS READY</span><span>OPEN APP &rarr;</span></div>
     </div>
   </div>
-  <div id="kwDrawer" class="drawer"><h4>// PERMANENT WATCHLIST (keywords.json)</h4><div id="kwList" class="kw-list"></div><div style="display:flex;gap:8px;max-width:540px;"><input type="text" id="newKwInput" placeholder="Add new search term..."><button class="btn-primary" onclick="addKeyword()">Add</button></div></div>
-  <div id="hashDrawer" class="drawer"><h4>// CHAIN-OF-CUSTODY LIVE SHA-256 CHECKSUMS</h4><div id="hashGrid" class="hash-grid"></div></div>
-  <div id="mainContainer"></div>
+  <div id="app-search" class="workspace">
+    <div class="sub-grid">
+      <div class="sub-card">
+        <h3>&#128269; 20x Deep Search &amp; OSINT Dork Studio</h3>
+        <p class="desc">Search 20 web &amp; news sources, paste a direct URL/PDF/YouTube talk, or apply one-click precision OSINT dorks.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <button class="btn-mini" onclick="addDork('site:cisa.gov ')">site:cisa.gov</button>
+          <button class="btn-mini" onclick="addDork('site:github.com ')">site:github.com</button>
+          <button class="btn-mini" onclick="addDork('filetype:pdf ')">filetype:pdf</button>
+          <button class="btn-mini" onclick="addDork('site:arxiv.org ')">site:arxiv.org</button>
+        </div>
+        <input type="text" id="queryInput" placeholder="Enter query or paste YouTube / PDF / web URL..." style="margin-bottom:10px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="crawlDepth" style="width:auto;"><option value="1">Depth 1 (Fast)</option><option value="2">Depth 2 (Subpages)</option></select>
+          <button id="btnCustom" class="btn-primary" onclick="triggerCrawl(true)">Deep Crawl Query</button>
+          <button id="btnFull" class="btn-emerald" onclick="triggerCrawl(false)">Run Full Watchlist</button>
+        </div>
+      </div>
+      <div class="sub-card">
+        <h3>&#128203; Automated Watchlist Manager (keywords.json)</h3>
+        <p class="desc">Keywords saved here run automatically every 4 hours via Windows Task Scheduler and push to GitHub.</p>
+        <div id="kwList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="newKwInput" placeholder="Add permanent keyword...">
+          <button class="btn-primary" onclick="addKeyword()">Add</button>
+        </div>
+      </div>
+    </div>
+    <div id="searchRecentGrid" class="cards-grid"></div>
+  </div>
+
+  <div id="app-forensics" class="workspace">
+    <div class="sub-grid">
+      <div class="sub-card">
+        <h3>&#128300; Forensic File Dropzone &amp; Tamper Audit</h3>
+        <p class="desc">Upload any file to compute MD5–SHA512, detect magic-byte spoofing, score Shannon entropy, and scan for PDF JS or VBA macros.</p>
+        <label class="btn-purple" style="cursor:pointer;">&#128270; Select File for Deep Forensic Analysis<input type="file" style="display:none;" onchange="uploadDoc(this)"></label>
+      </div>
+      <div class="sub-card">
+        <h3>&#128274; Chain-of-Custody SHA-256 Integrity Ledger</h3>
+        <p class="desc">Live cryptographic hashes of your forensic scripts, evidence manifests, and repository ledgers.</p>
+        <div id="hashGrid" style="font-family:var(--mono);font-size:0.74rem;color:#6ee7b7;line-height:1.6;"></div>
+      </div>
+    </div>
+    <div id="forensicDocsGrid" class="cards-grid"></div>
+  </div>
+
+  <div id="app-converter" class="workspace">
+    <div class="sub-grid">
+      <div class="sub-card">
+        <h3>&#128196; Office, PDF, Archive &amp; Email Converter</h3>
+        <p class="desc">Converts .pdf, .docx, .xlsx, .pptx, .rtf, .eml, .csv, .html, and .zip files into clean Markdown with tables and 3-line briefs.</p>
+        <label class="btn-emerald" style="cursor:pointer;">&#128194; Convert Document to Markdown<input type="file" accept=".pdf,.docx,.xlsx,.pptx,.rtf,.eml,.csv,.html,.zip,.txt" style="display:none;" onchange="uploadDoc(this)"></label>
+      </div>
+      <div class="sub-card">
+        <h3>&#128444; Screenshot &amp; Image Text OCR (RapidOCR)</h3>
+        <p class="desc">Extracts embedded text, IP addresses, and commands from .png, .jpg, and .webp images automatically.</p>
+        <label class="btn-primary" style="cursor:pointer;">&#128247; Extract Text from Image (OCR)<input type="file" accept=".png,.jpg,.jpeg,.webp,.bmp" style="display:none;" onchange="uploadDoc(this)"></label>
+      </div>
+    </div>
+    <div id="converterDocsGrid" class="cards-grid"></div>
+  </div>
+
+  <div id="app-radar" class="workspace">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;">
+      <button class="btn-primary" onclick="setRadarMode('all')">All Alerts</button>
+      <button class="btn-ghost" onclick="setRadarMode('hot')">&#128293; Hot Topics Only</button>
+      <button class="btn-ghost" onclick="setRadarMode('timeline')">&#9201; Chronological Timeline</button>
+      <input type="text" id="radarFilter" oninput="renderRadar()" placeholder="Filter headlines, CVEs, or summaries..." style="max-width:280px;">
+      <a href="/api/export.md" class="btn-link btn-ghost">Download .MD</a>
+    </div>
+    <div id="radarGrid" class="cards-grid"></div>
+  </div>
+  <div id="app-graph" class="workspace">
+    <div class="sub-card" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <h3>&#128376; Interactive Threat &amp; Entity Relationship Graph</h3>
+        <a href="/api/stix.json" class="btn-link btn-primary">Export STIX 2.1 Bundle</a>
+      </div>
+      <canvas id="netCanvas" width="1180" height="450"></canvas>
+      <p style="color:#94a3b8;font-size:0.78rem;margin-top:8px;font-family:monospace;">Legend: Blue = Alert | Rose = Hot Alert | Purple = CVE | Amber = Defanged IP | Emerald = Case ID / MITRE</p>
+    </div>
+  </div>
+
+  <div id="app-dossiers" class="workspace">
+    <div class="sub-grid">
+      <div class="sub-card">
+        <h3>&#128424; Court-Ready Printable Case Dossier</h3>
+        <p class="desc">Compile all sealed PNG captures, SHA-256 hashes, IOCs, and investigator notes under a Case ID into a standalone printable report.</p>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="dossierCaseInput" value="ALL" placeholder="Enter CASE-ID or ALL">
+          <button class="btn-primary" onclick="window.open('/api/dossier?case='+encodeURIComponent(document.getElementById('dossierCaseInput').value||'ALL'),'_blank')">Generate Dossier</button>
+          <a href="/api/export.csv" class="btn-link btn-ghost">Export CSV</a>
+        </div>
+      </div>
+    </div>
+    <div id="dossiersGrid" class="cards-grid"></div>
+  </div>
+
+  <div id="app-prostudio" class="workspace">
+    <div class="sub-grid">
+      <div class="sub-card">
+        <h3>&#128373; Automated PII Redactor (Attorneys &amp; Compliance)</h3>
+        <p class="desc">Automatically strips emails, SSNs, phone numbers, IPv4 addresses, IBANs, and card numbers into [REDACTED] tags.</p>
+        <textarea id="piiInput" placeholder="Paste sensitive contract, email, or log text here..."></textarea>
+        <button class="btn-primary" style="margin-top:8px;" onclick="runPii()">Redact Sensitive PII</button>
+        <div id="piiOut" class="out-box" style="display:none;"></div>
+      </div>
+      <div class="sub-card">
+        <h3>&#128209; Side-by-Side Document Diff Comparator</h3>
+        <p class="desc">Compare two versions of a contract, policy, or script to detect exact added/removed lines and similarity %.</p>
+        <textarea id="diffA" placeholder="Paste Version A text..." style="min-height:65px;margin-bottom:6px;"></textarea>
+        <textarea id="diffB" placeholder="Paste Version B text..." style="min-height:65px;"></textarea>
+        <button class="btn-emerald" style="margin-top:8px;" onclick="runDiff()">Compare Versions</button>
+        <div id="diffOut" class="out-box" style="display:none;"></div>
+      </div>
+      <div class="sub-card">
+        <h3>&#129504; Cross-Vault "Ask Your Evidence" Q&amp;A</h3>
+        <p class="desc">Ask a natural-language question across all saved alerts and documents with exact [Evidence ID] citations.</p>
+        <input type="text" id="askInput" placeholder="e.g. Which firewall vulnerabilities have CVSS above 9?" style="margin-bottom:8px;">
+        <button class="btn-purple" onclick="runAsk()">Query Evidence Vault</button>
+        <div id="askOut" class="out-box" style="display:none;"></div>
+      </div>
+      <div class="sub-card">
+        <h3>&#128218; Auto-Citation (APA/BibTeX) &amp; Sigma/YARA Rules</h3>
+        <p class="desc">Select any alert in your repository to generate academic citations and ready-to-deploy SIEM/YARA detection rules.</p>
+        <select id="citeSelect" style="margin-bottom:8px;"></select>
+        <button class="btn-primary" onclick="runCiteSigma()">Generate Citations &amp; Detection Rules</button>
+        <div id="citeOut" class="out-box" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
 </div>
 <script>
-let ALL_ALERTS = [], KEYWORDS = [], GRAPH_DATA = {nodes:[],edges:[]}, VIEW_MODE = 'grid', FILTER_MODE = 'all';
-function toggleDrawer(id) { document.getElementById(id).classList.toggle('open'); }
-function setView(v, f, el) { VIEW_MODE = v; FILTER_MODE = f; document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); renderMain(); }
-function hasIoc(a) { const i = a.iocs || {}; return (i.cves&&i.cves.length)||(i.ips&&i.ips.length)||(i.hashes&&i.hashes.length)||(i.wallets&&i.wallets.length); }
-function openDossier() { const c = prompt("Enter Case ID to generate printable court-ready dossier (or leave as ALL):", "ALL"); if (c) window.open('/api/dossier?case=' + encodeURIComponent(c.trim()), '_blank'); }
+let ALL_ALERTS = [], KEYWORDS = [], GRAPH_DATA = {nodes:[],edges:[]}, RADAR_MODE = 'all';
+const APP_NAMES = { search: '1. Deep Web & OSINT Search', forensics: '2. Document Forensics Lab', converter: '3. Universal Format Converter', radar: '4. Live Threat & CVE Radar', graph: '5. Visual Entity-Link Graph', dossiers: '6. Case Dossiers & Custody', prostudio: '7. Legal, Academic & SecOps Studio' };
+
+function openApp(appId) {
+  document.getElementById('app-home').style.display = (appId === 'home') ? 'grid' : 'none';
+  document.querySelectorAll('.workspace').forEach(w => w.classList.remove('active'));
+  const bc = document.getElementById('breadcrumbBar');
+  if (appId === 'home') { bc.classList.remove('active'); }
+  else {
+    bc.classList.add('active');
+    document.getElementById('bcTitle').textContent = APP_NAMES[appId] || appId;
+    const el = document.getElementById('app-' + appId);
+    if (el) el.classList.add('active');
+    if (appId === 'graph') drawGraph();
+  }
+}
+
+function addDork(p) { const i = document.getElementById('queryInput'); i.value = p + i.value; i.focus(); }
+function setRadarMode(m) { RADAR_MODE = m; renderRadar(); }
+function hasIoc(a) { const i = a.iocs || {}; return (i.cves&&i.cves.length)||(i.ips&&i.ips.length)||(i.hashes&&i.hashes.length); }
+
+function cardHTML(a, idx, showCaseControls) {
+  const ev = a.evidence || {}, en = a.enrichment || {}, iocs = a.iocs || {};
+  const iocParts = [];
+  if (iocs.cves && iocs.cves.length) iocParts.push('CVEs: ' + iocs.cves.join(', '));
+  if (iocs.ips && iocs.ips.length) iocParts.push('IPs: ' + iocs.ips.join(', '));
+  return `<div class="item-card ${a.hot?'hot':''}"><div>
+    <div class="badges">${a.hot?'<span class="badge b-hot">&#128293; HOT</span>':''}${en.max_cvss>0?`<span class="badge b-crit">CVSS ${en.max_cvss}</span>`:''}<span class="badge b-src">${a.source||'Intel'}</span>${ev.evidence_id?`<span class="badge b-ev">${ev.evidence_id}</span>`:''}${(a.mitre||[]).slice(0,2).map(m=>`<span class="badge b-mitre">${m}</span>`).join('')}</div>
+    <h4>${a.title}</h4><p>${a.summary}</p>
+    ${iocParts.length?`<div class="ioc-box">${iocParts.join(' | ')}</div>`:''}
+    ${showCaseControls?`<div style="display:grid;grid-template-columns:110px 1fr auto;gap:5px;margin-bottom:8px;"><input type="text" id="cid_${idx}" value="${a.case_id||'UNASSIGNED'}" style="padding:5px;font-size:0.75rem;"><input type="text" id="note_${idx}" value="${a.notes||''}" placeholder="Notes..." style="padding:5px;font-size:0.75rem;"><button class="btn-mini" onclick="saveCase(${idx},this)">Save</button></div>`:''}
+  </div><div class="card-foot"><span>${ev.utc_acquired||a.timestamp||''}</span><div style="display:flex;gap:5px;">
+    ${a.doc_forensics?`<a href="/api/forensic_report?idx=${idx}" target="_blank" class="btn-mini">Forensic Lab</a>`:''}
+    ${ev.png_file?`<a href="/vault/${ev.png_file}" target="_blank" class="btn-mini">PNG Seal</a>`:''}
+    <button class="btn-mini" onclick="copyBrief(${idx},this)">Copy 3-Line</button>
+    <a href="${a.url}" target="_blank" class="btn-mini">Open &rarr;</a>
+  </div></div></div>`;
+}
 
 function copyBrief(idx, btn) {
-  const a = ALL_ALERTS[idx], ev = a.evidence || {};
-  navigator.clipboard.writeText(`[CASE: ${a.case_id||'UNASSIGNED'} | EVIDENCE: ${ev.evidence_id||'N/A'} | UTC: ${ev.utc_acquired||''}]\nTopic: ${a.title} (${a.source})\nLink: ${a.url}\nWhat happened: ${a.summary}`);
-  btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy Brief', 1400);
+  const a = ALL_ALERTS[idx];
+  navigator.clipboard.writeText(`Topic: ${a.title} (${a.source})\nLink: ${a.url}\nWhat happened: ${a.summary}`);
+  btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy 3-Line', 1300);
 }
 
 async function saveCase(idx, btn) {
@@ -128,61 +289,95 @@ async function saveCase(idx, btn) {
   btn.textContent = 'Saved'; setTimeout(() => btn.textContent = 'Save', 1200);
 }
 
+function renderRadar() {
+  const q = (document.getElementById('radarFilter').value || '').toLowerCase();
+  let list = ALL_ALERTS.filter(a => (RADAR_MODE !== 'hot' || a.hot) && (!q || JSON.stringify(a).toLowerCase().includes(q)));
+  if (RADAR_MODE === 'timeline') list = [...list].sort((a,b) => ((b.evidence||{}).utc_acquired||'').localeCompare((a.evidence||{}).utc_acquired||''));
+  document.getElementById('radarGrid').innerHTML = list.map(a => cardHTML(a, ALL_ALERTS.indexOf(a), false)).join('');
+}
+
 function drawGraph() {
-  const box = document.getElementById('mainContainer');
-  box.innerHTML = '<canvas id="netCanvas" width="1220" height="480"></canvas><p style="color:#94a3b8;font-size:0.78rem;margin-top:8px;font-family:monospace;">Legend: Blue = Alert | Rose = Hot Alert | Purple = CVE | Amber = Defanged IP | Emerald = Case ID / MITRE</p>';
-  const cvs = document.getElementById('netCanvas'), ctx = cvs.getContext('2d');
-  const nodes = GRAPH_DATA.nodes || [], edges = GRAPH_DATA.edges || [];
+  const cvs = document.getElementById('netCanvas'); if (!cvs) return;
+  const ctx = cvs.getContext('2d'), nodes = GRAPH_DATA.nodes || [], edges = GRAPH_DATA.edges || [];
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
   if (!nodes.length) { ctx.fillStyle = '#94a3b8'; ctx.fillText('Run a crawl to populate entity relationships.', 30, 50); return; }
   const pos = {};
-  nodes.forEach((n, i) => {
-    const angle = (i / nodes.length) * Math.PI * 2;
-    const r = n.type === 'alert' ? 195 : 105;
-    pos[n.id] = { x: 610 + Math.cos(angle) * (r * 2.1), y: 240 + Math.sin(angle) * r, n };
-  });
-  ctx.strokeStyle = 'rgba(56,189,248,0.22)'; ctx.lineWidth = 1;
+  nodes.forEach((n, i) => { const ang = (i / nodes.length) * Math.PI * 2, r = n.type === 'alert' ? 185 : 95; pos[n.id] = { x: 590 + Math.cos(ang)*(r*2.1), y: 230 + Math.sin(ang)*r, n }; });
+  ctx.strokeStyle = 'rgba(56,189,248,0.22)';
   edges.forEach(e => { if (pos[e.source] && pos[e.target]) { ctx.beginPath(); ctx.moveTo(pos[e.source].x, pos[e.source].y); ctx.lineTo(pos[e.target].x, pos[e.target].y); ctx.stroke(); } });
   Object.values(pos).forEach(({x, y, n}) => {
     ctx.beginPath(); ctx.arc(x, y, n.type === 'alert' ? 7 : 5, 0, Math.PI * 2);
     ctx.fillStyle = n.hot ? '#f43f5e' : (n.type === 'cve' ? '#a855f7' : (n.type === 'ip' ? '#f59e0b' : (n.type === 'alert' ? '#38bdf8' : '#10b981')));
-    ctx.fill();
-    ctx.fillStyle = '#e2e8f0'; ctx.font = '11px Consolas, monospace';
-    ctx.fillText(n.label, x + 9, y + 4);
+    ctx.fill(); ctx.fillStyle = '#e2e8f0'; ctx.font = '11px Consolas, monospace'; ctx.fillText(n.label, x + 9, y + 4);
   });
 }
 
-function renderMain() {
-  if (VIEW_MODE === 'graph') { drawGraph(); return; }
-  const q = document.getElementById('localFilter').value.toLowerCase();
-  let filtered = ALL_ALERTS.filter(a => {
-    if (FILTER_MODE === 'hot' && !a.hot) return false;
-    if (FILTER_MODE === 'ioc' && !hasIoc(a)) return false;
-    return !q || JSON.stringify(a).toLowerCase().includes(q);
-  });
-  if (VIEW_MODE === 'timeline') {
-    filtered = [...filtered].sort((a, b) => ((b.evidence||{}).utc_acquired||b.timestamp||'').localeCompare((a.evidence||{}).utc_acquired||a.timestamp||''));
-  }
-  const box = document.getElementById('mainContainer');
-  box.innerHTML = `<div class="${VIEW_MODE === 'timeline' ? 'timeline-list' : 'grid'}">` + filtered.map(a => {
-    const idx = ALL_ALERTS.indexOf(a), ev = a.evidence || {}, iocs = a.iocs || {}, en = a.enrichment || {};
-    const iocParts = [];
-    if (iocs.cves && iocs.cves.length) iocParts.push('CVEs: ' + iocs.cves.map(c => en.cve_scores && en.cve_scores[c] ? `${c} [${en.cve_scores[c]}]` : c).join(', '));
-    if (iocs.ips && iocs.ips.length) iocParts.push('IPs: ' + iocs.ips.join(', '));
-    if (iocs.hashes && iocs.hashes.length) iocParts.push('SHA256: ' + iocs.hashes.join(', '));
-    if (en.malware_tags && en.malware_tags.length) iocParts.push('MalwareBazaar: ' + en.malware_tags.join(', '));
-    return `<div class="card ${a.hot ? 'hot' : ''}"><div>
-      <div class="badges">${a.hot ? '<span class="badge b-hot">&#128293; HOT</span>' : ''}${en.max_cvss > 0 ? `<span class="badge b-crit">CVSS ${en.max_cvss} ${en.severity}</span>` : ''}<span class="badge b-src">${a.source || 'Intel'}</span>${ev.evidence_id ? `<span class="badge b-ev">${ev.evidence_id}</span>` : ''}${(a.mitre||[]).map(m => `<span class="badge b-mitre">${m}</span>`).join('')}</div>
-      <h3>${a.title}</h3><p>${a.summary}</p>
-      ${iocParts.length ? `<div class="ioc-box">${iocParts.join(' | ')}</div>` : ''}
-      <div class="case-bar"><input type="text" id="cid_${idx}" value="${a.case_id || 'UNASSIGNED'}"><input type="text" id="note_${idx}" value="${a.notes || ''}" placeholder="Investigator notes..."><button class="btn-mini" onclick="saveCase(${idx}, this)">Save</button></div>
-    </div><div class="card-foot"><span>${ev.utc_acquired || a.timestamp || ''}</span><div class="actions">${ev.png_file ? `<a href="/vault/${ev.png_file}" target="_blank" class="btn-mini">PNG Seal</a>` : ''}${a.doc_forensics ? `<a href="/api/forensic_report?idx=${idx}" target="_blank" class="btn-mini" style="background:rgba(168,85,247,0.2);color:#e9d5ff;border-color:rgba(168,85,247,0.45);">Forensic Lab (${(a.doc_forensics.risk_flags||[]).length} Flags)</a>` : ''}<button class="btn-mini" onclick="copyBrief(${idx}, this)">Copy Brief</button><a href="${a.url}" target="_blank" class="btn-mini">Source &rarr;</a></div></div></div>`;
-  }).join('') + '</div>';
-}
-
-function renderKeywords() { document.getElementById('cKw').textContent = KEYWORDS.length; document.getElementById('kwList').innerHTML = KEYWORDS.map((k, i) => `<span class="kw-pill">${k}<button onclick="removeKeyword(${i})">&times;</button></span>`).join(''); }
-async function saveKeywords(list) { KEYWORDS = (await (await fetch('/api/keywords', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({keywords: list}) })).json()).keywords || []; renderKeywords(); }
+async function saveKeywords(list) { KEYWORDS = (await (await fetch('/api/keywords', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({keywords: list}) })).json()).keywords || []; renderAll(); }
 function addKeyword() { const i = document.getElementById('newKwInput'); if (i.value.trim()) { saveKeywords([...KEYWORDS, i.value.trim()]); i.value = ''; } }
 function removeKeyword(idx) { saveKeywords(KEYWORDS.filter((_, i) => i !== idx)); }
+
+async function triggerCrawl(useInput) {
+  const q = useInput ? document.getElementById('queryInput').value.trim() : '';
+  const depth = parseInt(document.getElementById('crawlDepth').value || '1');
+  await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: q, depth: depth}) });
+  fetchFeed();
+}
+
+async function uploadDoc(inp) {
+  if (!inp.files || !inp.files[0]) return;
+  const f = inp.files[0];
+  document.getElementById('statusText').textContent = 'Converting & sealing ' + f.name + '...';
+  const reader = new FileReader();
+  reader.onload = async () => {
+    await fetch('/api/upload', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({filename: f.name, data_b64: reader.result.split(',')[1]}) });
+    inp.value = ''; fetchFeed();
+  };
+  reader.readAsDataURL(f);
+}
+
+async function runPii() {
+  const res = await (await fetch('/api/redact', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: document.getElementById('piiInput').value}) })).json();
+  const box = document.getElementById('piiOut'); box.style.display = 'block';
+  box.textContent = `Redacted ${res.total_redacted} items (${JSON.stringify(res.redaction_counts)}):\n\n${res.redacted_text}`;
+}
+
+async function runDiff() {
+  const res = await (await fetch('/api/diff', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text_a: document.getElementById('diffA').value, text_b: document.getElementById('diffB').value}) })).json();
+  const box = document.getElementById('diffOut'); box.style.display = 'block';
+  box.textContent = `Similarity: ${res.similarity_pct}% | +${res.added_lines} added / -${res.removed_lines} removed\n\n${res.unified_diff || 'No differences found.'}`;
+}
+
+async function runAsk() {
+  const box = document.getElementById('askOut'); box.style.display = 'block'; box.textContent = 'Querying sealed evidence vault...';
+  const res = await (await fetch('/api/ask', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: document.getElementById('askInput').value}) })).json();
+  box.textContent = res.answer + '\n\nCited Sources:\n' + (res.sources||[]).map(s => `- [${s.id}] ${s.title}`).join('\n');
+}
+
+async function runCiteSigma() {
+  const idx = parseInt(document.getElementById('citeSelect').value || '0');
+  const res = await (await fetch('/api/cite_sigma', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({index: idx}) })).json();
+  const box = document.getElementById('citeOut'); box.style.display = 'block';
+  box.textContent = `=== APA 7TH ===\n${res.apa}\n\n=== BIBTEX ===\n${res.bibtex}\n\n=== SIGMA SIEM RULE ===\n${res.sigma}\n\n=== YARA RULE ===\n${res.yara}`;
+}
+
+function renderAll() {
+  const docs = ALL_ALERTS.filter(a => a.doc_forensics);
+  document.getElementById('mKw').textContent = KEYWORDS.length;
+  document.getElementById('mDocs').textContent = docs.length;
+  document.getElementById('mAll').textContent = ALL_ALERTS.length;
+  document.getElementById('mHot').textContent = ALL_ALERTS.filter(a => a.hot).length;
+  document.getElementById('mIoc').textContent = ALL_ALERTS.filter(hasIoc).length;
+  document.getElementById('mCase').textContent = ALL_ALERTS.filter(a => a.case_id && a.case_id !== 'UNASSIGNED').length;
+  document.getElementById('kwList').innerHTML = KEYWORDS.map((k, i) => `<span style="background:rgba(56,189,248,0.14);padding:4px 10px;border-radius:7px;font-size:0.8rem;">${k} <b style="color:#f43f5e;cursor:pointer;" onclick="removeKeyword(${i})">&times;</b></span>`).join('');
+  document.getElementById('searchRecentGrid').innerHTML = ALL_ALERTS.slice(0, 6).map((a, i) => cardHTML(a, i, false)).join('');
+  const docCards = docs.map(a => cardHTML(a, ALL_ALERTS.indexOf(a), false)).join('');
+  document.getElementById('forensicDocsGrid').innerHTML = docCards;
+  document.getElementById('converterDocsGrid').innerHTML = docCards;
+  document.getElementById('dossiersGrid').innerHTML = ALL_ALERTS.slice(0, 20).map((a, i) => cardHTML(a, i, true)).join('');
+  const sel = document.getElementById('citeSelect');
+  if (sel && sel.options.length !== ALL_ALERTS.length) sel.innerHTML = ALL_ALERTS.map((a, i) => `<option value="${i}">${a.title.slice(0, 75)}</option>`).join('');
+  renderRadar();
+}
 
 async function fetchFeed() {
   try {
@@ -193,34 +388,11 @@ async function fetchFeed() {
     document.getElementById('btnCustom').disabled = data.state.running;
     document.getElementById('btnFull').disabled = data.state.running;
     ALL_ALERTS = data.alerts || []; KEYWORDS = data.keywords || []; GRAPH_DATA = data.graph || {nodes:[],edges:[]};
-    document.getElementById('cAll').textContent = ALL_ALERTS.length;
-    document.getElementById('cHot').textContent = ALL_ALERTS.filter(a => a.hot).length;
-    document.getElementById('cIoc').textContent = ALL_ALERTS.filter(hasIoc).length;
-    document.getElementById('hashGrid').innerHTML = Object.entries(data.integrity || {}).map(([f, h]) => `<div class="hash-row"><span>${f}</span>${h}</div>`).join('');
-    renderKeywords(); renderMain();
+    document.getElementById('hashGrid').innerHTML = Object.entries(data.integrity || {}).map(([f, h]) => `<div><b>${f}:</b> ${h}</div>`).join('');
+    renderAll();
   } catch (e) {}
 }
-async function triggerCrawl(useInput) {
-  const q = useInput ? document.getElementById('queryInput').value.trim() : '';
-  await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: q, depth: parseInt(document.getElementById("crawlDepth").value||"1")}) });
-  fetchFeed();
-}
-function addDork(prefix) { const inp = document.getElementById('queryInput'); inp.value = prefix + inp.value; inp.focus(); }
-async function uploadDoc(inp) {
-  if (!inp.files || !inp.files[0]) return;
-  const f = inp.files[0];
-  document.getElementById('statusText').textContent = 'Converting & sealing ' + f.name + '...';
-  const reader = new FileReader();
-  reader.onload = async () => {
-    const b64 = reader.result.split(',')[1];
-    await fetch('/api/upload', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({filename: f.name, data_b64: b64}) });
-    inp.value = ''; fetchFeed();
-  };
-  reader.readAsDataURL(f);
-}
-fetchFeed(); setInterval(fetchFeed, 3500);
+fetchFeed(); setInterval(fetchFeed, 4000);
 </script>
 </body>
 </html>
-
-
