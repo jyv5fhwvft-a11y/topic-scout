@@ -6,8 +6,17 @@ from pygments import highlight
 from pygments.lexers import get_lexer_for_filename, TextLexer
 from pygments.formatters import HtmlFormatter
 from PIL import Image, ImageDraw
-import pillow_heif, rawpy
-pillow_heif.register_heif_opener()
+try:
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+    HAS_HEIF = True
+except Exception:
+    HAS_HEIF = False
+try:
+    import rawpy
+    HAS_RAWPY = True
+except Exception:
+    HAS_RAWPY = False
 from docx import Document as DocxDocument
 import openpyxl
 from reportlab.lib.pagesizes import letter
@@ -190,7 +199,7 @@ def convert_any_file(filename, raw_bytes, target_ext):
             fmt = "JPEG" if target_ext in (".jpg", ".jpeg") else target_ext.lstrip(".").upper()
             im.save(buf, format=fmt); out_bytes = buf.getvalue()
 
-        elif src_ext in RAW_EXTS:
+        elif src_ext in RAW_EXTS and HAS_RAWPY:
             with rawpy.imread(src_path) as rp:
                 rgb = rp.postprocess()
             im = Image.fromarray(rgb)
@@ -206,6 +215,14 @@ def convert_any_file(filename, raw_bytes, target_ext):
                 fmt = "JPEG" if tgt in (".jpg", ".jpeg") else ("TIFF" if tgt == ".tif" else tgt.lstrip(".").upper())
                 im.save(buf, format=fmt); out_bytes = buf.getvalue()
                 target_ext = tgt
+
+        elif src_ext in {".heic", ".heif"} and not HAS_HEIF:
+            ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+            tgt = target_ext if target_ext in {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff"} else ".jpg"
+            out_path = os.path.join(tmp, "heif_out" + tgt)
+            subprocess.run([ffmpeg_exe, "-y", "-i", src_path, out_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            out_bytes = open(out_path, "rb").read()
+            target_ext = tgt
 
         elif src_ext in IMAGE_EXTS:
             if target_ext == ".txt":
@@ -252,5 +269,6 @@ def convert_any_file(filename, raw_bytes, target_ext):
     out_name = f"{base_name}_converted{target_ext}"
     open(os.path.join(OUT_DIR, out_name), "wb").write(out_bytes)
     return {"output_filename": out_name, "download_url": f"/converted/{out_name}", "size_bytes": len(out_bytes), "sha256": hashlib.sha256(out_bytes).hexdigest()}
+
 
 

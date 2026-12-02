@@ -1,7 +1,10 @@
 ﻿import csv, io, json, os, re, sqlite3, struct, tempfile, zipfile
 from bs4 import BeautifulSoup
 from PIL import Image, ImageDraw
-import pillow_avif
+try:
+    import pillow_avif
+except Exception:
+    pass
 import openpyxl, pefile, py7zr, dbfread, mobi, trimesh, ezdxf, pycdlib
 from fontTools.ttLib import TTFont
 from psd_tools import PSDImage
@@ -200,3 +203,4 @@ def convert_pro_format(src_path, filename, raw_bytes, src_ext, target_ext, img_e
     if target_ext == ".pdf": return text_to_pdf_fn(info_json)
     if target_ext == ".docx": return text_to_docx_fn(info_json)
     return info_json.encode("utf-8")
+
