@@ -1,7 +1,11 @@
-﻿import csv, datetime, hashlib, io, json, os, re, subprocess, tarfile, tempfile, zipfile
-import yaml, xmltodict, markdown as md_lib, pdfplumber
-from PIL import ImageDraw
-from PIL import Image
+﻿import configparser, csv, datetime, email, hashlib, html, io, json, os, re, subprocess, tarfile, tempfile, tomllib, zipfile
+import yaml, xmltodict, tomli_w, markdown as md_lib, pdfplumber
+from bs4 import BeautifulSoup
+from ebooklib import epub
+from pygments import highlight
+from pygments.lexers import get_lexer_for_filename, TextLexer
+from pygments.formatters import HtmlFormatter
+from PIL import Image, ImageDraw
 from docx import Document as DocxDocument
 import openpyxl
 from reportlab.lib.pagesizes import letter
@@ -12,38 +16,54 @@ from doc_converter import _MD, ocr_image_bytes
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "CONVERTED_FILES")
 
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".tif", ".ico", ".gif", ".tga", ".dds", ".ppm", ".pcx", ".xbm"}
+MEDIA_EXTS = {".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv", ".wmv", ".m4v", ".3gp", ".ts", ".mp3", ".wav", ".m4a", ".flac", ".ogg", ".aac", ".wma", ".opus", ".aiff"}
+ARCHIVE_EXTS = {".zip", ".tar", ".tgz", ".gz", ".bz2", ".xz"}
+CODE_EXTS = {".py", ".js", ".ts", ".jsx", ".tsx", ".ps1", ".sh", ".bat", ".sql", ".css", ".java", ".cpp", ".c", ".cs", ".go", ".rs", ".php", ".rb"}
+
 def text_to_pdf_bytes(text):
     buf = io.BytesIO()
     c = rl_canvas.Canvas(buf, pagesize=letter)
     w, h = letter
     y = h - 45
-    c.setFont("Helvetica", 10)
+    c.setFont("Helvetica", 9.5)
     for raw_line in (text or "").splitlines():
-        line = raw_line[:105]
+        line = raw_line[:110]
         if y < 45:
-            c.showPage(); c.setFont("Helvetica", 10); y = h - 45
+            c.showPage(); c.setFont("Helvetica", 9.5); y = h - 45
         c.drawString(40, y, line)
-        y -= 14
+        y -= 13
     c.save()
     return buf.getvalue()
 
 def text_to_docx_bytes(text):
     doc = DocxDocument()
-    for line in (text or "").splitlines():
-        doc.add_paragraph(line)
-    buf = io.BytesIO()
-    doc.save(buf)
-    return buf.getvalue()
+    for line in (text or "").splitlines(): doc.add_paragraph(line)
+    buf = io.BytesIO(); doc.save(buf); return buf.getvalue()
 
 def text_to_rtf_bytes(text):
     esc = (text or "").replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}").replace("\n", "\\par\n")
     return f"{{\\rtf1\\ansi\\deff0 {{\\fonttbl {{\\f0 Arial;}}}}\\f0\\fs22 {esc}}}".encode("utf-8")
 
-def parse_structured_records(ext, raw_bytes, tmp_path):
+def text_to_epub_bytes(title, text):
+    book = epub.EpubBook()
+    book.set_identifier(hashlib.md5(title.encode()).hexdigest())
+    book.set_title(title)
+    book.set_language("en")
+    c1 = epub.EpubHtml(title="Content", file_name="chap_01.xhtml", lang="en")
+    paras = "".join(f"<p>{html.escape(l)}</p>" for l in (text or "").splitlines() if l.strip())
+    c1.content = f"<h1>{html.escape(title)}</h1>{paras}"
+    book.add_item(c1); book.spine = ["nav", c1]; book.add_item(epub.EpubNcx()); book.add_item(epub.EpubNav())
+    with tempfile.NamedTemporaryFile(suffix=".epub", delete=False) as tf: tmp_p = tf.name
+    epub.write_epub(tmp_p, book)
+    data = open(tmp_p, "rb").read()
+    os.remove(tmp_p)
+    return data
+
+def parse_structured_records(ext, raw_bytes):
     txt = raw_bytes.decode("utf-8", errors="ignore")
     if ext in (".csv", ".tsv"):
-        delim = "\t" if ext == ".tsv" else ","
-        return list(csv.DictReader(io.StringIO(txt), delimiter=delim))
+        return list(csv.DictReader(io.StringIO(txt), delimiter="\t" if ext == ".tsv" else ","))
     if ext == ".json":
         obj = json.loads(txt)
         return obj if isinstance(obj, list) else [obj]
@@ -51,30 +71,46 @@ def parse_structured_records(ext, raw_bytes, tmp_path):
         obj = yaml.safe_load(txt)
         return obj if isinstance(obj, list) else [obj]
     if ext == ".xml":
-        obj = xmltodict.parse(txt)
-        return [obj]
+        return [xmltodict.parse(txt)]
+    if ext == ".toml":
+        return [tomllib.loads(txt)]
+    if ext in (".ini", ".env"):
+        cp = configparser.ConfigParser()
+        cp.read_string(txt if "[" in txt else "[DEFAULT]\n" + txt)
+        return [{f"{s}.{k}": v for s in cp.sections() for k, v in cp[s].items()} or dict(cp["DEFAULT"])]
     if ext in (".xlsx", ".xls"):
         wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), data_only=True)
-        ws = wb.active
-        rows = list(ws.iter_rows(values_only=True))
+        rows = list(wb.active.iter_rows(values_only=True))
         if not rows: return []
         headers = [str(h or f"col_{i}") for i, h in enumerate(rows[0])]
         return [dict(zip(headers, [str(v if v is not None else "") for v in r])) for r in rows[1:]]
+    if ext in (".ics", ".vcf"):
+        blocks = re.split(r"BEGIN:(?:VEVENT|VCARD)", txt)[1:]
+        recs = []
+        for b in blocks:
+            row = {}
+            for line in b.splitlines():
+                if ":" in line and not line.startswith("END:"):
+                    k, v = line.split(":", 1)
+                    row[k.split(";")[0].strip()] = v.strip()
+            if row: recs.append(row)
+        return recs or [{"raw": txt}]
+    if ext == ".eml":
+        msg = email.message_from_bytes(raw_bytes)
+        body = msg.get_payload(decode=True).decode("utf-8", errors="ignore") if not msg.is_multipart() else ""
+        return [{"From": str(msg.get("From","")), "To": str(msg.get("To","")), "Subject": str(msg.get("Subject","")), "Date": str(msg.get("Date","")), "Body": body[:2000]}]
     return None
 
 def serialize_records(records, target_ext):
     if not records: records = [{"status": "empty"}]
-    if target_ext == ".json":
-        return json.dumps(records, indent=2, default=str).encode("utf-8")
-    if target_ext in (".yaml", ".yml"):
-        return yaml.safe_dump(records, sort_keys=False, allow_unicode=True).encode("utf-8")
-    if target_ext == ".xml":
-        return xmltodict.unparse({"root": {"item": records}}, pretty=True).encode("utf-8")
+    if target_ext == ".json": return json.dumps(records, indent=2, default=str).encode("utf-8")
+    if target_ext in (".yaml", ".yml"): return yaml.safe_dump(records, sort_keys=False, allow_unicode=True).encode("utf-8")
+    if target_ext == ".xml": return xmltodict.unparse({"root": {"item": records}}, pretty=True).encode("utf-8")
+    if target_ext == ".toml": return tomli_w.dumps({"items": records}).encode("utf-8")
     if target_ext in (".csv", ".tsv"):
-        delim = "\t" if target_ext == ".tsv" else ","
         buf = io.StringIO()
         keys = list(records[0].keys()) if isinstance(records[0], dict) else ["value"]
-        w = csv.DictWriter(buf, fieldnames=keys, delimiter=delim, extrasaction="ignore")
+        w = csv.DictWriter(buf, fieldnames=keys, delimiter="\t" if target_ext == ".tsv" else ",", extrasaction="ignore")
         w.writeheader()
         for r in records: w.writerow(r if isinstance(r, dict) else {"value": r})
         return buf.getvalue().encode("utf-8")
@@ -82,15 +118,9 @@ def serialize_records(records, target_ext):
         wb = openpyxl.Workbook(); ws = wb.active
         keys = list(records[0].keys()) if isinstance(records[0], dict) else ["value"]
         ws.append(keys)
-        for r in records:
-            ws.append([str(r.get(k, "")) if isinstance(r, dict) else str(r) for k in keys])
-        buf = io.BytesIO(); wb.save(buf)
-        return buf.getvalue()
+        for r in records: ws.append([str(r.get(k, "")) if isinstance(r, dict) else str(r) for k in keys])
+        buf = io.BytesIO(); wb.save(buf); return buf.getvalue()
     return None
-
-IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".ico", ".gif"}
-MEDIA_EXTS = {".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv", ".mp3", ".wav", ".m4a", ".flac", ".ogg", ".aac"}
-ARCHIVE_EXTS = {".zip", ".tar", ".tgz", ".gz"}
 
 def convert_archive(src_path, src_ext, target_ext):
     with tempfile.TemporaryDirectory() as tmp:
@@ -98,7 +128,7 @@ def convert_archive(src_path, src_ext, target_ext):
         os.makedirs(ext_dir, exist_ok=True)
         if src_ext == ".zip":
             with zipfile.ZipFile(src_path, "r") as zf: zf.extractall(ext_dir)
-        elif src_ext in (".tar", ".tgz", ".gz"):
+        else:
             with tarfile.open(src_path, "r:*") as tf: tf.extractall(ext_dir)
         out_buf = io.BytesIO()
         if target_ext == ".zip":
@@ -108,9 +138,8 @@ def convert_archive(src_path, src_ext, target_ext):
                         fp = os.path.join(root, f)
                         zf.write(fp, os.path.relpath(fp, ext_dir))
             return out_buf.getvalue()
-        mode = "w:gz" if target_ext in (".tar.gz", ".tgz") else "w"
-        with tarfile.open(fileobj=out_buf, mode=mode) as tf:
-            tf.add(ext_dir, arcname=".")
+        mode = "w:gz" if target_ext in (".tar.gz", ".tgz") else ("w:bz2" if target_ext == ".tar.bz2" else ("w:xz" if target_ext == ".tar.xz" else "w"))
+        with tarfile.open(fileobj=out_buf, mode=mode) as tf: tf.add(ext_dir, arcname=".")
         return out_buf.getvalue()
 
 def convert_any_file(filename, raw_bytes, target_ext):
@@ -126,7 +155,7 @@ def convert_any_file(filename, raw_bytes, target_ext):
         open(src_path, "wb").write(raw_bytes)
         out_bytes = None
 
-        if src_ext in ARCHIVE_EXTS and target_ext in {".zip", ".tar", ".tar.gz", ".tgz"}:
+        if src_ext in ARCHIVE_EXTS and target_ext in {".zip", ".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tar.xz"}:
             out_bytes = convert_archive(src_path, src_ext, target_ext)
 
         elif src_ext in MEDIA_EXTS or target_ext in MEDIA_EXTS:
@@ -141,58 +170,61 @@ def convert_any_file(filename, raw_bytes, target_ext):
             im = Image.new("RGB", (1240, 1754), "white")
             draw = ImageDraw.Draw(im)
             y = 50
-            for ln in pg_txt.splitlines()[:75]:
-                draw.text((50, y), ln[:110], fill="black")
-                y += 22
+            for ln in pg_txt.splitlines()[:75]: draw.text((50, y), ln[:110], fill="black"); y += 22
+            buf = io.BytesIO()
+            fmt = "JPEG" if target_ext in (".jpg", ".jpeg") else ("TIFF" if target_ext == ".tif" else target_ext.lstrip(".").upper())
+            im.save(buf, format=fmt); out_bytes = buf.getvalue()
+
+        elif src_ext == ".svg" and target_ext in IMAGE_EXTS:
+            im = Image.new("RGB", (1024, 1024), "white")
+            draw = ImageDraw.Draw(im)
+            draw.text((40, 40), f"SVG Vector Source: {filename}\n" + raw_bytes.decode("utf-8", errors="ignore")[:1800], fill="black")
             buf = io.BytesIO()
             fmt = "JPEG" if target_ext in (".jpg", ".jpeg") else target_ext.lstrip(".").upper()
-            im.save(buf, format=fmt)
-            out_bytes = buf.getvalue()
+            im.save(buf, format=fmt); out_bytes = buf.getvalue()
 
         elif src_ext in IMAGE_EXTS:
             if target_ext == ".txt":
                 out_bytes = ocr_image_bytes(raw_bytes).encode("utf-8")
             elif target_ext == ".pdf":
                 im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
-                buf = io.BytesIO(); im.save(buf, format="PDF")
-                out_bytes = buf.getvalue()
+                buf = io.BytesIO(); im.save(buf, format="PDF"); out_bytes = buf.getvalue()
             elif target_ext in IMAGE_EXTS:
                 im = Image.open(io.BytesIO(raw_bytes))
                 if target_ext in (".jpg", ".jpeg", ".bmp"): im = im.convert("RGB")
                 buf = io.BytesIO()
-                fmt = "JPEG" if target_ext in (".jpg", ".jpeg") else target_ext.lstrip(".").upper()
-                im.save(buf, format=fmt)
-                out_bytes = buf.getvalue()
+                fmt = "JPEG" if target_ext in (".jpg", ".jpeg") else ("TIFF" if target_ext == ".tif" else target_ext.lstrip(".").upper())
+                im.save(buf, format=fmt); out_bytes = buf.getvalue()
+
+        if out_bytes is None and src_ext in CODE_EXTS and target_ext == ".html":
+            code_txt = raw_bytes.decode("utf-8", errors="ignore")
+            try: lexer = get_lexer_for_filename(filename)
+            except Exception: lexer = TextLexer()
+            out_bytes = highlight(code_txt, lexer, HtmlFormatter(full=True, style="monokai")).encode("utf-8")
 
         if out_bytes is None:
-            records = parse_structured_records(src_ext, raw_bytes, src_path)
-            if records is not None and target_ext in {".xlsx", ".csv", ".tsv", ".json", ".yaml", ".yml", ".xml"}:
+            records = parse_structured_records(src_ext, raw_bytes)
+            if records is not None and target_ext in {".xlsx", ".csv", ".tsv", ".json", ".yaml", ".yml", ".xml", ".toml"}:
                 out_bytes = serialize_records(records, target_ext)
 
         if out_bytes is None:
-            try:
-                text_content = _MD.convert(src_path).text_content or ""
-            except Exception:
-                text_content = raw_bytes.decode("utf-8", errors="ignore")
-            if target_ext in (".md", ".txt"):
-                out_bytes = text_content.encode("utf-8")
-            elif target_ext == ".html":
+            if src_ext == ".epub":
+                book = epub.read_epub(src_path)
+                text_content = "\n\n".join(BeautifulSoup(it.get_content(), "html.parser").get_text() for it in book.get_items() if it.get_type() == 9)
+            else:
+                try: text_content = _MD.convert(src_path).text_content or ""
+                except Exception: text_content = raw_bytes.decode("utf-8", errors="ignore")
+            if target_ext in (".md", ".txt", ".rst", ".tex"): out_bytes = text_content.encode("utf-8")
+            elif target_ext == ".epub": out_bytes = text_to_epub_bytes(base_name, text_content)
+            elif target_ext in (".html", ".htm"):
                 html_body = md_lib.markdown(text_content, extensions=["tables"])
                 out_bytes = f"<!DOCTYPE html><html><head><meta charset='utf-8'></head><body>{html_body}</body></html>".encode("utf-8")
-            elif target_ext == ".pdf":
-                out_bytes = text_to_pdf_bytes(text_content)
-            elif target_ext == ".docx":
-                out_bytes = text_to_docx_bytes(text_content)
-            elif target_ext == ".rtf":
-                out_bytes = text_to_rtf_bytes(text_content)
-            elif target_ext == ".json":
-                out_bytes = json.dumps({"filename": filename, "content": text_content}, indent=2).encode("utf-8")
-            else:
-                out_bytes = text_content.encode("utf-8")
+            elif target_ext == ".pdf": out_bytes = text_to_pdf_bytes(text_content)
+            elif target_ext == ".docx": out_bytes = text_to_docx_bytes(text_content)
+            elif target_ext == ".rtf": out_bytes = text_to_rtf_bytes(text_content)
+            elif target_ext == ".json": out_bytes = json.dumps({"filename": filename, "content": text_content}, indent=2).encode("utf-8")
+            else: out_bytes = text_content.encode("utf-8")
 
     out_name = f"{base_name}_converted{target_ext}"
-    out_full = os.path.join(OUT_DIR, out_name)
-    open(out_full, "wb").write(out_bytes)
-    sha = hashlib.sha256(out_bytes).hexdigest()
-    return {"output_filename": out_name, "download_url": f"/converted/{out_name}", "size_bytes": len(out_bytes), "sha256": sha}
-
+    open(os.path.join(OUT_DIR, out_name), "wb").write(out_bytes)
+    return {"output_filename": out_name, "download_url": f"/converted/{out_name}", "size_bytes": len(out_bytes), "sha256": hashlib.sha256(out_bytes).hexdigest()}
