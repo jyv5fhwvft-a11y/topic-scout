@@ -6,6 +6,8 @@ from pygments import highlight
 from pygments.lexers import get_lexer_for_filename, TextLexer
 from pygments.formatters import HtmlFormatter
 from PIL import Image, ImageDraw
+import pillow_heif, rawpy
+pillow_heif.register_heif_opener()
 from docx import Document as DocxDocument
 import openpyxl
 from reportlab.lib.pagesizes import letter
@@ -16,8 +18,9 @@ from doc_converter import _MD, ocr_image_bytes
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "CONVERTED_FILES")
 
-IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".tif", ".ico", ".gif", ".tga", ".dds", ".ppm", ".pcx", ".xbm"}
-MEDIA_EXTS = {".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv", ".wmv", ".m4v", ".3gp", ".ts", ".mp3", ".wav", ".m4a", ".flac", ".ogg", ".aac", ".wma", ".opus", ".aiff"}
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".tif", ".ico", ".gif", ".tga", ".dds", ".ppm", ".pcx", ".xbm", ".heic", ".heif"}
+RAW_EXTS = {".cr2", ".cr3", ".crw", ".srw", ".dng", ".nef", ".arw", ".raf", ".orf", ".rw2", ".pef", ".raw"}
+MEDIA_EXTS = {".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv", ".wmv", ".m4v", ".3gp", ".ts", ".lrf", ".mp3", ".wav", ".m4a", ".flac", ".ogg", ".aac", ".wma", ".opus", ".aiff"}
 ARCHIVE_EXTS = {".zip", ".tar", ".tgz", ".gz", ".bz2", ".xz"}
 CODE_EXTS = {".py", ".js", ".ts", ".jsx", ".tsx", ".ps1", ".sh", ".bat", ".sql", ".css", ".java", ".cpp", ".c", ".cs", ".go", ".rs", ".php", ".rb"}
 
@@ -183,6 +186,23 @@ def convert_any_file(filename, raw_bytes, target_ext):
             fmt = "JPEG" if target_ext in (".jpg", ".jpeg") else target_ext.lstrip(".").upper()
             im.save(buf, format=fmt); out_bytes = buf.getvalue()
 
+        elif src_ext in RAW_EXTS:
+            with rawpy.imread(src_path) as rp:
+                rgb = rp.postprocess()
+            im = Image.fromarray(rgb)
+            if target_ext == ".txt":
+                buf_tmp = io.BytesIO(); im.save(buf_tmp, format="PNG")
+                out_bytes = ocr_image_bytes(buf_tmp.getvalue()).encode("utf-8")
+            elif target_ext == ".pdf":
+                buf = io.BytesIO(); im.save(buf, format="PDF"); out_bytes = buf.getvalue()
+            else:
+                tgt = target_ext if target_ext in IMAGE_EXTS else ".jpg"
+                if tgt in (".jpg", ".jpeg", ".bmp"): im = im.convert("RGB")
+                buf = io.BytesIO()
+                fmt = "JPEG" if tgt in (".jpg", ".jpeg") else ("TIFF" if tgt == ".tif" else tgt.lstrip(".").upper())
+                im.save(buf, format=fmt); out_bytes = buf.getvalue()
+                target_ext = tgt
+
         elif src_ext in IMAGE_EXTS:
             if target_ext == ".txt":
                 out_bytes = ocr_image_bytes(raw_bytes).encode("utf-8")
@@ -228,3 +248,4 @@ def convert_any_file(filename, raw_bytes, target_ext):
     out_name = f"{base_name}_converted{target_ext}"
     open(os.path.join(OUT_DIR, out_name), "wb").write(out_bytes)
     return {"output_filename": out_name, "download_url": f"/converted/{out_name}", "size_bytes": len(out_bytes), "sha256": hashlib.sha256(out_bytes).hexdigest()}
+

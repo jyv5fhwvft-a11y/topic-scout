@@ -1,15 +1,15 @@
 ﻿======================================================================
 TOPIC-SCOUT — LIVE SESSION CHECKPOINT
-LAST UPDATED: 2026-12-02 18:10 PKT
+LAST UPDATED: 2026-12-02 18:14 PKT
 MAGIC WORD: execute project scout  |  SAVE TRIGGER: update file bud
-PROGRESS: 100% COMPLETED (V9.1 100+ FORMAT UNIVERSAL STUDIO + 7-APP SUITE)
+PROGRESS: 100% COMPLETED (V9.2 CAMERA RAW, APPLE HEIC & DRONE MEDIA + 7-APP SUITE)
 ======================================================================
 
 1. COMPLETED MILESTONES
-- [DONE] Base Platform v1.0–v9.0: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + GitHub auto-push + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + NVD CVSS + Abuse.ch + Complete Document Forensics + Modular 7-App Product Suite UI + Cross-Profession Studio (pro_tools.py).
-- [DONE] v9.1 100+ Format Universal Studio:
-  * Installed ebooklib, beautifulsoup4, tomli-w, and pygments (pure-Python, zero DLL blocks).
-  * Upgraded universal_converter.py and App 3 in dashboard.html with the Master Auto-Detect Anything Bar and 8 complete format families (Documents, Spreadsheets/Configs, E-Books/LaTeX, Images/Vectors/Textures, FFmpeg Audio/Video, Highlighted Source Code, Email/ICS/vCard, and Archives).
+- [DONE] Base Platform v1.0–v9.1: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + GitHub auto-push + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + NVD CVSS + Abuse.ch + Complete Document Forensics + Modular 7-App Product Suite UI + Cross-Profession Studio (pro_tools.py) + 8-Family 100+ Format Universal Studio.
+- [DONE] v9.2 Camera RAW, Apple & Drone Media Support:
+  * Installed pillow-heif and rawpy (LibRaw).
+  * Added Family #9 in universal_converter.py and dashboard.html App 3 supporting Apple (.heic, .heif, .dng, .mov), Canon (.cr2, .cr3, .crw), Samsung (.srw), Yashica/Sony/Nikon/Fuji (.raw, .arw, .nef, .raf, .orf, .rw2), and DJI/Autel Drones (.dng, .lrf, .mp4, .mov).
 
 2. CONTEXT FROM PARALLEL PROJECT (AXIOM FOUNDRY)
 - Ecosystem 1 (Axiom Foundry) has 3 of 10 videos published live (Video #3 AF-AI-003 published at https://youtu.be).
