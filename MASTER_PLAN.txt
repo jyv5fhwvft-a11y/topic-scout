@@ -1,0 +1,33 @@
+﻿======================================================================
+PROJECT: TOPIC-SCOUT — UNIVERSAL TOPIC RESEARCH & REAL-TIME ALERT ENGINE
+OFFICIAL MAGIC WORD: execute project scout
+MANUAL SAVE TRIGGER: update file bud
+AUTO-SAVE PROTOCOL: Update MASTER_PLAN.txt & CHECKPOINT.txt at every milestone (Microsoft Office AutoSave behavior)
+FOLDER: C:\Users\amir7\Documents\AI_Projects\topic-scout
+COST TARGET: $0.00/mo (100% Local Python + Open-Source + Free APIs)
+======================================================================
+
+0. MANDATORY AI BOOT, AUTO-SAVE & RESUME PROTOCOL
+- Whenever the user sends the magic word "execute project scout" (alongside MASTER_PLAN.txt and CHECKPOINT.txt) in any new chat session, read both files in full and immediately resume from the exact next step in CHECKPOINT.txt.
+- Auto-Save Rule: Act like Microsoft Office AutoSave—automatically provide an updated CHECKPOINT.txt (and MASTER_PLAN.txt when architecture/rules change) whenever a milestone completes, AND whenever the user says "update file bud".
+- Never ask the user to repeat environment paths, Python runtimes, or architectural decisions already locked in this document.
+- Deliver code in clean, modular, copy-pasteable chunks with small step-by-step instructions.
+- Summary format rule: Whenever presenting discovered topics or news alerts, provide ONLY the topic title, clickable source link, and a crisp 3-line summary of what happened + technical configuration fix (do NOT write video scripts or mention "5th-grader style").
+
+1. CORE ARCHITECTURE & TECH STACK
+- Python Runtime: C:\Users\amir7\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe
+- Search Engine Layer: ddgs (Multi-engine web & news search with zero API keys).
+- Deep Crawler Layer: crawl4ai (Headless Chromium + Patchright JS-capable article extractor outputting clean Markdown).
+- Intelligence Layer: OpenRouter Free (reuses OPENROUTER_API_KEY from C:\axiom-edu-automation\.env with model "openrouter/free").
+- Output & Repository Layer:
+  1. keywords.json -> Editable watchlist of keywords, RSS feeds, and domain filters.
+  2. seen_urls.json -> Deduplication ledger so the same URL is never alerted twice.
+  3. LATEST_ALERTS.md -> Real-time chronological research feed with clickable links and 3-line summaries.
+  4. RUN_SCOUT.bat -> One-click runner + Windows Task Scheduler target for automated background updates + Git push.
+
+2. PHASED BUILD ROADMAP
+- PHASE 1: Environment & Browser Core (Python + crawl4ai + ddgs + Chromium/Patchright binaries). [COMPLETE]
+- PHASE 2: Configurable Keyword Watchlist & Search/Crawl Engine (keywords.json + scout_engine.py + RUN_SCOUT.bat). [COMPLETE / TESTING LIVE RUN]
+- PHASE 3: AI 3-Line Summarizer & Deduplicated Markdown/JSON Alert Feed (LATEST_ALERTS.md + seen_urls.json). [COMPLETE]
+- PHASE 4: Real-Time GitHub Repository Auto-Push & Windows Task Scheduler Automation (RUN_SCOUT.bat). [NEXT]
+- PHASE 5: Advanced Upgrades (Cross-source "Hot Topic" trend scoring, academic/journal arXiv + CISA KEV + podcast RSS ingestion, and instant desktop/webhook alerts).

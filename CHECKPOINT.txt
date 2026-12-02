@@ -1,0 +1,21 @@
+﻿======================================================================
+TOPIC-SCOUT — LIVE SESSION CHECKPOINT
+LAST UPDATED: 2026-12-02 13:24 PKT
+MAGIC WORD: execute project scout  |  SAVE TRIGGER: update file bud
+======================================================================
+
+1. COMPLETED MILESTONES
+- [DONE] Created local project directory: C:\Users\amir7\Documents\AI_Projects\topic-scout
+- [DONE] Installed core Python packages (crawl4ai 0.9.6, ddgs 9.16.1, playwright, patchright) and completed full browser binary setup via crawl4ai-setup.exe.
+- [DONE] Built modular engine files inside C:\Users\amir7\Documents\AI_Projects\topic-scout:
+  * keywords.json (5 initial AI & Network Security watchlist queries)
+  * scout_engine.py (utf-8-sig safe JSON reader, ddgs news+web search, AsyncWebCrawler full-text extraction, OpenRouter Free 3-line summarizer, seen_urls.json deduplication, LATEST_ALERTS.md writer)
+  * RUN_SCOUT.bat (one-click & CLI ad-hoc query launcher)
+- [DONE] Updated MASTER_PLAN.txt and CHECKPOINT.txt with magic word "execute project scout", save trigger "update file bud", and AutoSave rule.
+
+2. CONTEXT FROM PARALLEL PROJECT (AXIOM FOUNDRY)
+- Ecosystem 1 (Axiom Foundry) has 3 of 10 videos published live (Video #3 AF-AI-003 published at https://youtu.be).
+- Ecosystem 2 (Strata Exchange) remains paused at Phase 1 (20% complete) until 10 videos are live on Axiom Foundry.
+
+3. EXACT NEXT STEP TO EXECUTE NOW
+- Verify the live output in LATEST_ALERTS.md from .\RUN_SCOUT.bat, then execute Phase 4: wire up automatic GitHub repository commits (git add / commit / push) inside RUN_SCOUT.bat + Windows Task Scheduler background runs.
