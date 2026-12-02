@@ -18,6 +18,8 @@ try:
 except Exception:
     HAS_RAWPY = False
 from docx import Document as DocxDocument
+from pptx import Presentation
+import xlrd
 import openpyxl
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas as rl_canvas
@@ -91,7 +93,13 @@ def parse_structured_records(ext, raw_bytes):
         cp = configparser.ConfigParser()
         cp.read_string(txt if "[" in txt else "[DEFAULT]\n" + txt)
         return [{f"{s}.{k}": v for s in cp.sections() for k, v in cp[s].items()} or dict(cp["DEFAULT"])]
-    if ext in (".xlsx", ".xls"):
+    if ext == ".xls":
+        book = xlrd.open_workbook(file_contents=raw_bytes)
+        sh = book.sheet_by_index(0)
+        if sh.nrows == 0: return []
+        headers = [str(sh.cell_value(0, c) or f"col_{c}") for c in range(sh.ncols)]
+        return [dict(zip(headers, [str(sh.cell_value(r, c)) for c in range(sh.ncols)])) for r in range(1, sh.nrows)]
+    if ext == ".xlsx":
         wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), data_only=True)
         rows = list(wb.active.iter_rows(values_only=True))
         if not rows: return []
@@ -127,7 +135,7 @@ def serialize_records(records, target_ext):
         w.writeheader()
         for r in records: w.writerow(r if isinstance(r, dict) else {"value": r})
         return buf.getvalue().encode("utf-8")
-    if target_ext == ".xlsx":
+    if target_ext in (".xlsx", ".xls"):
         wb = openpyxl.Workbook(); ws = wb.active
         keys = list(records[0].keys()) if isinstance(records[0], dict) else ["value"]
         ws.append(keys)
@@ -262,6 +270,13 @@ def convert_any_file(filename, raw_bytes, target_ext):
                 out_bytes = f"<!DOCTYPE html><html><head><meta charset='utf-8'></head><body>{html_body}</body></html>".encode("utf-8")
             elif target_ext == ".pdf": out_bytes = text_to_pdf_bytes(text_content)
             elif target_ext == ".docx": out_bytes = text_to_docx_bytes(text_content)
+            elif target_ext in (".ppt", ".pptx"):
+                prs = Presentation()
+                for chunk in [text_content[i:i+800] for i in range(0, max(1, len(text_content)), 800)][:25]:
+                    sl = prs.slides.add_slide(prs.slide_layouts[1])
+                    sl.shapes.title.text = base_name[:45]
+                    sl.placeholders[1].text = chunk
+                buf = io.BytesIO(); prs.save(buf); out_bytes = buf.getvalue()
             elif target_ext == ".rtf": out_bytes = text_to_rtf_bytes(text_content)
             elif target_ext == ".json": out_bytes = json.dumps({"filename": filename, "content": text_content}, indent=2).encode("utf-8")
             else: out_bytes = text_content.encode("utf-8")
@@ -269,6 +284,7 @@ def convert_any_file(filename, raw_bytes, target_ext):
     out_name = f"{base_name}_converted{target_ext}"
     open(os.path.join(OUT_DIR, out_name), "wb").write(out_bytes)
     return {"output_filename": out_name, "download_url": f"/converted/{out_name}", "size_bytes": len(out_bytes), "sha256": hashlib.sha256(out_bytes).hexdigest()}
+
 
 
 
