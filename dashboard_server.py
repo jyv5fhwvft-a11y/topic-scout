@@ -2,6 +2,7 @@
 from forensic_engine import build_stix_bundle, build_case_dossier_html
 from doc_converter import convert_and_seal_file
 from pro_tools import redact_pii, compare_texts, ask_vault, generate_citations_and_sigma
+from universal_converter import convert_any_file, OUT_DIR
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PY_EXE = r"C:\Users\amir7\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
@@ -130,6 +131,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 w.writerow([a.get("case_id", "UNASSIGNED"), en.get("max_cvss", 0), en.get("severity", "INFO"), ev.get("evidence_id", ""), ev.get("utc_acquired", ""), ev.get("html_sha256", ""), a.get("source"), a.get("title"), "; ".join(a.get("mitre", [])), json.dumps(a.get("iocs", {})), a.get("summary"), a.get("url"), a.get("notes", "")])
             self.send_response(200); self.send_header("Content-Type", "text/csv; charset=utf-8"); self.send_header("Content-Disposition", "attachment; filename=topic_scout_dossier.csv"); self.end_headers()
             self.wfile.write(buf.getvalue().encode("utf-8"))
+        elif parsed.path.startswith("/converted/"):
+            fname = os.path.basename(parsed.path)
+            fpath = os.path.join(OUT_DIR, fname)
+            if os.path.exists(fpath):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Disposition", f"attachment; filename={fname}")
+                self.end_headers()
+                self.wfile.write(open(fpath, "rb").read())
+            else:
+                self.send_response(404); self.end_headers()
         elif parsed.path.startswith(("/vault/", "/vault_doc/")):
             fname = os.path.basename(parsed.path)
             fpath = os.path.join(VAULT_DIR, fname)
@@ -162,6 +174,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif self.path == "/api/keywords":
             kws = [k.strip() for k in body.get("keywords", []) if k.strip()]
             save_keywords(kws); self.send_json({"saved": True, "keywords": kws})
+        elif self.path == "/api/convert_any":
+            fname = body.get("filename", "file.txt")
+            target_ext = body.get("target_ext", ".pdf")
+            raw = base64.b64decode(body.get("data_b64", ""))
+            self.send_json(convert_any_file(fname, raw, target_ext))
         elif self.path == "/api/redact":
             self.send_json(redact_pii(body.get("text", "")))
         elif self.path == "/api/diff":
@@ -190,4 +207,5 @@ if __name__ == "__main__":
     webbrowser.open(f"http://127.0.0.1:{PORT}")
     with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
         httpd.serve_forever()
+
 

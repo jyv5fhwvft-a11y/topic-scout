@@ -5,3 +5,5 @@ __pycache__/
 browser_data/
 EVIDENCE_VAULT/*.png
 EVIDENCE_VAULT/*.html
+
+CONVERTED_FILES/

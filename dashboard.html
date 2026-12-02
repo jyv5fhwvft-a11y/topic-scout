@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Topic-Scout v8.0 — Enterprise Product Suite</title>
+<title>Topic-Scout v9.0 — Enterprise Product Suite</title>
 <style>
   :root { --bg: #050811; --panel: rgba(14,22,38,0.92); --border: rgba(56,189,248,0.22); --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e; --purple: #a855f7; --text: #f8fafc; --muted: #94a3b8; --mono: 'Cascadia Code','Consolas',monospace; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,7 +63,7 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>TOPIC-SCOUT <span class="tag">PRODUCT SUITE v8.0</span></h1>
+      <h1>TOPIC-SCOUT <span class="tag">PRODUCT SUITE v9.0</span></h1>
       <p>Select an application workspace below — modular forensic, legal, academic &amp; CTI tools</p>
     </div>
     <div class="status-pill"><div id="statusDot" class="dot"></div><span id="statusText">Connecting...</span></div>
@@ -155,19 +155,68 @@
   <div id="app-converter" class="workspace">
     <div class="sub-grid">
       <div class="sub-card">
-        <h3>&#128196; Office, PDF, Archive &amp; Email Converter</h3>
-        <p class="desc">Converts .pdf, .docx, .xlsx, .pptx, .rtf, .eml, .csv, .html, and .zip files into clean Markdown with tables and 3-line briefs.</p>
-        <label class="btn-emerald" style="cursor:pointer;">&#128194; Convert Document to Markdown<input type="file" accept=".pdf,.docx,.xlsx,.pptx,.rtf,.eml,.csv,.html,.zip,.txt" style="display:none;" onchange="uploadDoc(this)"></label>
+        <h3>&#128196; 1. Any Document, Office &amp; Data Converter</h3>
+        <p class="desc">Convert .pdf, .docx, .xlsx, .csv, .tsv, .json, .yaml, .xml, .html, .rtf, .md, .eml, or .txt into any target format.</p>
+        <input type="file" id="convDocFile" style="margin-bottom:8px;">
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <select id="convDocTarget">
+            <option value=".pdf">Convert to .PDF</option><option value=".docx">Convert to .DOCX (Word)</option>
+            <option value=".xlsx">Convert to .XLSX (Excel)</option><option value=".csv">Convert to .CSV</option>
+            <option value=".json">Convert to .JSON</option><option value=".yaml">Convert to .YAML</option>
+            <option value=".xml">Convert to .XML</option><option value=".md">Convert to .MD (Markdown)</option>
+            <option value=".html">Convert to .HTML</option><option value=".rtf">Convert to .RTF</option>
+            <option value=".txt">Convert to .TXT</option>
+          </select>
+          <button class="btn-emerald" onclick="runAnyConvert('convDocFile','convDocTarget','convDocOut')">Convert Now</button>
+        </div>
+        <div id="convDocOut" class="out-box" style="display:none;"></div>
       </div>
       <div class="sub-card">
-        <h3>&#128444; Screenshot &amp; Image Text OCR (RapidOCR)</h3>
-        <p class="desc">Extracts embedded text, IP addresses, and commands from .png, .jpg, and .webp images automatically.</p>
-        <label class="btn-primary" style="cursor:pointer;">&#128247; Extract Text from Image (OCR)<input type="file" accept=".png,.jpg,.jpeg,.webp,.bmp" style="display:none;" onchange="uploadDoc(this)"></label>
+        <h3>&#128444; 2. Universal Image &amp; PDF-Page Studio</h3>
+        <p class="desc">Convert .png, .jpg, .webp, .bmp, .tiff, .ico, .gif, combine images into .PDF, render .PDF pages to images, or extract text via OCR.</p>
+        <input type="file" id="convImgFile" accept="image/*,.pdf" style="margin-bottom:8px;">
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <select id="convImgTarget">
+            <option value=".png">Convert to .PNG</option><option value=".jpg">Convert to .JPG</option>
+            <option value=".webp">Convert to .WEBP</option><option value=".pdf">Convert to .PDF</option>
+            <option value=".ico">Convert to .ICO (Icon)</option><option value=".tiff">Convert to .TIFF</option>
+            <option value=".bmp">Convert to .BMP</option><option value=".gif">Convert to .GIF</option>
+            <option value=".txt">Extract Text via OCR (.TXT)</option>
+          </select>
+          <button class="btn-primary" onclick="runAnyConvert('convImgFile','convImgTarget','convImgOut')">Convert Image</button>
+        </div>
+        <div id="convImgOut" class="out-box" style="display:none;"></div>
+      </div>
+            <div class="sub-card">
+        <h3>&#127916; 3. Audio &amp; Video Media Transcoder (FFmpeg)</h3>
+        <p class="desc">Transcode .mp4, .mkv, .avi, .mov, .webm, .flv, .mp3, .wav, .m4a, .flac, .ogg, or .aac into any audio/video format or animated GIF.</p>
+        <input type="file" id="convMedFile" accept="video/*,audio/*" style="margin-bottom:8px;">
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <select id="convMedTarget">
+            <option value=".mp3">Extract / Convert to .MP3</option><option value=".mp4">Convert to .MP4 (H.264)</option>
+            <option value=".wav">Convert to .WAV</option><option value=".m4a">Convert to .M4A</option>
+            <option value=".webm">Convert to .WEBM</option><option value=".ogg">Convert to .OGG</option>
+            <option value=".flac">Convert to .FLAC</option><option value=".gif">Convert Video to .GIF</option>
+          </select>
+          <button class="btn-purple" onclick="runAnyConvert('convMedFile','convMedTarget','convMedOut')">Transcode Media</button>
+        </div>
+        <div id="convMedOut" class="out-box" style="display:none;"></div>
+      </div>
+      <div class="sub-card">
+        <h3>&#128230; 4. Universal Archive Repacker (.ZIP / .TAR.GZ)</h3>
+        <p class="desc">Convert and repackage archives seamlessly between .zip, .tar, and .tar.gz with SHA-256 verification.</p>
+        <input type="file" id="convArcFile" accept=".zip,.tar,.gz,.tgz" style="margin-bottom:8px;">
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <select id="convArcTarget">
+            <option value=".zip">Repack as .ZIP</option><option value=".tar.gz">Repack as .TAR.GZ</option><option value=".tar">Repack as .TAR</option>
+          </select>
+          <button class="btn-ghost" onclick="runAnyConvert('convArcFile','convArcTarget','convArcOut')">Repack Archive</button>
+        </div>
+        <div id="convArcOut" class="out-box" style="display:none;"></div>
       </div>
     </div>
     <div id="converterDocsGrid" class="cards-grid"></div>
   </div>
-
   <div id="app-radar" class="workspace">
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;">
       <button class="btn-primary" onclick="setRadarMode('all')">All Alerts</button>
@@ -392,7 +441,21 @@ async function fetchFeed() {
     renderAll();
   } catch (e) {}
 }
+async function runAnyConvert(fileId, targetId, outId) {
+  const inp = document.getElementById(fileId), box = document.getElementById(outId);
+  if (!inp.files || !inp.files[0]) { alert('Select a file first.'); return; }
+  const f = inp.files[0], tgt = document.getElementById(targetId).value;
+  box.style.display = 'block'; box.textContent = `Converting ${f.name} -> ${tgt}...`;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const res = await (await fetch('/api/convert_any', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({filename: f.name, target_ext: tgt, data_b64: reader.result.split(',')[1]}) })).json();
+    box.innerHTML = `READY: <b>${res.output_filename}</b> (${res.size_bytes} bytes)\nSHA-256: ${res.sha256}\n<a href="${res.download_url}" class="btn-mini" style="margin-top:6px;display:inline-block;">Download ${res.output_filename} &darr;</a>`;
+  };
+  reader.readAsDataURL(f);
+}
 fetchFeed(); setInterval(fetchFeed, 4000);
 </script>
 </body>
 </html>
+
+
