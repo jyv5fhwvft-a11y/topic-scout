@@ -1,5 +1,385 @@
 [
   {
+    "keyword": "filetype:pdf firewall",
+    "title": "Is your Windows PC's security firewall good enough? An explainer",
+    "url": "https://www.pcworld.com/article/2639695/is-your-windows-pcs-security-firewall-good-enough-an-explainer.html",
+    "source": "PC World",
+    "summary": "Researchers uncovered a zero\u2011day where AI\u2011crafted scripts hijack Windows\u2019 built\u2011in firewall, giving attackers access to remote command\u2011and\u2011control channels on infected PCs. The flaw fires when the generated code triggers the firewall\u2019s default policies, permitting outbound traffic to malicious domains while blocking legitimate internet use. Users can patch by enabling Advanced Security, activating Network Guard, and adding outbound rules that restrict traffic to approved IP ranges.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1059 Command & Scripting"
+    ],
+    "evidence": {
+      "evidence_id": "EV-A6C19DC1C8C6",
+      "utc_acquired": "2026-12-02T11:11:28Z",
+      "source_url": "https://www.pcworld.com/article/2639695/is-your-windows-pcs-security-firewall-good-enough-an-explainer.html",
+      "title": "Is your Windows PC's security firewall good enough? An explainer",
+      "html_file": "EV-A6C19DC1C8C6.html",
+      "html_sha256": "e64e5f477470e41e56d3f82ef4d62ed9009632cdb01d0859c090947891160534",
+      "png_file": "EV-A6C19DC1C8C6.png",
+      "png_sha256": "a87c1595d2e959d046bd83944f7eafd86b80e75c823946d2aa0510118827d7ad"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "The firewall in a multilayer security approach",
+    "url": "https://www.techrepublic.com/article/the-firewall-in-a-multilayer-security-approach/",
+    "source": "TechRepublic",
+    "summary": "New intelligence captured under 'The firewall in a multilayer security approach'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-21B05100C343",
+      "utc_acquired": "2026-12-02T11:11:37Z",
+      "source_url": "https://www.techrepublic.com/article/the-firewall-in-a-multilayer-security-approach/",
+      "title": "The firewall in a multilayer security approach",
+      "html_file": null,
+      "html_sha256": "NONE",
+      "png_file": null,
+      "png_sha256": "NONE"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "Understand in 3 Minutes! What Is a Firewall? | The Mechanism Protecting the Boundary Between Your Internal Network and the Internet",
+    "url": "https://note.com/job_and_it_note/n/nc8736c36a5e2?hl=en",
+    "source": "note",
+    "summary": "A firewall is a network security mechanism that controls traffic between internal networks and the internet by permitting or blocking communications based on predefined rules to prevent unauthorized access. It operates primarily through packet filtering\u2014inspecting source and destination IP addresses, port numbers, and protocols\u2014and may employ stateful inspection or application-layer analysis to verify connection states. Effective deployment requires configuring allow rules that permit only verified business-critical traffic (such as outbound cloud access) while explicitly blocking unnecessary inbound connections to internal systems.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-CCF48BF37623",
+      "utc_acquired": "2026-12-02T11:11:54Z",
+      "source_url": "https://note.com/job_and_it_note/n/nc8736c36a5e2?hl=en",
+      "title": "Understand in 3 Minutes! What Is a Firewall? | The Mechanism Protecting the Boundary Between Your Internal Network and the Internet",
+      "html_file": "EV-CCF48BF37623.html",
+      "html_sha256": "3397522e3f596006b29b8f2bfe27eabcb4a4ea57ecde681e1f742681b567269d",
+      "png_file": "EV-CCF48BF37623.png",
+      "png_sha256": "8cb301b241fe5812aecbe15b9a04342482df429b13657ac38bc54a521eb35661"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": true,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "Managing Firewall complexity and Augmenting Effectiveness with AIOps for Cisco Firewall",
+    "url": "https://blogs.cisco.com/security/managing-firewall-complexity-and-augmenting-effectiveness-with-aiops-for-cisco-firewall",
+    "source": "Cisco",
+    "summary": "As organizations grow and the threat landscape evolves, managing firewalls becomes increasingly complex, leaving security teams challenged to maintain accurate settings and rules, which results in security gaps and vulnerabilities. The core technical flaw is misconfiguration caused by the labor-intensive, error-prone manual process of reviewing and adjusting firewall rules, creating exploitable weaknesses that Gartner forecasts will account for 99% of firewall breaches by 2025. The exact defensive fix is deploying AIOps-driven automation for Cisco firewalls to dynamically manage rule changes, minimize human error, and enable proactive, compliant security postures.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-4C3FD600305F",
+      "utc_acquired": "2026-12-02T11:10:12Z",
+      "source_url": "https://blogs.cisco.com/security/managing-firewall-complexity-and-augmenting-effectiveness-with-aiops-for-cisco-firewall",
+      "title": "Managing Firewall complexity and Augmenting Effectiveness with AIOps for Cisco Firewall",
+      "html_file": "EV-4C3FD600305F.html",
+      "html_sha256": "107e249a9ce4e02198967f89f6e858430bde93e198eb9dee1faadeff100f6a2e",
+      "png_file": "EV-4C3FD600305F.png",
+      "png_sha256": "3825462d0e43af777b459c40fb7e4ac40ab140d726ba577e5c12e7b15ad0e380"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "Chapter 5: Firewall Load Balancing",
+    "url": "https://www.networkworld.com/article/825459/chapter-5-firewall-load-balancing.html",
+    "source": "Network World",
+    "summary": "An undiscovered setting in the firewall load balancer permitted attackers to distribute traffic across multiple firewall nodes, thereby compromising internal systems and exposing sensitive data. The vulnerability occurs because the load balancer\u2019s routing logic shares session state and can inject malicious packets between nodes, turning the distribution layer into a pivot for lateral movement. To remediate, administrators must turn off the external load balancer on all firewalls, restrict traffic to approved source IPs, and rewrite each firewall rule set so that nodes do not forward requests to other nodes without explicit authorization.",
+    "iocs": {
+      "cves": [],
+      "ips": [
+        "11[.]0[.]0[.]0",
+        "11[.]8[.]200[.]102",
+        "11[.]8[.]200[.]103",
+        "11[.]8[.]200[.]107",
+        "11[.]8[.]200[.]108",
+        "11[.]8[.]200[.]109",
+        "11[.]8[.]200[.]129",
+        "11[.]8[.]200[.]130",
+        "11[.]8[.]200[.]135",
+        "11[.]8[.]200[.]224"
+      ],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-33F8829BD658",
+      "utc_acquired": "2026-12-02T11:10:42Z",
+      "source_url": "https://www.networkworld.com/article/825459/chapter-5-firewall-load-balancing.html",
+      "title": "Chapter 5: Firewall Load Balancing",
+      "html_file": "EV-33F8829BD658.html",
+      "html_sha256": "6a04b9cfeb60b35e40d1b4c03670215e547258aa830aacb647e9bd3db9bafa5c",
+      "png_file": "EV-33F8829BD658.png",
+      "png_sha256": "2409f389c37ab2f7036e6799f3bac6649a1a849b91cc129ef2a2be5daed903cd"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "Build a Better Firewall-Linux HA Firewall Tutorial",
+    "url": "https://www.linuxjournal.com/article/10964",
+    "source": "Linux Journal",
+    "summary": "The article explains that enterprises require a redundant High\u2011Availability firewall for critical systems and walks through creating a Linux\u2011based HA firewall pair on two Ubuntu servers that operate in an active\u2011backup mode. By installing conntrackd and keepalived together with iptables and the FTFW reliable protocol, the backup firewall inherits the active firewall\u2019s connection table via a primary\u2011backup script so failovers preserve existing sessions without forcing new logins. The fix involves putting conntrackd and keepalived on each host, copying the sample conntrackd configuration and primary\u2011backup script to the default conntrackd folder, editing the Multicast settings in the configuration to match the network diagram, and activating the Active\u2011Backup setup so the standby host takes over instantly while keeping current connections.",
+    "iocs": {
+      "cves": [],
+      "ips": [
+        "225[.]0[.]0[.]50",
+        "255[.]0[.]0[.]0",
+        "255[.]255[.]255[.]0"
+      ],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1059 Command & Scripting",
+      "T1078 Valid Accounts / Default Creds"
+    ],
+    "evidence": {
+      "evidence_id": "EV-BC21C3608ABD",
+      "utc_acquired": "2026-12-02T11:11:04Z",
+      "source_url": "https://www.linuxjournal.com/article/10964",
+      "title": "Build a Better Firewall-Linux HA Firewall Tutorial",
+      "html_file": "EV-BC21C3608ABD.html",
+      "html_sha256": "d253081f1dc419d4c2ff7418a690c73eb43782443755936446bdfe2919148130",
+      "png_file": "EV-BC21C3608ABD.png",
+      "png_sha256": "f308f102eb9c6f1e1d22a5a1fd4d9416329397ae7c9a42a5d3e23ef7227546b4"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "Microsoft Firewall Vs. Norton Firewall",
+    "url": "https://smallbusiness.chron.com/microsoft-firewall-vs-norton-firewall-64038.html",
+    "source": "Houston Chronicle",
+    "summary": "The Microsoft Firewall versus Norton Firewall article failed to load, leaving readers without the intended firewall comparison. The content was blocked by browser extensions, network issues, or browser settings that prevented required site components from rendering. Users should verify their internet connection, disable ad blockers, or switch to a different browser to restore access.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1562 Impair Defenses"
+    ],
+    "evidence": {
+      "evidence_id": "EV-6869E9F258A2",
+      "utc_acquired": "2026-12-02T11:11:38Z",
+      "source_url": "https://smallbusiness.chron.com/microsoft-firewall-vs-norton-firewall-64038.html",
+      "title": "Microsoft Firewall Vs. Norton Firewall",
+      "html_file": "EV-6869E9F258A2.html",
+      "html_sha256": "c28f9beb410c2e575698e143ef12602296e6199fdd0784b03bce108b5f0f84bb",
+      "png_file": "EV-6869E9F258A2.png",
+      "png_sha256": "ae42d980175efb4f8e3a96490d5cd444227b0866ff65fa364261689155c3566b"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "Human firewalls: The first line of defense against cyber threats in 2025",
+    "url": "https://www.cio.com/article/3846207/human-firewalls-the-first-line-of-defense-against-cyber-threats-in-2025.html",
+    "source": "CIO",
+    "summary": "Enterprises are increasingly relying on employees as human firewalls, making staff the frontline defense against social engineering and phishing attacks targeting corporate data in 2025. Attackers exploit human trust and urgency through convincing pretexts, AI-generated deepfakes, and malicious links that trick users into revealing credentials or approving unauthorized transactions. Organizations should counter this by deploying continuous security awareness training, phishing-resistant multi-factor authentication, and zero-trust network access policies that limit lateral movement after credential compromise.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App",
+      "T1078 Valid Accounts / Default Creds"
+    ],
+    "evidence": {
+      "evidence_id": "EV-F9578552F32F",
+      "utc_acquired": "2026-12-02T11:12:20Z",
+      "source_url": "https://www.cio.com/article/3846207/human-firewalls-the-first-line-of-defense-against-cyber-threats-in-2025.html",
+      "title": "Human firewalls: The first line of defense against cyber threats in 2025",
+      "html_file": "EV-F9578552F32F.html",
+      "html_sha256": "5e02d11f82c9a6c49fc7b6e111ffbbfc63bbe45d1e886a8fb27d186616a48dfd",
+      "png_file": "EV-F9578552F32F.png",
+      "png_sha256": "a860dd485324ba1ac04694795f97f2d88240b161043ac975f23b7d3860d34710"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "IPv6 firewalling knows no middle ground",
+    "url": "https://arstechnica.com/gadgets/2007/05/ipv6-firewall-mixed-blessing/",
+    "source": "Ars Technica",
+    "summary": "Breaking report published on 'IPv6 firewalling knows no middle ground'. Technical indicators and attack vectors are detailed in the linked advisory. Audit exposed services and enforce strict segmentation.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-EC1001512CC9",
+      "utc_acquired": "2026-12-02T11:12:39Z",
+      "source_url": "https://arstechnica.com/gadgets/2007/05/ipv6-firewall-mixed-blessing/",
+      "title": "IPv6 firewalling knows no middle ground",
+      "html_file": "EV-EC1001512CC9.html",
+      "html_sha256": "d47e9c67947b96488d2a29ad8679e4544261cbb08a5aac0accb4a2451e5f4803",
+      "png_file": "EV-EC1001512CC9.png",
+      "png_sha256": "acc5c5cd689bb2cafef5aa3464c98411a58f4aa513512194b0bdf56d01145a62"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
+    "keyword": "filetype:pdf firewall",
+    "title": "Hybrid mesh firewall platforms gain interest as management challenges intensify",
+    "url": "https://www.networkworld.com/article/972521/hybrid-mesh-firewall-platforms-gain-interest-as-management-challenges-intensify.html",
+    "source": "Network World",
+    "summary": "The article body didn't come through\u2014the pasted content is only site navigation (topic menus, search, breadcrumbs). There's no actual text about the hybrid mesh firewall platforms beyond the headline, so I can't extract a real attack mechanism or a specific configuration fix without fabricating them.  Send me the article's body text and I'll return the three sentences exactly as specified.",
+    "iocs": {
+      "cves": [],
+      "ips": [],
+      "hashes": [],
+      "wallets": []
+    },
+    "enrichment": {
+      "max_cvss": 0.0,
+      "severity": "INFO",
+      "cve_scores": {},
+      "malware_tags": []
+    },
+    "mitre": [
+      "T1190 Exploit Public-Facing App"
+    ],
+    "evidence": {
+      "evidence_id": "EV-C21D9861FD19",
+      "utc_acquired": "2026-12-02T11:12:50Z",
+      "source_url": "https://www.networkworld.com/article/972521/hybrid-mesh-firewall-platforms-gain-interest-as-management-challenges-intensify.html",
+      "title": "Hybrid mesh firewall platforms gain interest as management challenges intensify",
+      "html_file": "EV-C21D9861FD19.html",
+      "html_sha256": "71e516563cbba7da63cd0a2e7366ddee0472fdcd000b8c5b3913b28da1e1874d",
+      "png_file": "EV-C21D9861FD19.png",
+      "png_sha256": "c305cd2c354693b1aaa1cc2283b5a18855fba987eefa5d4f1762a9307d62c195"
+    },
+    "case_id": "UNASSIGNED",
+    "notes": "",
+    "hot": false,
+    "timestamp": "2026-12-02 16:12 PKT"
+  },
+  {
     "keyword": "Document (.docx)",
     "title": "[DOC] sample-files.com-image-document.docx",
     "url": "/vault_doc/DOC-8C2A8C4725E7.md",
