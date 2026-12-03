@@ -1,19 +1,26 @@
 ﻿======================================================================
 TOPIC-SCOUT — LIVE SESSION CHECKPOINT
-LAST UPDATED: 2026-12-02 23:08 PKT
+LAST UPDATED: 2026-12-03 15:08 PKT
 MAGIC WORD: execute project scout  |  SAVE TRIGGER: update file bud / execute file bud
-PROGRESS: 100% COMPLETED (V12.0 CINEMATIC VFX STUDIO — 9.8 / 10 STANDARD ACHIEVED)
+PROGRESS: 100% COMPLETED (V12.0 CINEMATIC STUDIO + VLC-STYLE SETUP INSTALLER LIVE)
 ======================================================================
 
 1. COMPLETED MILESTONES
-- [DONE] Base Platform v1.0–v11.1: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + GitHub auto-push + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + NVD CVSS + Abuse.ch + Complete Document Forensics + Cross-Profession Studio + 150+ Format Universal Studio across 12 Families + SQLite WAL + FTS5 Search + Zero-RAM Binary Streaming + CSRF & Zip-Slip Security + 20/20 Pytest Suite.
+- [DONE] Base Platform v1.0–v11.1: Crawl4AI + ddgs + CISA KEV + credible RSS + OpenRouter Free 3-line summarizer + 4-hour Windows Task Scheduler + Sealed PNG/HTML SHA-256 Evidence Vault + NVD CVSS + Abuse.ch + Complete Document Forensics + Cross-Profession Studio + 150+ Format Universal Studio across 12 Families + SQLite WAL + FTS5 Search + Zero-RAM Binary Streaming + CSRF & Zip-Slip Security + 20/20 Pytest Suite.
 - [DONE] v12.0 Cinematic Motion & VFX Studio (9.8 / 10 Standard):
   * Global Drag-and-Drop Frosted VFX Portal + Adobe-Grade Dashed Dropzone with shimmer progress bar.
   * GPU cubic-bezier transitions, Interactive Entity Graph hover/click physics, Glass Toast notifications, and One-Click Copy Chips.
+  * Left-to-right specular spotlight sweep on logo + modern Plus Jakarta Sans gradient typography for TOPIC-SCOUT.
+- [DONE] Desktop App & VLC-Style Windows Installer Packaging:
+  * Custom 256x256 multi-size topic_scout.ico + native app window launcher (app_launcher.py).
+  * Standalone Inno Setup wizard compiled at installer_output\Topic-Scout-Setup-v12.0.exe.
+  * Future session onboarding prompt saved at NEW_SESSION_PROMPT.txt.
 
 2. CONTEXT FROM PARALLEL PROJECT (AXIOM FOUNDRY)
 - Ecosystem 1 (Axiom Foundry) has 3 of 10 videos published live (Video #3 AF-AI-003 published at https://youtu.be).
 - Ecosystem 2 (Strata Exchange) remains paused at Phase 1 (20% complete) until 10 videos are live on Axiom Foundry.
 
-3. HOW TO LAUNCH YOUR COMPLETE V12.0 STUDIO ANYTIME
-- Run .\RUN_DASHBOARD.bat in PowerShell to open http://127.0.0.1:8080.
+3. HOW TO LAUNCH, DISTRIBUTE, OR UPDATE TOPIC-SCOUT V12.0
+- Local Dev Server: Run .\RUN_DASHBOARD.bat or open http://127.0.0.1:8080.
+- Redistributable Setup Wizard: Share installer_output\Topic-Scout-Setup-v12.0.exe.
+- Future AI Updates: Paste NEW_SESSION_PROMPT.txt into a new chat with MASTER_PLAN.txt & CHECKPOINT.txt.

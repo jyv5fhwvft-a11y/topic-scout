@@ -88,6 +88,72 @@
   #toastStack { position: fixed; bottom: 20px; right: 20px; z-index: 1300; display: flex; flex-direction: column; gap: 8px; }
   .toast { padding: 11px 16px; border-radius: 11px; background: var(--panel); border-left: 4px solid var(--emerald); border: 1px solid var(--border); font-size: 0.82rem; font-weight: 600; animation: slideUpFade 0.25s; }
 </style>
+
+
+<style id="v12-brand-upgrade">
+@import url('https://googleapis.com');
+
+.ts-logo-spotlight {
+    position: relative !important;
+    overflow: hidden !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+.ts-logo-spotlight::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -30% !important;
+    left: -150% !important;
+    width: 80% !important;
+    height: 160% !important;
+    background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.75) 50%,
+        rgba(255, 255, 255, 0) 100%
+    ) !important;
+    transform: skewX(-22deg) !important;
+    animation: logoSpotlightSweep 2.8s ease-in-out infinite !important;
+    pointer-events: none !important;
+    z-index: 10 !important;
+}
+@keyframes logoSpotlightSweep {
+    0%   { left: -150%; }
+    60%  { left: 170%; }
+    100% { left: 170%; }
+}
+
+.ts-modern-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em !important;
+    background: linear-gradient(135deg, #0f172a 0%, #3730a3 50%, #4f46e5 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+[data-theme="dark"] .ts-modern-title, body.dark .ts-modern-title {
+    background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 50%, #818cf8 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+</style>
+<script id="v12-brand-script">
+document.addEventListener("DOMContentLoaded", () => {
+    const firstSvg = document.querySelector("header svg, nav svg, .brand svg, .logo svg, svg");
+    if (firstSvg && firstSvg.parentElement) {
+        firstSvg.parentElement.classList.add("ts-logo-spotlight");
+    }
+    document.querySelectorAll("h1, h2, .brand-title, .logo-text, header span, header div, nav span, nav div").forEach(el => {
+        const txt = el.textContent.trim().toLowerCase();
+        if ((txt === "topic-scout" || txt === "topic scout") && el.children.length <= 1) {
+            el.classList.add("ts-modern-title");
+        }
+    });
+});
+</script>
+
 </head>
 <body>
 <div id="dropPortal"><div class="portal-ring"><div style="font-size:2.4rem;margin-bottom:8px;">&#128640;</div><h2>Drop Any File to Stream &amp; Convert</h2><p style="color:var(--muted);margin-top:6px;">Zero-RAM Binary Streaming across 150+ File Formats</p></div></div>
@@ -102,9 +168,9 @@
 
 <div class="wrap">
   <header>
-    <div class="brand" style="display:flex;align-items:center;gap:13px;">
+    <div class="brand ts-logo-spotlight" style="display:flex;align-items:center;gap:13px;">
       <svg width="42" height="42" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="tsG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#tsG)"/><circle cx="24" cy="24" r="14" stroke="#fff" stroke-width="2.2" stroke-opacity="0.9"/><circle cx="24" cy="24" r="8" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M24 10V15M24 33V38M10 24H15M33 24H38" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="24" r="3.6" fill="#34d399"/></svg>
-      <div><h1>TOPIC-SCOUT <span class="tag">v12.0 CINEMATIC</span></h1><p>9.8/10 Google &amp; Studio Grade &bull; SQLite WAL + FTS5 &bull; Zero-RAM Streaming &bull; 150+ Formats</p></div>
+      <div><h1 class="ts-modern-title">TOPIC-SCOUT <span class="tag">v12.0 CINEMATIC</span></h1><p>9.8/10 Google &amp; Studio Grade &bull; SQLite WAL + FTS5 &bull; Zero-RAM Streaming &bull; 150+ Formats</p></div>
     </div>
     <div class="top-actions">
       <div class="cmd-trigger" onclick="toggleCmd(true)">&#128269; Quick Search / Apps <kbd>Ctrl + K</kbd></div>

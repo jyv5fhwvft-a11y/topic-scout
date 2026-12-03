@@ -14,3 +14,8 @@ audit_errors.log
 build/
 dist/
 *.spec
+
+build/
+dist/
+installer_output/
+*.spec

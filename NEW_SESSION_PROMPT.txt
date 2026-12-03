@@ -1,0 +1,12 @@
+﻿execute project scout
+
+I am ready to update and upgrade my Topic-Scout desktop application (located at C:\Users\amir7\Documents\AI_Projects\topic-scout). 
+
+Before we write any code or make changes, please inspect my project state so you have 100% of the context:
+1. List the exact core files you need me to upload or paste right now (starting with MASTER_PLAN.txt, CHECKPOINT.txt, and whichever specific frontend/backend/installer files apply to my update).
+2. Confirm our strict engineering and workflow rules:
+   - Deliver all code updates as ultra-compact, copy-paste-safe PowerShell sections (S1, S2, etc.) using my local Python runtime (C:\Users\amir7\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe) so nothing gets truncated in the terminal.
+   - Include the exact PyInstaller + Inno Setup (ISCC.exe) rebuild commands at the end so I can package the updated version into a new single-file Windows Setup wizard inside installer_output\.
+   - Remember our save trigger ("update file bud" / "execute file bud") and display the live Project Progress Counter at the bottom of every response.
+
+Once you tell me which files to upload, I will attach them and share my exact update request.
