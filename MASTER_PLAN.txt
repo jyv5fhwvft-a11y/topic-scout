@@ -24,3 +24,9 @@ PROGRESS: 100% COMPLETED (V12.0 CINEMATIC VFX STUDIO & 9.8/10 BACKEND LIVE)
 2. AUTOMATED RELEASE & INSTALLER WORKFLOW
 - Start Update: Run .\START_UPDATE.ps1 (copies NEW_SESSION_PROMPT.txt to clipboard & opens folder).
 - Ship Update: After testing new features, instruct user to run .\SHIP_UPDATE.ps1 to sync GitHub and rebuild installer_output\Topic-Scout-Setup-vX.X.exe.
+
+3. LOCAL MACHINE ACCESS (IP ADDRESS & PORT)
+- Local IP Address: 127.0.0.1 (localhost)
+- Port: 8080
+- Full Dashboard URL: http://127.0.0.1:8080 (or http://localhost:8080)
+- Server Launcher: .\RUN_DASHBOARD.bat (runs dashboard_server.py)

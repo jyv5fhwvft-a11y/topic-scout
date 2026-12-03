@@ -10,3 +10,5 @@ Before we write any code or make changes, please inspect my project state so you
    - Remember our save trigger ("update file bud" / "execute file bud") and display the live Project Progress Counter at the bottom of every response.
 
 Once you tell me which files to upload, I will attach them and share my exact update request.
+
+Local Server Access: IP 127.0.0.1 | Port 8080 (http://127.0.0.1:8080).

@@ -24,3 +24,6 @@ PROGRESS: 100% COMPLETED (V12.0 CINEMATIC STUDIO + VLC-STYLE SETUP INSTALLER LIV
 - Local Dev Server: Run .\RUN_DASHBOARD.bat or open http://127.0.0.1:8080.
 - Redistributable Setup Wizard: Share installer_output\Topic-Scout-Setup-v12.0.exe.
 - Future AI Updates: Paste NEW_SESSION_PROMPT.txt into a new chat with MASTER_PLAN.txt & CHECKPOINT.txt.
+
+4. LOCAL MACHINE ACCESS
+- IP Address: 127.0.0.1 | Port: 8080 | URL: http://127.0.0.1:8080
