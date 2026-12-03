@@ -359,3 +359,15 @@
 * **Topic: You can turn Claude artifacts into Windows and Mac apps now - here's how** ([ZDNET](https://www.msn.com/en-us/news/other/you-can-turn-claude-artifacts-into-windows-and-mac-apps-now-heres-how/ar-AA2igaNC)) — *Evidence: `EV-CFDD12D3AF04`*
   * **What happened:** New intelligence captured under 'You can turn Claude artifacts into Windows and Mac apps now - here's how'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
 
+
+## CTI v6.0 Batch — 2026-12-03 10:26 PKT (3 Sealed Alerts)
+
+* 🔥 **[HOT TOPIC]** **Topic: Direct Auto Insurance Review 2026** ([NerdWallet](https://www.nerdwallet.com/insurance/auto/direct-auto-insurance-review)) — *Evidence: `EV-8FFD59136761`*
+  * **What happened:** The provided content is a Direct Auto Insurance review from NerdWallet, not a cybersecurity or AI article, so no security incident or affected systems are described. No technical flaw or attack mechanism is present in the source material. Consequently, no defensive network or system configuration fix can be identified from this insurance review.
+
+* 🔥 **[HOT TOPIC]** **Topic: Get Free Car Insurance Quotes Online (December 2026)** ([valuepenguin](https://www.valuepenguin.com/auto-insurance-quotes)) — *Evidence: `EV-B11CCAE11ABF`*
+  * **What happened:** New intelligence captured under 'Get Free Car Insurance Quotes Online (December 2026)'. Technical indicators and extracted content are sealed at the source link. Review vendor advisories and apply recommended hardening.
+
+* **Topic: OP Auto Clicker** ([Web](https://www.opautoclicker.com/)) — *Evidence: `EV-CB50255A9477`*
+  * **What happened:** OP Auto Clicker, a free open-source automation tool, was made available for download across Windows, Android, macOS, and Chrome, affecting users seeking mouse-click automation for productivity or gaming. The software operates by injecting background hotkey listeners and cursor-position or fixed-coordinate click loops that support single, double, or triple clicking, functioning as the technical mechanism for automated input. To mitigate risks, users should obtain the software exclusively from official SourceForge or Microsoft Store channels and verify file integrity via updated antivirus, serving as the exact defensive configuration fix.
+
