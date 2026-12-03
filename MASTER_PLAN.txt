@@ -20,3 +20,7 @@ PROGRESS: 100% COMPLETED (V12.0 CINEMATIC VFX STUDIO & 9.8/10 BACKEND LIVE)
   * Interactive Visual Entity-Link Graph with hover edge illumination, floating tooltip & click-to-filter physics.
   * Bottom-right Glass Toast notifications, One-Click Copy Chips in Pro Studio, Ctrl+K Spotlight Command Palette (Enter-to-crawl + FTS5 search), and high-contrast blinking active search beacon.
 - 9.8/10 Hardened Backend (storage_db.py, dashboard_server.py, universal_converter.py, pro_formats.py, pro_tools.py, doc_converter.py, forensic_engine.py, scout_engine.py, tests/test_suite.py 20/20 passing).
+
+2. AUTOMATED RELEASE & INSTALLER WORKFLOW
+- Start Update: Run .\START_UPDATE.ps1 (copies NEW_SESSION_PROMPT.txt to clipboard & opens folder).
+- Ship Update: After testing new features, instruct user to run .\SHIP_UPDATE.ps1 to sync GitHub and rebuild installer_output\Topic-Scout-Setup-vX.X.exe.
